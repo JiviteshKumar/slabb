@@ -1,0 +1,171 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { services } from '../data/site';
+
+const all = (await getCollection('projects', (p) => !p.data.draft)).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const descriptions: Record<string, string> = {
+  'brand-and-creative':
+    'Positioning, naming, identity and the creative direction that holds them together. Whether the brand is new or has drifted, the work is the same: decide what it stands for, then make everything look and sound like that decision.',
+  'social-and-content':
+    'An account with a reason to exist. Strategy and a content plan, then the shoots, reels and campaigns that fill it — and the community management that makes any of it worth doing.',
+  'experiences-and-events':
+    'Not a date on the calendar, a reason to show up. We build the idea first, then curate the programme, the partners, the entertainment and the production that delivers it on the day.',
+  'decor-and-spaces':
+    'Spatial concepts, styling and installations for rooms people should remember walking into. Festive décor, florals and tablescapes, worked out on the board before anything is ordered.',
+  'gifting-and-curation':
+    'Gifting built out of a brand world rather than a catalogue. Sourcing, customisation and packaging for hampers, kits and merchandise people keep.',
+  'photography-and-film':
+    'Photography, film and the art direction that gives them a point of view. Moodboard to final frame, including production, styling and post.',
+};
+
+// Claim one project cover per service so no two sections show the same photo.
+const claimed = new Set<string>();
+const sections = services.map((s) => {
+  const projects = all.filter((p) => p.data.categories.includes(s.category as never));
+  const withCover = projects.filter((p) => p.data.cover);
+  const hero = withCover.find((p) => !claimed.has(p.id)) ?? withCover[0];
+  if (hero) claimed.add(hero.id);
+  return {
+    ...s,
+    desc: descriptions[s.slug],
+    image: hero?.data.cover,
+    imageAlt: hero?.data.coverAlt ?? '',
+    relevant: projects.slice(0, 3),
+  };
+});
+---
+
+<Base
+  title="What we do"
+  description="Brand & creative, social & content, experiences & events, décor & spaces, gifting & curation, photography & film. Six things Slabb does, and what each one includes."
+  image="/images/og/page-what-we-do.jpg"
+  breadcrumbs={[{ name: 'What we do', href: '/what-we-do' }]}
+>
+  <section class="wrap intro" data-seq>
+    <div class="rule">
+      <span class="label">What we do // services</span>
+      <span class="label">six, on one page</span>
+    </div>
+    <h1>Different briefs. Different possibilities.</h1>
+    <p class="lede">
+      Six things we do. Most projects use two or three of them at once, which is
+      usually the point.
+    </p>
+    <ul class="jump">
+      {sections.map((s) => (
+        <li><a href={`#${s.slug}`}>{s.title}</a></li>
+      ))}
+    </ul>
+  </section>
+
+  {sections.map((s, i) => (
+    <section class={`band svc ${i % 2 === 1 ? 'band--surface' : ''}`} id={s.slug}>
+      <div class="wrap svc__grid">
+        <div class="svc__media" data-reveal="plate">
+          {s.image && (
+            <Image
+              src={s.image}
+              alt={s.imageAlt}
+              widths={[420, 640, 900]}
+              sizes="(min-width: 900px) 460px, 92vw"
+              loading={i === 0 ? 'eager' : 'lazy'}
+            />
+          )}
+        </div>
+
+        <div class="svc__body" data-reveal>
+          <p class="svc__n">{s.n}</p>
+          <h2>{s.title}</h2>
+          <p class="svc__line">{s.line}</p>
+          <p class="svc__desc">{s.desc}</p>
+
+          <h3 class="svc__ih">What this includes</h3>
+          <ul class="svc__inc">
+            {s.includes.map((c) => <li>{c}</li>)}
+          </ul>
+
+          {s.relevant.length > 0 && (
+            <p class="svc__rel">
+              <a href={`/work?c=${encodeURIComponent(s.category)}`}>Relevant work →</a>
+            </p>
+          )}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="band band--ink">
+    <div class="wrap">
+      <p class="pull closing">Not quite sure what you need?</p>
+      <p class="lede">Tell us about your idea. We'll figure out the rest.</p>
+      <a class="btn btn--quiet closing__cta" href="/contact">Start a brief</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro { padding-block: clamp(2.5rem, 6vw, 4rem) clamp(1.5rem, 3vw, 2.5rem); }
+  .intro h1 { max-width: 16ch; margin-bottom: var(--s-4); }
+
+  .jump {
+    list-style: none; margin: var(--s-6) 0 0; padding: 0;
+    display: flex; flex-wrap: wrap; gap: var(--s-2);
+  }
+  .jump a {
+    display: inline-block; font-size: var(--fs-sm); text-decoration: none;
+    color: var(--fg-muted); border: 1px solid var(--rule);
+    border-radius: var(--r-pill); padding: 0.35rem 0.8rem;
+    transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+  }
+  .jump a:hover { color: var(--fg); border-color: var(--fg-muted); background: var(--surface-2); }
+
+  .svc__grid { display: grid; gap: var(--s-6); grid-template-columns: 1fr; align-items: start; }
+  @media (min-width: 900px) { .svc__grid { grid-template-columns: 1fr 1fr; gap: var(--s-8); } }
+
+  .svc__media {
+    aspect-ratio: 4 / 3; border-radius: var(--r-md); overflow: hidden;
+    background: var(--surface-2); position: relative; min-width: 0;
+  }
+  .svc__media :global(img) {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  }
+
+  .svc__body { min-width: 0; }
+  .svc__n { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--accent-text); margin: 0 0 var(--s-2); }
+  .svc__line {
+    font-family: var(--font-display); font-weight: 500; font-size: var(--fs-lg);
+    letter-spacing: -0.02em; margin: var(--s-3) 0 var(--s-4); max-width: 30ch;
+  }
+  .svc__desc { color: var(--fg-muted); margin-bottom: var(--s-5); }
+
+  .svc__ih {
+    font-family: var(--font-body); font-size: var(--fs-sm); font-weight: 600;
+    letter-spacing: 0; margin: 0 0 var(--s-3);
+  }
+  .svc__inc {
+    list-style: none; margin: 0 0 var(--s-5); padding: 0;
+    display: grid; gap: var(--s-2) var(--s-4);
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+  .svc__inc li {
+    font-size: var(--fs-sm); color: var(--fg-muted);
+    padding-left: var(--s-4); position: relative;
+  }
+  .svc__inc li::before {
+    content: ''; position: absolute; left: 0; top: 0.62em;
+    width: 6px; height: 1px; background: var(--rule-strong);
+  }
+
+  .svc__rel a {
+    font-size: var(--fs-sm); font-weight: 500; color: var(--accent-text);
+    text-decoration: none; border-bottom: 1px solid currentColor;
+  }
+
+  .closing { max-width: 18ch; margin-bottom: var(--s-3); }
+  .closing__cta { margin-top: var(--s-5); }
+</style>

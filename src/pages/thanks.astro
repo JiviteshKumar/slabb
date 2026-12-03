@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+
+<Base
+  title="Thanks — your brief is in"
+  description="Your brief reached Slabb. We'll come back to you."
+  noindex
+>
+  <section class="wrap done">
+    <div class="rule">
+      <span class="label">Contact // sent</span>
+      <span class="label">{site.city}</span>
+    </div>
+
+    <h1>Got it.</h1>
+    <p class="lede">
+      Your brief is in. We read everything that comes in and we'll come back to you
+      from {site.email} — usually within a working day or two.
+    </p>
+
+    <p class="note">
+      If it's urgent, or you'd rather just talk, the number below works too.
+    </p>
+
+    <dl class="direct">
+      <div>
+        <dt>Email</dt>
+        <dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
+      </div>
+      <div>
+        <dt>Phone</dt>
+        <dd><a href={`tel:${site.phoneHref}`}>{site.phone}</a></dd>
+      </div>
+      <div>
+        <dt>Instagram</dt>
+        <dd><a href={site.instagramUrl} target="_blank" rel="noopener">@{site.instagram}</a></dd>
+      </div>
+    </dl>
+
+    <div class="actions">
+      <a class="btn" href="/work">See the work</a>
+      <a class="btn btn--quiet" href="/">Back to the start</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .done { padding-block: clamp(3rem, 8vw, 5rem) clamp(4rem, 10vw, 7rem); }
+  .done h1 { max-width: 10ch; margin-bottom: var(--s-4); }
+  .note { color: var(--fg-muted); margin-top: var(--s-4); max-width: 46ch; }
+
+  .direct {
+    display: grid; gap: var(--s-4); margin: var(--s-7) 0 0;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    max-width: 44rem;
+  }
+  .direct dt {
+    font-size: var(--fs-xs); letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--fg-muted); margin-bottom: var(--s-1);
+  }
+  .direct dd {
+    margin: 0; font-family: var(--font-display); font-weight: 500;
+    font-size: var(--fs-md); word-break: break-word;
+  }
+  .direct a { text-decoration: none; border-bottom: 1px solid var(--rule-strong); }
+  .direct a:hover { border-bottom-color: var(--accent); }
+
+  .actions { display: flex; gap: var(--s-3); flex-wrap: wrap; margin-top: var(--s-7); }
+</style>

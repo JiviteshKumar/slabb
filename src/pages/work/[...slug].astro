@@ -1,0 +1,260 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects', (p) => !p.data.draft);
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const d = project.data;
+
+const all = (await getCollection('projects', (p) => !p.data.draft)).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+// More projects: same category first, then anything else, never itself.
+const sameCat = all.filter(
+  (p) => p.id !== project.id && p.data.categories.some((c) => d.categories.includes(c))
+);
+const rest = all.filter((p) => p.id !== project.id && !sameCat.includes(p));
+const more = [...sameCat, ...rest].slice(0, 3);
+
+const paras = (s?: string) => (s ?? '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+
+/* The sitemap's five blocks. Only the ones with content appear, and they are
+   numbered from what is present — a short page reads 01–03, not 01, 04, 05. */
+type Block = { key: 'intro' | 'concept' | 'did' | 'work' | 'more'; label: string };
+const blocks: Block[] = [{ key: 'intro', label: 'Project Introduction' }];
+if (d.concept) blocks.push({ key: 'concept', label: 'The Concept' });
+if (d.whatWeDid) blocks.push({ key: 'did', label: 'What We Did' });
+if (d.gallery.length) blocks.push({ key: 'work', label: 'The Work' });
+if (more.length) blocks.push({ key: 'more', label: 'More Projects' });
+
+const n = (key: Block['key']) =>
+  String(blocks.findIndex((b) => b.key === key) + 1).padStart(2, '0');
+const has = (key: Block['key']) => blocks.some((b) => b.key === key);
+
+// The services list belongs to What We Did; a short page carries it in the intro.
+const servicesIn: Block['key'] = has('did') ? 'did' : 'intro';
+---
+
+<Base
+  title={`${d.title} — ${d.client}`}
+  description={d.summary}
+  image={`/images/og/${project.id}.jpg`}
+  breadcrumbs={[
+    { name: 'Our work', href: '/work' },
+    { name: d.title, href: `/work/${project.id}` },
+  ]}
+>
+  <article>
+    <header class="wrap head" data-seq>
+      <div class="rule">
+        <span class="label">{d.client}</span>
+        <span class="label">{d.categories.join(' · ')}</span>
+      </div>
+      <h1>{d.title}</h1>
+      <p class="head__summary">{d.summary}</p>
+    </header>
+
+    {d.cover && (
+      <div class="wrap">
+        <div class="hero">
+          <Image
+            src={d.cover}
+            alt={d.coverAlt}
+            widths={[640, 960, 1400]}
+            sizes="(min-width: 1180px) 1140px, 94vw"
+            loading="eager"
+            fetchpriority="high"
+            style="view-transition-name: cover"
+          />
+        </div>
+      </div>
+    )}
+
+    <!-- 01 -->
+    <section class="wrap block" data-reveal>
+      <div class="block__grid">
+        <p class="block__n">{n('intro')}</p>
+        <div class="block__body">
+          <h2>Project Introduction</h2>
+          {paras(d.intro).map((p) => <p class="prose">{p}</p>)}
+          {servicesIn === 'intro' && d.services.length > 0 && (
+            <ul class="did">
+              {d.services.map((s) => <li>{s}</li>)}
+            </ul>
+          )}
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    {d.concept && (
+      <section class="wrap block" data-reveal>
+        <div class="block__grid">
+          <p class="block__n">{n('concept')}</p>
+          <div class="block__body">
+            <h2>The Concept</h2>
+            {paras(d.concept).map((p) => <p class="prose">{p}</p>)}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- 03 -->
+    {d.whatWeDid && (
+      <section class="wrap block" data-reveal>
+        <div class="block__grid">
+          <p class="block__n">{n('did')}</p>
+          <div class="block__body">
+            <h2>What We Did</h2>
+            {paras(d.whatWeDid).map((p) => <p class="prose">{p}</p>)}
+            {d.services.length > 0 && (
+              <ul class="did">
+                {d.services.map((s) => <li>{s}</li>)}
+              </ul>
+            )}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- 04 -->
+    {d.gallery.length > 0 && (
+      <section class="wrap block block--wide">
+        <div class="block__grid">
+          <p class="block__n">{n('work')}</p>
+          <div class="block__body">
+            <h2>The Work</h2>
+          </div>
+        </div>
+        <div class="gallery" data-reveal-group>
+          {d.gallery.map((g) => (
+            <figure class="shot" data-reveal="plate">
+              <Image
+                src={g.src}
+                alt={g.alt}
+                widths={[480, 720, 1080]}
+                sizes="(min-width: 900px) 45vw, 92vw"
+                loading="lazy"
+              />
+              <figcaption>{g.alt}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- 05 -->
+    {more.length > 0 && (
+      <section class="band band--surface">
+        <div class="wrap">
+          <div class="block__grid block__grid--tight">
+            <p class="block__n">{n('more')}</p>
+            <div class="block__body">
+              <h2>More Projects</h2>
+            </div>
+          </div>
+          <div class="more" data-reveal-group>
+            {more.map((p) => <div data-reveal><ProjectCard project={p} /></div>)}
+          </div>
+          <a class="btn btn--quiet more__all" href="/work">All work</a>
+        </div>
+      </section>
+    )}
+
+    <section class="band band--ink">
+      <div class="wrap">
+        <p class="pull cta__line">Have something similar in mind?</p>
+        <a class="btn btn--quiet" href="/contact">Get in touch</a>
+      </div>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .head { padding-block: clamp(2.5rem, 6vw, 4rem) var(--s-5); }
+  .head h1 { max-width: 18ch; margin-bottom: var(--s-4); }
+  .head__summary { font-size: var(--fs-lg); color: var(--fg-muted); max-width: 48ch; }
+
+  .hero {
+    border-radius: var(--r-lg); overflow: hidden; background: var(--surface-2);
+    aspect-ratio: 16 / 10; position: relative; margin-bottom: var(--s-8);
+  }
+  .hero :global(img) {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  }
+
+  .block { padding-bottom: var(--s-8); }
+  .block--wide { padding-bottom: var(--s-9); }
+
+  .block__grid {
+    display: grid; gap: var(--s-3); grid-template-columns: 1fr;
+    border-top: 1px solid var(--rule); padding-top: var(--s-4);
+  }
+  @media (min-width: 760px) {
+    .block__grid { grid-template-columns: 4rem minmax(0, 1fr); gap: var(--s-5); }
+  }
+  .block__grid--tight { margin-bottom: var(--s-6); }
+
+  .block__n {
+    font-family: var(--font-mono); font-size: var(--fs-sm);
+    color: var(--accent-text); margin: 0; line-height: 1.4;
+  }
+  .block__body { min-width: 0; max-width: 62ch; }
+  .block__body h2 { font-size: var(--fs-xl); margin-bottom: var(--s-4); }
+
+  .prose { margin-bottom: var(--s-4); color: var(--fg-muted); }
+  .prose:first-of-type { color: var(--fg); font-size: var(--fs-md); }
+  .prose:last-child { margin-bottom: 0; }
+
+  .did {
+    list-style: none; margin: var(--s-5) 0 0; padding: 0;
+    display: grid; gap: var(--s-2) var(--s-4);
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  }
+  .did li {
+    font-size: var(--fs-sm); color: var(--fg-muted);
+    padding-left: var(--s-4); position: relative;
+  }
+  .did li::before {
+    content: ''; position: absolute; left: 0; top: 0.62em;
+    width: 6px; height: 1px; background: var(--rule-strong);
+  }
+
+  /* Columns rather than a grid: gallery images have mixed aspect ratios and
+     this packs them without leaving a row as tall as its tallest frame. */
+  .gallery { columns: 1; column-gap: var(--s-5); margin-top: var(--s-6); }
+  @media (min-width: 560px) { .gallery { columns: 2; } }
+  @media (min-width: 960px) { .gallery { columns: 3; } }
+
+  .shot {
+    margin: 0 0 var(--s-5);
+    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+  }
+  .shot > :global(img) {
+    width: 100%; height: auto; border-radius: var(--r-md); background: var(--surface-2);
+  }
+  .shot figcaption {
+    font-size: var(--fs-xs); color: var(--fg-faint);
+    margin-top: var(--s-2); max-width: 44ch;
+  }
+
+  .more {
+    display: grid; gap: var(--s-6) var(--s-5);
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    margin-bottom: var(--s-6);
+  }
+  .more__all { margin-top: var(--s-2); }
+
+  .cta__line { max-width: 18ch; margin-bottom: var(--s-5); }
+</style>

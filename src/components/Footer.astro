@@ -1,0 +1,95 @@
+---
+import Logo from './Logo.astro';
+import { site, nav } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="foot band--ink">
+  <div class="wrap">
+    <div class="rule">
+      <span class="label">{site.domain}</span>
+      <span class="label">{site.city}</span>
+    </div>
+
+    <div class="foot__grid">
+      <div class="foot__brand">
+        <Logo width={132} />
+        <p class="foot__descriptor">{site.descriptor}</p>
+        <p class="foot__blurb">{site.blurb}</p>
+      </div>
+
+      <nav class="foot__col" aria-label="Footer">
+        <h2 class="foot__h">Pages</h2>
+        <ul>
+          {nav.map((i) => <li><a href={i.href}>{i.label}</a></li>)}
+        </ul>
+      </nav>
+
+      <div class="foot__col">
+        <h2 class="foot__h">Contact</h2>
+        <ul>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><a href={`tel:${site.phoneHref}`}>{site.phone}</a></li>
+          <li>
+            <a href={site.instagramUrl} target="_blank" rel="noopener">@{site.instagram}</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="foot__legal">© {year} Slabb. All rights reserved.</p>
+  </div>
+</footer>
+
+<style>
+  .foot { padding-block: var(--s-7) var(--s-6); }
+
+  .foot__grid {
+    display: grid;
+    gap: var(--s-6);
+    grid-template-columns: 1fr;
+    margin-bottom: var(--s-7);
+  }
+  @media (min-width: 720px) {
+    .foot__grid { grid-template-columns: 1.6fr 1fr 1fr; gap: var(--s-7); }
+  }
+
+  .foot__brand { min-width: 0; }
+  .foot__descriptor {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: var(--fs-md);
+    letter-spacing: -0.015em;
+    margin: var(--s-4) 0 var(--s-3);
+    max-width: 34ch;
+  }
+  .foot__blurb { color: var(--inverse-muted); font-size: var(--fs-sm); max-width: 46ch; }
+
+  .foot__h {
+    font-family: var(--font-body);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    letter-spacing: 0;
+    margin: 0 0 var(--s-3);
+  }
+  .foot__col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
+  .foot__col a,
+  .foot__col li {
+    font-size: var(--fs-sm);
+    color: var(--inverse-muted);
+    text-decoration: none;
+  }
+  .foot__col a {
+    border-bottom: 1px solid transparent;
+    transition: color 140ms ease, border-color 140ms ease;
+  }
+  .foot__col a:hover { color: var(--inverse-fg); border-bottom-color: var(--accent-on-inverse); }
+
+  .foot__legal {
+    border-top: 1px solid var(--inverse-rule);
+    padding-top: var(--s-4);
+    font-size: var(--fs-xs);
+    color: var(--inverse-muted);
+    margin: 0;
+  }
+</style>

@@ -1,0 +1,254 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { site, services, process, industries } from '../data/site';
+
+const all = (await getCollection('projects', (p) => !p.data.draft)).sort(
+  (a, b) => a.data.order - b.data.order
+);
+const featured = all.filter((p) => p.data.featured).slice(0, 6);
+
+// Each service borrows a project cover, so the home page needs no image library
+// of its own. Claim images one at a time so no two services show the same photo.
+const claimed = new Set<string>();
+const serviceCards = services.map((s) => {
+  const inCategory = all.filter((p) => p.data.categories.includes(s.category as never) && p.data.cover);
+  const match = inCategory.find((p) => !claimed.has(p.id)) ?? inCategory[0];
+  if (match) claimed.add(match.id);
+  return { ...s, image: match?.data.cover, imageAlt: match?.data.coverAlt ?? '' };
+});
+---
+
+<Base
+  title="Slabb — a creative house in Mumbai"
+  bareTitle
+  description="Slabb is a creative house in Mumbai working across brand, content, experiences, décor, gifting and production. Ideas take shape here."
+  image="/images/og/page-home.jpg"
+>
+  <!-- 1. Hero -->
+  <section class="wrap hero" data-seq>
+    <div class="rule">
+      <span class="label">{site.domain} // creative house</span>
+      <span class="label">Mumbai</span>
+    </div>
+    <h1>Ideas take shape here.</h1>
+    <p class="hero__strap">{site.descriptor}</p>
+    <p class="hero__body">
+      We have ideas. We know how to build them. And we know what it takes to bring
+      them to life — across brand, content, social, events, experiences, décor,
+      wellness, gifting and production.
+    </p>
+    <div class="hero__cta">
+      <a class="btn" href="/contact">Start a brief</a>
+      <a class="btn btn--quiet" href="/work">See the work</a>
+    </div>
+  </section>
+
+  <!-- 2. About Slabb -->
+  <section class="band band--ink">
+    <div class="wrap">
+      <div class="rule">
+        <span class="label">About // 01</span>
+        <span class="label">hard to put in a box</span>
+      </div>
+      <h2>A creative house. Not quite one thing.</h2>
+      <p class="lede about__lede">
+        We tried making a neat list of what we do. It got very long. The short version
+        is that if it needs a creative brain, we're probably interested — and we care
+        more about whether a brief is interesting than how big it is.
+      </p>
+      <a class="btn btn--quiet" href="/about">So, what exactly is Slabb?</a>
+    </div>
+  </section>
+
+  <!-- 3. What we do -->
+  <section class="band">
+    <div class="wrap">
+      <div class="rule">
+        <span class="label">What we do // 02</span>
+        <span class="label">six ways in</span>
+      </div>
+      <h2>Different briefs. Different possibilities.</h2>
+      <p class="lede">
+        Most studios ask what you want to buy. We'd rather know what you've already got.
+      </p>
+
+      <ul class="svc" data-reveal-group>
+        {serviceCards.map((s) => (
+          <li class="svc__item" data-reveal>
+            <a class="svc__link" href={`/what-we-do#${s.slug}`}>
+              <div class="svc__plate">
+                {s.image && (
+                  <Image
+                    src={s.image}
+                    alt={s.imageAlt}
+                    widths={[320, 480, 640]}
+                    sizes="(min-width: 980px) 340px, (min-width: 640px) 45vw, 90vw"
+                    loading="lazy"
+                  />
+                )}
+              </div>
+              <p class="svc__entry">{s.entry}</p>
+              <h3 class="svc__title">{s.title}</h3>
+              <p class="svc__line">{s.line}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4. Featured work -->
+  <section class="band band--surface">
+    <div class="wrap">
+      <div class="rule">
+        <span class="label">Work // 03</span>
+        <span class="label">big brief or little detail</span>
+      </div>
+      <h2>Things we've brought to life.</h2>
+      <p class="lede">
+        We don't really care how big the brief is. We care if it's interesting.
+      </p>
+      <div class="grid" data-reveal-group>
+        {featured.map((p, i) => (
+          <div data-reveal><ProjectCard project={p} eager={i < 3} /></div>
+        ))}
+      </div>
+      <a class="btn btn--quiet home__more" href="/work">All work</a>
+    </div>
+  </section>
+
+  <!-- 5. How we work -->
+  <section class="band band--ink">
+    <div class="wrap">
+      <div class="rule">
+        <span class="label">Process // 04</span>
+        <span class="label">hmm… to oh.</span>
+      </div>
+      <h2>How we get from “Hmm…” to “Oh.”</h2>
+      <ol class="steps" data-reveal-group>
+        {process.map((s) => (
+          <li class="step" data-reveal>
+            <span class="step__n">{s.n}</span>
+            <h3 class="step__t">{s.title}</h3>
+            <p class="step__b">{s.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 6. Industries -->
+  <section class="band">
+    <div class="wrap">
+      <div class="rule">
+        <span class="label">Industries // 05</span>
+        <span class="label">why limit a good idea</span>
+      </div>
+      <h2>We don't really pick a lane.</h2>
+      <p class="lede lanes__lede">Why limit a good idea?</p>
+    </div>
+
+    <div class="marquee" data-marquee>
+      <ul class="marquee__track lanes">
+        {industries.map((i) => <li>{i}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7. Contact CTA -->
+  <section class="band band--surface">
+    <div class="wrap cta">
+      <div class="rule">
+        <span class="label">Contact // 06</span>
+        <span class="label">let's talk</span>
+      </div>
+      <p class="pull">Have a thought? Let's see where it goes.</p>
+      <div class="hero__cta">
+        <a class="btn" href="/contact">Start a brief</a>
+        <a class="btn btn--quiet" href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding-block: clamp(3rem, 8vw, 5.5rem) clamp(2.5rem, 6vw, 4rem); }
+  .hero h1 { max-width: 14ch; margin-bottom: var(--s-5); }
+  .hero__strap {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: var(--fs-lg);
+    letter-spacing: -0.02em;
+    max-width: 30ch;
+    margin-bottom: var(--s-4);
+  }
+  .hero__body { color: var(--fg-muted); max-width: 54ch; margin-bottom: var(--s-6); }
+  .hero__cta { display: flex; gap: var(--s-3); flex-wrap: wrap; }
+
+  .about__lede { margin-bottom: var(--s-6); }
+
+  /* services */
+  .svc {
+    list-style: none; margin: var(--s-7) 0 0; padding: 0;
+    display: grid; gap: var(--s-6) var(--s-5);
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+  .svc__item { min-width: 0; }
+  .svc__link { display: flex; flex-direction: column; gap: var(--s-3); text-decoration: none; color: inherit; }
+  .svc__plate {
+    aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--r-md);
+    background: var(--surface-2); position: relative;
+  }
+  .svc__plate :global(img) {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    transition: transform 400ms cubic-bezier(.2, 0, .2, 1);
+  }
+  .svc__link:hover .svc__plate :global(img) { transform: scale(1.025); }
+  .svc__entry { font-size: var(--fs-sm); color: var(--fg-muted); margin: 0; }
+  .svc__title { margin: 0; }
+  .svc__link:hover .svc__title { text-decoration: underline; text-underline-offset: 3px; }
+  .svc__line { font-size: var(--fs-sm); color: var(--fg-muted); margin: 0; max-width: 34ch; }
+
+  /* featured grid */
+  .grid {
+    display: grid; gap: var(--s-7) var(--s-5);
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    margin: var(--s-7) 0 var(--s-6);
+  }
+  .home__more { margin-top: var(--s-2); }
+
+  /* process */
+  .steps {
+    list-style: none; margin: var(--s-7) 0 0; padding: 0;
+    display: grid; gap: 1px; background: var(--inverse-rule);
+    border: 1px solid var(--inverse-rule); border-radius: var(--r-md); overflow: hidden;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  }
+  .step { background: var(--inverse-bg); padding: var(--s-5); min-width: 0; }
+  .step__n {
+    font-family: var(--font-mono); font-size: var(--fs-xs);
+    letter-spacing: 0.1em; color: var(--accent-on-inverse);
+  }
+  .step__t { margin: var(--s-3) 0 var(--s-2); }
+  .step__b { font-size: var(--fs-sm); color: var(--inverse-muted); }
+
+  /* industries — a marquee rather than a static chip wall */
+  .lanes__lede { margin-bottom: var(--s-6); }
+  .lanes {
+    list-style: none; margin: 0; padding: 0;
+    display: flex; gap: var(--s-2); flex: 0 0 auto;
+  }
+  .lanes li {
+    font-family: var(--font-display); font-weight: 500; font-size: var(--fs-md);
+    background: var(--surface-2); border-radius: var(--r-sm);
+    padding: 0.55rem 1rem; white-space: nowrap;
+  }
+  /* No JS, no animation — so let it wrap into a readable block instead. */
+  html:not(.js) .marquee { mask-image: none; -webkit-mask-image: none; }
+  html:not(.js) .lanes { flex-wrap: wrap; }
+
+  .cta .pull { max-width: 20ch; margin-bottom: var(--s-6); }
+</style>

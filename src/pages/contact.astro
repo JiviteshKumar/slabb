@@ -1,0 +1,307 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, services } from '../data/site';
+---
+
+<Base
+  title="Contact"
+  description="Have a project, a brief, an idea or just a starting point? Tell us a little about it. We'll take it from there."
+  image="/images/og/page-contact.jpg"
+  breadcrumbs={[{ name: 'Contact', href: '/contact' }]}
+>
+  <section class="wrap intro" data-seq>
+    <div class="rule">
+      <span class="label">Contact // let’s talk</span>
+      <span class="label">{site.city}</span>
+    </div>
+    <h1>Let’s make something happen.</h1>
+    <p class="lede">
+      Have a project, a brief, an idea or just a starting point? Tell us a little
+      about it. We’ll take it from there.
+    </p>
+  </section>
+
+  <section class="wrap form-section">
+    <div class="cols" data-reveal-group>
+      <form
+        class="fields"
+        id="brief-form"
+        name="brief"
+        method="POST"
+        action="/thanks"
+        data-netlify="true"
+        netlify-honeypot="company-website"
+      >
+        <input type="hidden" name="form-name" value="brief" />
+        <p class="hp">
+          <label>Leave this empty <input name="company-website" tabindex="-1" autocomplete="off" /></label>
+        </p>
+
+        <p class="sentence" id="sentence">
+          I have <span class="slot is-empty" id="sRoot">a starting point</span>
+          and I want <span class="slot is-empty" id="sWant">something to happen</span>,
+          for <span class="slot is-empty" id="sBrand">my brand</span>,
+          <span class="slot is-empty" id="sWhen">sometime soon</span>.
+        </p>
+
+        <div class="field">
+          <label for="fService">Where you’re starting from</label>
+          <select id="fService" name="service">
+            <option value="">Choose one</option>
+            {services.map((s) => (
+              <option value={s.title} data-entry={s.entry}>{s.entry}</option>
+            ))}
+            <option value="Not sure yet" data-entry="I’m not sure yet">I’m not sure yet</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="fWant">What you want to happen</label>
+          <input id="fWant" name="goal" type="text"
+                 placeholder="people to remember the room they walked into" />
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="fBrand">Brand or project</label>
+            <input id="fBrand" name="brand" type="text" placeholder="Your brand" />
+          </div>
+          <div class="field">
+            <label for="fWhen">Timing</label>
+            <select id="fWhen" name="timing">
+              <option value="">Choose one</option>
+              <option value="in the next few weeks">In the next few weeks</option>
+              <option value="this quarter">This quarter</option>
+              <option value="later this year">Later this year</option>
+              <option value="around a specific date">Around a specific date</option>
+              <option value="still figuring it out">Still figuring it out</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="fName">Your name</label>
+            <input id="fName" name="name" type="text" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="fEmail">Email</label>
+            <input id="fEmail" name="email" type="email" autocomplete="email" required />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="fPhone">Phone <span class="opt">optional</span></label>
+            <input id="fPhone" name="phone" type="tel" autocomplete="tel" />
+          </div>
+          <div class="field">
+            <label for="fBudget">Rough budget <span class="opt">optional</span></label>
+            <select id="fBudget" name="budget">
+              <option value="">Not sure yet</option>
+              <option value="Under ₹1L">Under ₹1L</option>
+              <option value="₹1L – ₹5L">₹1L – ₹5L</option>
+              <option value="₹5L – ₹15L">₹5L – ₹15L</option>
+              <option value="₹15L+">₹15L+</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="fMore">Anything else</label>
+          <textarea id="fMore" name="notes"
+            placeholder="References, constraints, the thing you can’t stop thinking about."></textarea>
+        </div>
+
+        <input type="hidden" name="brief" id="fBriefText" />
+
+        <div class="actions">
+          <button class="btn" type="submit">Send the brief</button>
+          <button class="btn btn--quiet" type="button" id="copyBrief">Copy it instead</button>
+        </div>
+        <p class="hint" id="formNote">
+          We read everything that comes in and reply from {site.email}. Prefer not to
+          use a form? Copy the brief and email it — that works just as well.
+        </p>
+      </form>
+
+      <aside class="side" data-reveal>
+        <h2 class="side__h">Your brief, as it reads</h2>
+        <div class="preview" id="preview" aria-live="polite"></div>
+
+        <h2 class="side__h side__h--sp">Or reach us directly</h2>
+        <dl class="direct">
+          <div>
+            <dt>Email</dt>
+            <dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
+          </div>
+          <div>
+            <dt>Phone</dt>
+            <dd><a href={`tel:${site.phoneHref}`}>{site.phone}</a></dd>
+          </div>
+          <div>
+            <dt>Instagram</dt>
+            <dd><a href={site.instagramUrl} target="_blank" rel="noopener">@{site.instagram}</a></dd>
+          </div>
+          <div>
+            <dt>Based in</dt>
+            <dd>{site.city}</dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const $ = (id: string) => document.getElementById(id) as HTMLElement;
+  const val = (id: string) =>
+    (document.getElementById(id) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | null)?.value.trim() ?? '';
+
+  const slots = { root: $('sRoot'), want: $('sWant'), brand: $('sBrand'), when: $('sWhen') };
+  const preview = $('preview');
+  const briefField = document.getElementById('fBriefText') as HTMLInputElement;
+
+  function setSlot(el: HTMLElement, v: string, fallback: string) {
+    el.textContent = v || fallback;
+    el.classList.toggle('is-empty', !v);
+  }
+
+  function entryPhrase() {
+    const sel = document.getElementById('fService') as HTMLSelectElement;
+    const opt = sel.selectedOptions[0];
+    if (!sel.value || !opt) return '';
+    const e = opt.dataset.entry || '';
+    // "You have a space?" -> "a space"
+    const m = e.match(/^You (?:have|want to give people|want people to feel)\s+(.+?)\??$/i);
+    return m ? m[1] : e.replace(/\?$/, '');
+  }
+
+  function render() {
+    const root = entryPhrase();
+    const want = val('fWant');
+    const brand = val('fBrand');
+    const when = val('fWhen');
+
+    setSlot(slots.root, root, 'a starting point');
+    setSlot(slots.want, want, 'something to happen');
+    setSlot(slots.brand, brand, 'my brand');
+    setSlot(slots.when, when, 'sometime soon');
+
+    const lines = ['Hi Slabb,', ''];
+    lines.push(
+      `I have ${root || 'a starting point'} and I want ${want || 'something to happen'}, ` +
+      `for ${brand || 'my brand'}, ${when || 'sometime soon'}.`
+    );
+    const notes = val('fMore');
+    if (notes) lines.push('', notes);
+    const budget = val('fBudget');
+    if (budget) lines.push('', `Rough budget: ${budget}`);
+
+    const name = val('fName');
+    const email = val('fEmail');
+    const phone = val('fPhone');
+    if (name || email || phone) {
+      lines.push('');
+      if (name) lines.push(name);
+      if (email) lines.push(email);
+      if (phone) lines.push(phone);
+    }
+
+    const text = lines.join('\n');
+    preview.textContent = text;
+    briefField.value = text;
+  }
+
+  for (const id of ['fService', 'fWant', 'fBrand', 'fWhen', 'fName', 'fEmail', 'fPhone', 'fBudget', 'fMore']) {
+    const el = document.getElementById(id);
+    el?.addEventListener('input', render);
+    el?.addEventListener('change', render);
+  }
+
+  const copyBtn = document.getElementById('copyBrief') as HTMLButtonElement;
+  copyBtn.addEventListener('click', async () => {
+    const original = copyBtn.textContent;
+    try {
+      await navigator.clipboard.writeText(preview.textContent || '');
+      copyBtn.textContent = 'Copied';
+    } catch {
+      const r = document.createRange();
+      r.selectNodeContents(preview);
+      const sel = window.getSelection();
+      sel?.removeAllRanges();
+      sel?.addRange(r);
+      copyBtn.textContent = 'Selected — press Ctrl/Cmd + C';
+    }
+    setTimeout(() => (copyBtn.textContent = original), 2200);
+  });
+
+  render();
+</script>
+
+<style>
+  .intro { padding-block: clamp(2.5rem, 6vw, 4rem) clamp(1rem, 2vw, 1.5rem); }
+  .intro h1 { max-width: 14ch; margin-bottom: var(--s-4); }
+
+  .form-section { padding-bottom: var(--s-9); }
+  .cols { display: grid; gap: var(--s-7); grid-template-columns: 1fr; align-items: start; }
+  @media (min-width: 920px) { .cols { grid-template-columns: 1.25fr 1fr; gap: var(--s-8); } }
+
+  .hp { position: absolute; left: -9999px; }
+
+  .sentence {
+    font-family: var(--font-display); font-weight: 500;
+    font-size: var(--fs-xl); line-height: 1.5; letter-spacing: -0.02em;
+    margin: 0 0 var(--s-6); max-width: 34ch;
+  }
+  .slot { color: var(--accent-text); border-bottom: 2px solid var(--accent); }
+  .slot.is-empty { color: var(--fg-faint); border-bottom-style: dashed; border-bottom-color: var(--rule-strong); }
+
+  .fields { display: grid; gap: var(--s-4); }
+  .field { display: grid; gap: var(--s-1); min-width: 0; }
+  .field label {
+    font-size: var(--fs-sm); font-weight: 500; color: var(--fg-muted);
+  }
+  .opt { color: var(--fg-faint); font-weight: 400; }
+  .field input, .field select, .field textarea {
+    font-family: var(--font-body); font-size: var(--fs-base); color: var(--fg);
+    background: var(--bg); border: 1px solid var(--rule); border-radius: var(--r-sm);
+    padding: 0.7rem 0.8rem; width: 100%; min-width: 0;
+    transition: border-color 140ms ease;
+  }
+  .field textarea { resize: vertical; min-height: 5.5rem; }
+  .field input:hover, .field select:hover, .field textarea:hover { border-color: var(--rule-strong); }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); }
+
+  .row { display: grid; gap: var(--s-4); grid-template-columns: 1fr; }
+  @media (min-width: 540px) { .row { grid-template-columns: 1fr 1fr; } }
+
+  .actions { display: flex; gap: var(--s-3); flex-wrap: wrap; margin-top: var(--s-2); }
+  .hint { font-size: var(--fs-sm); color: var(--fg-muted); margin: 0; }
+
+  .side { min-width: 0; }
+  .side__h {
+    font-family: var(--font-body); font-size: var(--fs-xs); font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-muted);
+    margin: 0 0 var(--s-3);
+  }
+  .side__h--sp { margin-top: var(--s-7); }
+
+  .preview {
+    background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r-md);
+    padding: var(--s-5); font-size: var(--fs-sm); line-height: 1.7;
+    white-space: pre-wrap; word-break: break-word; min-height: 9rem;
+  }
+
+  .direct { display: grid; gap: var(--s-4); margin: 0; }
+  .direct dt {
+    font-size: var(--fs-xs); letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--fg-muted); margin-bottom: var(--s-1);
+  }
+  .direct dd {
+    margin: 0; font-family: var(--font-display); font-weight: 500;
+    font-size: var(--fs-md); word-break: break-word;
+  }
+  .direct a { text-decoration: none; border-bottom: 1px solid var(--rule-strong); }
+  .direct a:hover { border-bottom-color: var(--accent); }
+</style>

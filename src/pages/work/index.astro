@@ -1,0 +1,142 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { categories } from '../../data/site';
+
+const all = (await getCollection('projects', (p) => !p.data.draft)).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+// Only offer a filter that actually has work behind it.
+const live = categories.filter((c) => all.some((p) => p.data.categories.includes(c as never)));
+---
+
+<Base
+  title="Our work"
+  description="Experiences, brand and creative, social and content, décor and spaces, gifting and photography. Selected projects from Slabb."
+  image="/images/og/page-work.jpg"
+  breadcrumbs={[{ name: 'Our work', href: '/work' }]}
+>
+  <section class="wrap intro" data-seq>
+    <div class="rule">
+      <span class="label">Work // portfolio</span>
+      <span class="label">{all.length} projects</span>
+    </div>
+    <h1>Things we've brought to life.</h1>
+    <p class="lede">
+      A brand identity. A campaign. A dinner. A wellness morning. A gift box. A
+      tablescape. We don't really care how big the brief is — we care if it's interesting.
+    </p>
+  </section>
+
+  <section class="wrap">
+    <div class="filters" role="group" aria-label="Filter work by category">
+      <button type="button" class="filter" data-cat="" aria-pressed="true">All work</button>
+      {live.map((c) => (
+        <button type="button" class="filter" data-cat={c} aria-pressed="false">{c}</button>
+      ))}
+    </div>
+    <p class="count" role="status" id="count"></p>
+
+    <div class="grid" id="grid" data-reveal-group>
+      {all.map((p, i) => (
+        <div class="cell" data-reveal data-cats={p.data.categories.join('|')}>
+          <ProjectCard project={p} eager={i < 3} as="h2" />
+        </div>
+      ))}
+    </div>
+
+    <p class="empty" id="empty" hidden>
+      Nothing filed under that one yet — but it's the kind of brief we'd take.
+      <a href="/contact">Tell us about it</a>.
+    </p>
+  </section>
+
+  <section class="band band--ink cta">
+    <div class="wrap">
+      <p class="pull">Have something similar in mind?</p>
+      <a class="btn btn--quiet" href="/contact">Get in touch</a>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { animateGrid } from '../../scripts/motion';
+
+  const grid = document.getElementById('grid');
+  const countEl = document.getElementById('count');
+  const emptyEl = document.getElementById('empty');
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.filter'));
+  const cells = Array.from(document.querySelectorAll<HTMLElement>('.cell'));
+
+  function apply(cat: string, push: boolean) {
+    let shown = 0;
+    for (const cell of cells) {
+      const cats = (cell.dataset.cats || '').split('|');
+      const match = !cat || cats.includes(cat);
+      cell.hidden = !match;
+      if (match) shown++;
+    }
+    for (const b of buttons) {
+      b.setAttribute('aria-pressed', String((b.dataset.cat || '') === cat));
+    }
+    countEl!.textContent = `${shown} ${shown === 1 ? 'project' : 'projects'}`;
+    emptyEl!.hidden = shown !== 0;
+
+    if (push) {
+      const url = new URL(window.location.href);
+      if (cat) url.searchParams.set('c', cat);
+      else url.searchParams.delete('c');
+      history.replaceState(null, '', url);
+    }
+  }
+
+  for (const b of buttons) {
+    b.addEventListener('click', () => {
+      // FLIP the grid so cards slide to their new places instead of jumping.
+      animateGrid(grid as HTMLElement, () => apply(b.dataset.cat || '', true));
+    });
+  }
+
+  apply(new URL(window.location.href).searchParams.get('c') || '', false);
+  grid?.removeAttribute('data-unfiltered');
+</script>
+
+<style>
+  .intro { padding-block: clamp(2.5rem, 6vw, 4rem) clamp(1.5rem, 3vw, 2rem); }
+  .intro h1 { max-width: 16ch; margin-bottom: var(--s-4); }
+
+  .filters { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-bottom: var(--s-4); }
+  .filter {
+    font-family: var(--font-body); font-size: var(--fs-sm); line-height: 1;
+    color: var(--fg-muted); background: transparent;
+    border: 1px solid var(--rule); border-radius: var(--r-pill);
+    padding: 0.5rem 0.9rem; cursor: pointer;
+    transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+  }
+  .filter:hover { color: var(--fg); border-color: var(--fg-muted); background: var(--surface-2); }
+  .filter[aria-pressed='true'] {
+    color: var(--inverse-fg); background: var(--inverse-bg); border-color: var(--inverse-bg);
+  }
+
+  .count {
+    font-size: var(--fs-xs); letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--fg-muted); margin: 0 0 var(--s-6); min-height: 1.2em;
+  }
+
+  .grid {
+    display: grid; gap: var(--s-7) var(--s-5);
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    padding-bottom: var(--s-8);
+  }
+  .cell { min-width: 0; }
+
+  .empty {
+    border: 1px dashed var(--rule); border-radius: var(--r-md);
+    padding: var(--s-6); text-align: center; color: var(--fg-muted);
+    margin-bottom: var(--s-8);
+  }
+
+  .cta .pull { max-width: 18ch; margin-bottom: var(--s-5); }
+</style>

@@ -1,0 +1,106 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  /** Priority load for the first row. */
+  eager?: boolean;
+  /** Heading level, so the document outline never skips a step. */
+  as?: 'h2' | 'h3';
+}
+const { project, eager = false, as: Heading = 'h3' } = Astro.props;
+const d = project.data;
+const href = `/work/${project.id}`;
+---
+
+<article class="card">
+  <a class="card__link" href={href}>
+    <div class="card__plate">
+      {d.cover ? (
+        <Image
+          src={d.cover}
+          alt={d.coverAlt}
+          widths={[320, 480, 720]}
+          sizes="(min-width: 980px) 360px, (min-width: 640px) 45vw, 90vw"
+          loading={eager ? 'eager' : 'lazy'}
+          fetchpriority={eager ? 'high' : undefined}
+        />
+      ) : (
+        <span class="card__fallback">{d.client}</span>
+      )}
+    </div>
+
+    <p class="card__eyebrow">{d.categories[0]}</p>
+    <Heading class="card__title">{d.title}</Heading>
+    <p class="card__summary">{d.summary}</p>
+  </a>
+
+  {d.services.length > 0 && (
+    <ul class="tags card__tags">
+      {d.services.slice(0, 4).map((s) => <li class="tag">{s}</li>)}
+    </ul>
+  )}
+</article>
+
+<style>
+  .card { display: flex; flex-direction: column; gap: var(--s-3); min-width: 0; }
+
+  .card__link {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .card__plate {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: var(--r-md);
+    background: var(--surface-2);
+    display: grid;
+    place-items: center;
+    padding: var(--s-4);
+  }
+  .card__plate :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 400ms cubic-bezier(.2, 0, .2, 1);
+  }
+  .card__link:hover .card__plate :global(img) { transform: scale(1.025); }
+
+  .card__fallback {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--fs-lg);
+    letter-spacing: -0.02em;
+    text-align: center;
+    color: var(--fg-faint);
+    text-wrap: balance;
+  }
+
+  /* Role 2 of 2 for wide-tracked uppercase. */
+  .card__eyebrow {
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    margin: 0;
+  }
+
+  .card__title {
+    font-size: var(--fs-lg);
+    margin: 0;
+  }
+  .card__link:hover .card__title { text-decoration: underline; text-underline-offset: 3px; }
+
+  .card__summary { font-size: var(--fs-sm); color: var(--fg-muted); margin: 0; }
+
+  .card__tags { margin: 0; padding: 0; list-style: none; }
+</style>

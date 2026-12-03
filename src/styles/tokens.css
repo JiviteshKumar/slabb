@@ -1,0 +1,291 @@
+/* ------------------------------------------------------------------
+   Slabb design tokens
+   Palette sampled from the brand deck and confirmed against the logo
+   supplied in Sitemap Slabb Website.pdf (#102A56).
+
+   Three corrections applied from the unslop review (see DESIGN.md):
+   1. Wide-tracked uppercase is reserved for two roles, not six.
+   2. Radius by size. Pills mean "interactive", rectangles mean "label".
+   3. The accent appears once or twice per screen, never as decoration.
+   ------------------------------------------------------------------ */
+
+:root {
+  /* brand */
+  --ink:            #102A56;
+  --paper:          #F8F7F2;
+  --marigold:       #E2762F;
+  --marigold-deep:  #B4531B;
+
+  /* roles — light */
+  --bg:             var(--paper);
+  --fg:             var(--ink);
+  /* Contrast-checked against every ground each is used on (see DESIGN.md).
+     --fg-faint clears AA on paper and surface; on surface-2 keep it to large
+     text only, which is the one place it is used there. */
+  --fg-muted:       #536587;
+  --fg-faint:       #60718E;
+  --rule:           #DED8CA;
+  --rule-strong:    #C7BFAC;
+  --surface:        #F2EEE4;
+  --surface-2:      #EAE4D6;
+  --inverse-bg:     var(--ink);
+  --inverse-fg:     #F3F0E8;
+  --inverse-muted:  #9FB0CC;
+  --inverse-rule:   rgba(243, 240, 232, .18);
+  --accent:         var(--marigold);
+  --accent-text:    #AD501A;
+  /* On an ink band the ground flips with the theme, so the accent must too. */
+  --accent-on-inverse: var(--marigold);
+  --focus:          #AD501A;
+
+  /* type */
+  --font-display: "Outfit", "Segoe UI", system-ui, sans-serif;
+  --font-body:    "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-serif:   "Instrument Serif", Georgia, serif;
+  --font-mono:    ui-monospace, "Cascadia Mono", Menlo, monospace;
+
+  --fs-xs:   0.75rem;
+  --fs-sm:   0.875rem;
+  --fs-base: 1rem;
+  --fs-md:   1.0625rem;
+  --fs-lg:   clamp(1.125rem, 1.6vw, 1.3125rem);
+  --fs-xl:   clamp(1.375rem, 2.4vw, 1.75rem);
+  --fs-2xl:  clamp(1.625rem, 3.4vw, 2.375rem);
+  --fs-3xl:  clamp(2rem, 5vw, 3.25rem);
+  --fs-4xl:  clamp(2.25rem, 6.4vw, 4.25rem);
+
+  --lh-tight: 1.08;
+  --lh-head:  1.18;
+  --lh-body:  1.65;
+
+  /* space — 4px scale */
+  --s-1: 0.25rem;  --s-2: 0.5rem;   --s-3: 0.75rem;  --s-4: 1rem;
+  --s-5: 1.5rem;   --s-6: 2rem;     --s-7: 2.5rem;   --s-8: 3rem;
+  --s-9: 4rem;     --s-10: 5rem;
+
+  --band:   clamp(3rem, 7vw, 5.5rem);
+  --gutter: max(20px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(20px, env(safe-area-inset-right, 0px));
+  --max:    1180px;
+  --measure: 68ch;
+
+  /* radius by size: label < control < surface < pill */
+  --r-sm:   3px;
+  --r-md:   6px;
+  --r-lg:   10px;
+  --r-pill: 999px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:            #0B1E3F;
+    --fg:            #F1EEE6;
+    --fg-muted:      #9BACC9;
+    --fg-faint:      #7C8EAD;
+    --rule:          #1E3461;
+    --rule-strong:   #2A4475;
+    --surface:       #0F2447;
+    --surface-2:     #152E54;
+    --inverse-bg:    #F3F0E8;
+    --inverse-fg:    #0B1E3F;
+    --inverse-muted: #4A5E80;
+    --inverse-rule:  rgba(16, 42, 86, .16);
+    --accent:        #F0914A;
+    --accent-text:   #F2A368;
+    --accent-on-inverse: #AD520E;
+    --focus:         #F0914A;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:            #0B1E3F;
+  --fg:            #F1EEE6;
+  --fg-muted:      #9BACC9;
+  --fg-faint:      #7C8EAD;
+  --rule:          #1E3461;
+  --rule-strong:   #2A4475;
+  --surface:       #0F2447;
+  --surface-2:     #152E54;
+  --inverse-bg:    #F3F0E8;
+  --inverse-fg:    #0B1E3F;
+  --inverse-muted: #4A5E80;
+  --inverse-rule:  rgba(16, 42, 86, .16);
+  --accent:        #F0914A;
+  --accent-text:   #F2A368;
+  --accent-on-inverse: #AD520E;
+  --focus:         #F0914A;
+  color-scheme: dark;
+}
+
+/* ---------------- base ---------------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img, svg, video { display: block; max-width: 100%; }
+img { height: auto; }
+
+a { color: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: var(--r-sm);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: var(--lh-head);
+  margin: 0;
+  text-wrap: balance;
+}
+h1 { font-size: var(--fs-4xl); line-height: var(--lh-tight); letter-spacing: -0.038em; }
+h2 { font-size: var(--fs-2xl); }
+h3 { font-size: var(--fs-lg); letter-spacing: -0.02em; }
+h4 { font-size: var(--fs-md); letter-spacing: -0.015em; }
+
+p { margin: 0; max-width: var(--measure); }
+
+/* numbers that sit in columns line up */
+.num, table td, time { font-variant-numeric: tabular-nums; }
+
+/* ---------------- shared pieces ---------------- */
+
+.wrap {
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter-r);
+}
+
+/* Role 1 of 2 for wide-tracked uppercase: the deck's running header.
+   Role 2 is the project category eyebrow. Nowhere else. */
+.label {
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+.rule {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s-4);
+  border-top: 1px solid var(--rule);
+  padding-top: var(--s-3);
+  margin-bottom: var(--s-7);
+}
+.rule > :last-child { text-align: right; }
+
+.band { padding-block: var(--band); }
+.band--ink { background: var(--inverse-bg); color: var(--inverse-fg); }
+.band--ink .label { color: var(--inverse-muted); }
+.band--ink .rule { border-top-color: var(--inverse-rule); }
+.band--surface { background: var(--surface); }
+
+.lede {
+  font-size: var(--fs-lg);
+  color: var(--fg-muted);
+  max-width: 56ch;
+}
+.band--ink .lede { color: var(--inverse-muted); }
+
+/* Buttons: pill = interactive. Hover is a surface step, press is a small
+   scale down — not a lift, not transition-all. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  line-height: 1;
+  padding: 0.8rem 1.25rem;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--inverse-bg);
+  background: var(--inverse-bg);
+  color: var(--inverse-fg);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 90ms ease;
+}
+.btn:hover { background: color-mix(in srgb, var(--inverse-bg) 86%, var(--bg)); }
+.btn:active { transform: scale(0.985); }
+
+.btn--quiet {
+  background: transparent;
+  color: var(--fg);
+  border-color: var(--rule-strong);
+}
+.btn--quiet:hover { background: var(--surface-2); border-color: var(--fg-muted); }
+
+.band--ink .btn--quiet { color: var(--inverse-fg); border-color: var(--inverse-rule); }
+.band--ink .btn--quiet:hover { background: rgba(243,240,232,.08); border-color: var(--inverse-muted); }
+
+/* Static labels are rectangles, so they never read as something to click. */
+.tag {
+  display: inline-block;
+  font-size: var(--fs-xs);
+  color: var(--fg-muted);
+  background: var(--surface-2);
+  border-radius: var(--r-sm);
+  padding: 0.22rem 0.5rem;
+  white-space: nowrap;
+}
+.tags { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+
+.pull {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: var(--fs-2xl);
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+.skip:focus {
+  left: var(--gutter);
+  top: var(--s-2);
+  z-index: 100;
+  background: var(--bg);
+  color: var(--fg);
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid var(--fg);
+  border-radius: var(--r-sm);
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

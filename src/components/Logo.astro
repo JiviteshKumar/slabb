@@ -1,0 +1,56 @@
+---
+import { Image } from 'astro:assets';
+import navy from '../assets/wordmark-navy.png';
+import cream from '../assets/wordmark-cream.png';
+
+interface Props {
+  /** Rendered width in px. The source is 1904×583. */
+  width?: number;
+  class?: string;
+}
+const { width = 118, class: className = '' } = Astro.props;
+const height = Math.round((width * 583) / 1904);
+---
+
+<span class={`logo ${className}`} style={`--logo-w:${width}px`}>
+  <Image
+    class="logo__ink"
+    src={navy}
+    alt="Slabb"
+    width={width}
+    height={height}
+    densities={[1, 2]}
+    loading="eager"
+    decoding="async"
+  />
+  <Image
+    class="logo__paper"
+    src={cream}
+    alt=""
+    aria-hidden="true"
+    width={width}
+    height={height}
+    densities={[1, 2]}
+    loading="eager"
+    decoding="async"
+  />
+</span>
+
+<style>
+  .logo { display: inline-block; line-height: 0; width: var(--logo-w); }
+  .logo :global(img) { width: 100%; height: auto; }
+  .logo :global(.logo__paper) { display: none; }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .logo :global(.logo__ink) { display: none; }
+    :global(:root:not([data-theme='light'])) .logo :global(.logo__paper) { display: block; }
+  }
+  :global(:root[data-theme='dark']) .logo :global(.logo__ink) { display: none; }
+  :global(:root[data-theme='dark']) .logo :global(.logo__paper) { display: block; }
+
+  /* On an ink band the logo always needs the paper version. */
+  :global(.band--ink) .logo :global(.logo__ink),
+  :global(.on-ink) .logo :global(.logo__ink) { display: none; }
+  :global(.band--ink) .logo :global(.logo__paper),
+  :global(.on-ink) .logo :global(.logo__paper) { display: block; }
+</style>

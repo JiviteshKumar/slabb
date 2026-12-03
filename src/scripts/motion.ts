@@ -143,6 +143,139 @@ function marquee() {
   });
 }
 
+/* ------------------------------------------------------------- hairlines */
+
+/** The deck's running rule draws itself in when its section arrives. */
+function rules() {
+  const bars = Array.from(document.querySelectorAll<HTMLElement>('.rule'));
+  if (!bars.length) return;
+  if (reduced() || !('IntersectionObserver' in window)) {
+    bars.forEach((b) => b.classList.add('is-drawn'));
+    return;
+  }
+  const io = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('is-drawn');
+        io.unobserve(e.target);
+      }),
+    { rootMargin: '0px 0px -5% 0px' },
+  );
+  bars.forEach((b) => io.observe(b));
+}
+
+/* ---------------------------------------------------------- nav underline */
+
+function navInk() {
+  const list = document.querySelector<HTMLElement>('.nav__links');
+  if (!list || reduced()) return;
+
+  const links = Array.from(list.querySelectorAll<HTMLAnchorElement>('a'));
+  const current = links.find((a) => a.getAttribute('aria-current') === 'page');
+  const ink = document.createElement('span');
+  ink.className = 'nav__ink';
+  list.appendChild(ink);
+
+  const moveTo = (el: HTMLElement | undefined) => {
+    if (!el) {
+      ink.classList.remove('is-on');
+      return;
+    }
+    // Both are positioned against the same container, so offsets are enough —
+    // and they survive the nav wrapping onto two lines at phone width.
+    ink.style.width = `${el.offsetWidth}px`;
+    ink.style.transform = `translate(${el.offsetLeft}px, 0)`;
+    ink.style.top = `${el.offsetTop + el.offsetHeight - 1}px`;
+    ink.classList.add('is-on');
+  };
+
+  const home = () => moveTo(current);
+  links.forEach((a) => {
+    a.addEventListener('mouseenter', () => moveTo(a));
+    a.addEventListener('focus', () => moveTo(a));
+  });
+  list.addEventListener('mouseleave', home);
+  list.addEventListener('focusout', home);
+  window.addEventListener('resize', home, { passive: true });
+
+  // Wait for webfonts: the links change width when Outfit and Inter land.
+  if (document.fonts?.ready) document.fonts.ready.then(home);
+  else home();
+}
+
+/* ---------------------------------------------------------- cursor badge */
+
+/** A "View project" puck that follows the pointer across the work grid. */
+function cursorBadge() {
+  if (reduced()) return;
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('.card__link'));
+  if (!cards.length) return;
+
+  const badge = document.createElement('div');
+  badge.className = 'cursor-badge';
+  badge.setAttribute('aria-hidden', 'true');
+  badge.textContent = 'View';
+  document.body.appendChild(badge);
+
+  let x = 0;
+  let y = 0;
+  let raf = 0;
+  const draw = () => {
+    badge.style.left = `${x}px`;
+    badge.style.top = `${y}px`;
+    raf = 0;
+  };
+  const onMove = (e: PointerEvent) => {
+    x = e.clientX;
+    y = e.clientY;
+    if (!raf) raf = requestAnimationFrame(draw);
+  };
+
+  cards.forEach((c) => {
+    c.addEventListener('pointerenter', (e) => {
+      onMove(e as PointerEvent);
+      draw();
+      badge.classList.add('is-on');
+    });
+    c.addEventListener('pointermove', onMove as EventListener);
+    c.addEventListener('pointerleave', () => badge.classList.remove('is-on'));
+  });
+  window.addEventListener('pagehide', () => badge.remove());
+}
+
+/* ------------------------------------------------- marquee follows scroll */
+
+function marqueeDirection() {
+  const tracks = Array.from(document.querySelectorAll<HTMLElement>('.marquee__track'));
+  if (!tracks.length || reduced()) return;
+  let last = window.scrollY;
+  let dir = 'normal';
+  let ticking = false;
+
+  const check = () => {
+    const now = window.scrollY;
+    const next = now < last ? 'reverse' : 'normal';
+    if (next !== dir) {
+      dir = next;
+      tracks.forEach((t) => (t.style.animationDirection = dir));
+    }
+    last = now;
+    ticking = false;
+  };
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(check);
+    },
+    { passive: true },
+  );
+}
+
 /* --------------------------------------------------------- cover morph ---- */
 
 /**
@@ -180,8 +313,12 @@ function coverMorph() {
 
 export function initMotion() {
   reveals();
+  rules();
   progress();
   marquee();
+  marqueeDirection();
+  navInk();
+  cursorBadge();
   coverMorph();
 }
 

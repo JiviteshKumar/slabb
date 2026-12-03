@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import SplitText from '../../components/SplitText.astro';
 import Base from '../../layouts/Base.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import { categories } from '../../data/site';
@@ -23,7 +24,7 @@ const live = categories.filter((c) => all.some((p) => p.data.categories.includes
       <span class="label">Work // portfolio</span>
       <span class="label">{all.length} projects</span>
     </div>
-    <h1>Things we've brought to life.</h1>
+    <h1 data-seq-skip><SplitText text="Things we've brought to life." /></h1>
     <p class="lede">
       A brand identity. A campaign. A dinner. A wellness morning. A gift box. A
       tablescape. We don't really care how big the brief is — we care if it's interesting.

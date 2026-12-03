@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import SplitText from '../components/SplitText.astro';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { services } from '../data/site';
@@ -51,7 +52,7 @@ const sections = services.map((s) => {
       <span class="label">What we do // services</span>
       <span class="label">six, on one page</span>
     </div>
-    <h1>Different briefs. Different possibilities.</h1>
+    <h1 data-seq-skip><SplitText text="Different briefs. Different possibilities." /></h1>
     <p class="lede">
       Six things we do. Most projects use two or three of them at once, which is
       usually the point.

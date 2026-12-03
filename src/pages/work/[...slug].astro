@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import SplitText from '../../components/SplitText.astro';
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
@@ -60,7 +61,7 @@ const servicesIn: Block['key'] = has('did') ? 'did' : 'intro';
         <span class="label">{d.client}</span>
         <span class="label">{d.categories.join(' · ')}</span>
       </div>
-      <h1>{d.title}</h1>
+      <h1 data-seq-skip><SplitText text={d.title} /></h1>
       <p class="head__summary">{d.summary}</p>
     </header>
 

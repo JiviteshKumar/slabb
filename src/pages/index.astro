@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import SplitText from '../components/SplitText.astro';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
@@ -33,7 +34,7 @@ const serviceCards = services.map((s) => {
       <span class="label">{site.domain} // creative house</span>
       <span class="label">Mumbai</span>
     </div>
-    <h1>Ideas take shape here.</h1>
+    <h1 data-seq-skip><SplitText text="Ideas take shape here." /></h1>
     <p class="hero__strap">{site.descriptor}</p>
     <p class="hero__body">
       We have ideas. We know how to build them. And we know what it takes to bring

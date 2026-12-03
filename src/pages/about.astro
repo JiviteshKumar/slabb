@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import SplitText from '../components/SplitText.astro';
 import Base from '../layouts/Base.astro';
 import { network, industries } from '../data/site';
 import studio from '../assets/studio-crew.png';
@@ -37,7 +38,7 @@ const beliefs = [
       <span class="label">About // who we are</span>
       <span class="label">Mumbai</span>
     </div>
-    <h1>So, what exactly is Slabb?</h1>
+    <h1 data-seq-skip><SplitText text="So, what exactly is Slabb?" /></h1>
     <p class="lede">
       A creative house. Not quite one thing — and we’ve stopped apologising for it.
     </p>

@@ -1,0 +1,43 @@
+---
+/**
+ * Splits a headline into word spans at build time so the kinetic reveal needs
+ * no JavaScript to lay out — only to animate. The words are real text nodes in
+ * document order with ordinary spaces between them, so screen readers and
+ * find-in-page read the line exactly as written.
+ */
+interface Props {
+  text: string;
+  /** Start the stagger later, when the headline is not the first thing in. */
+  delay?: number;
+  /** Per-word step in ms. */
+  step?: number;
+  class?: string;
+}
+const { text, delay = 0, step = 28, class: className = '' } = Astro.props;
+const words = text.split(/\s+/).filter(Boolean);
+---
+
+<span class={`split ${className}`} data-split>
+  {words.map((word, i) => (
+    <>
+      <span class="split__mask">
+        <span class="split__word" style={`--wd:${delay + i * step}ms`}>{word}</span>
+      </span>
+      {i < words.length - 1 ? ' ' : ''}
+    </>
+  ))}
+</span>
+
+<style>
+  .split { display: inline; }
+  /* The mask clips the word on its way up. The padding/margin pair keeps
+     descenders and accents from being shaved off by that clip. */
+  .split__mask {
+    display: inline-block;
+    overflow: hidden;
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
+    vertical-align: top;
+  }
+  .split__word { display: inline-block; }
+</style>

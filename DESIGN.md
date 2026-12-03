@@ -107,11 +107,16 @@ All of it lives in `src/styles/motion.css` and `src/scripts/motion.ts`.
 | Where | What happens |
 |---|---|
 | Page to page | Native cross-document view transitions. Clicking a work card morphs its photograph into the hero of the project page. |
-| Hero, every page | A short stagger: rule, heading, strapline, body, buttons. |
+| Headlines | Words rise out of a clip, 28ms apart. Split at build time by `SplitText.astro`, so the markup is real text with real spaces — screen readers and find-in-page read the line as written. |
+| Hero, every page | A short stagger on the rest: rule, strapline, body, buttons. |
 | Below the fold | Fade and rise with a 70ms stagger inside a group. Image plates wipe up from a `clip-path` instead of fading, which suits photography. |
+| Section rules | The deck's hairline draws itself in from the left as its section arrives. |
+| Hero and service images | Scroll-linked parallax drift via `animation-timeline: view()` — no scroll listener, runs on the compositor. Browsers without view timelines get a still image. |
 | Work filters | FLIP — positions are measured before the change and each card is played from where it was to where it landed, so nothing jumps. |
-| Industries | A marquee, paused on hover and on focus. |
-| Project pages | A 2px marigold scroll-progress bar. |
+| Work cards | A marigold "View" puck follows the pointer. Fine pointers only, so it never appears on touch. |
+| Navigation | A marigold rule slides between items on hover and returns to the current page. Re-measured after webfonts land, since the links change width. |
+| Project pages | Block numbers stick beside their block while it scrolls. A 2px scroll-progress bar across the top. |
+| Industries | A marquee that reverses direction when you scroll up, paused on hover and on focus. |
 | Cards | The title's underline grows from the left. Images scale 1.025. |
 | Buttons | Hover is a surface step; press is a 0.985 scale down. |
 
@@ -119,10 +124,17 @@ All of it lives in `src/styles/motion.css` and `src/scripts/motion.ts`.
 every revealable element to its own compositor layer for the life of the page, which
 on an image-heavy grid costs more than the transition it is meant to help.
 
-**The hero sequence is kept under half a second** on purpose. Every millisecond the
-headline spends at opacity 0 is a millisecond added to Largest Contentful Paint. The
-longer, more expressive reveals are reserved for content below the fold, where they
-are free. Measured: the h1 is at 0.86–0.98 opacity by the time fonts resolve.
+**Everything above the fold is kept under half a second** on purpose. Every
+millisecond the opening content spends hidden is a millisecond added to Largest
+Contentful Paint. The longer, more expressive reveals are reserved for content below
+the fold, where they are free.
+
+Measured after the motion went in: the LCP element is unchanged on every page (the
+hero paragraph on Home, the cover image on project pages — not the headline), LCP
+2.2–3.1s, CLS 0, and the whole motion layer adds about 1 KiB. Verified with motion
+explicitly enabled, because **headless Chrome defaults to
+`prefers-reduced-motion: reduce`** and will otherwise tell you the animations are
+fine when it never ran them.
 
 No floating shapes, gradients, glows or blurred blobs. Nothing animates on an
 infinite loop except the marquee, which stops on hover.

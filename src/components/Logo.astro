@@ -39,18 +39,11 @@ const height = Math.round((width * 583) / 1904);
 <style>
   .logo { display: inline-block; line-height: 0; width: var(--logo-w); }
   .logo :global(img) { width: 100%; height: auto; }
-  .logo :global(.logo__paper) { display: none; }
 
-  @media (prefers-color-scheme: dark) {
-    :global(:root:not([data-theme='light'])) .logo :global(.logo__ink) { display: none; }
-    :global(:root:not([data-theme='light'])) .logo :global(.logo__paper) { display: block; }
-  }
-  :global(:root[data-theme='dark']) .logo :global(.logo__ink) { display: none; }
-  :global(:root[data-theme='dark']) .logo :global(.logo__paper) { display: block; }
-
-  /* On an ink band the logo always needs the paper version. */
-  :global(.band--ink) .logo :global(.logo__ink),
-  :global(.on-ink) .logo :global(.logo__ink) { display: none; }
-  :global(.band--ink) .logo :global(.logo__paper),
-  :global(.on-ink) .logo :global(.logo__paper) { display: block; }
+  /* --logo-ink and --logo-paper are set in tokens.css: once for the page
+     ground, and again inside .band--ink, where the ground flips back. One
+     token instead of a stack of selectors, so an inverted band in dark mode
+     can't end up showing the cream wordmark on cream. */
+  .logo :global(.logo__ink) { display: var(--logo-ink, block); }
+  .logo :global(.logo__paper) { display: var(--logo-paper, none); }
 </style>

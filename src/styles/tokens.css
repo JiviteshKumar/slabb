@@ -69,6 +69,11 @@
   --max:    1180px;
   --measure: 68ch;
 
+  /* Which wordmark shows. The ground flips with the theme and flips again
+     inside an inverted band, so this is a token rather than a selector pile. */
+  --logo-ink: block;
+  --logo-paper: none;
+
   /* radius by size: label < control < surface < pill */
   --r-sm:   3px;
   --r-md:   6px;
@@ -94,6 +99,8 @@
     --accent-text:   #F2A368;
     --accent-on-inverse: #AD520E;
     --focus:         #F0914A;
+    --logo-ink:      none;
+    --logo-paper:    block;
     color-scheme: dark;
   }
 }
@@ -114,6 +121,8 @@
   --accent-text:   #F2A368;
   --accent-on-inverse: #AD520E;
   --focus:         #F0914A;
+  --logo-ink:      none;
+  --logo-paper:    block;
   color-scheme: dark;
 }
 
@@ -196,7 +205,18 @@ p { margin: 0; max-width: var(--measure); }
 .rule > :last-child { text-align: right; }
 
 .band { padding-block: var(--band); }
-.band--ink { background: var(--inverse-bg); color: var(--inverse-fg); }
+.band--ink {
+  background: var(--inverse-bg);
+  color: var(--inverse-fg);
+  /* Light theme: the band is navy, so the cream wordmark. */
+  --logo-ink: none;
+  --logo-paper: block;
+}
+/* Dark theme: the band is cream, so the navy wordmark goes back. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .band--ink { --logo-ink: block; --logo-paper: none; }
+}
+:root[data-theme='dark'] .band--ink { --logo-ink: block; --logo-paper: none; }
 .band--ink .label { color: var(--inverse-muted); }
 .band--ink .rule { border-top-color: var(--inverse-rule); }
 .band--surface { background: var(--surface); }

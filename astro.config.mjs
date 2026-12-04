@@ -1,8 +1,16 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
+// Two deployment targets, so both are env-driven:
+//   GitHub Pages  SITE_URL=https://jiviteshkumar.github.io  BASE_PATH=/slabb
+//   slabb.in      SITE_URL=https://slabb.in                 BASE_PATH=/
+// Defaults are the Pages build, because that is what ships today.
+const SITE = process.env.SITE_URL || 'https://jiviteshkumar.github.io';
+const BASE = process.env.BASE_PATH || '/slabb';
+
 export default defineConfig({
-  site: 'https://slabb.in',
+  site: SITE,
+  base: BASE,
   trailingSlash: 'ignore',
   integrations: [sitemap()],
   // 'directory' emits work/index.html, which every static host resolves.

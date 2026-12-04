@@ -1,3 +1,18 @@
+/**
+ * Prefix an app path with the deployment's base.
+ *
+ * On a custom domain the base is "/" and this is a no-op. On GitHub Pages the
+ * site is served under /slabb/, so every absolute link has to carry it or the
+ * whole nav 404s. Use this for every internal link; it leaves mailto:, tel:,
+ * http(s): and bare #anchors alone.
+ */
+export function path(p: string): string {
+  if (/^(https?:|mailto:|tel:|#)/.test(p)) return p;
+  const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+  if (!base) return p;
+  return p === '/' ? `${base}/` : `${base}${p.startsWith('/') ? p : `/${p}`}`;
+}
+
 export const site = {
   name: 'Slabb',
   domain: 'slabb.in',

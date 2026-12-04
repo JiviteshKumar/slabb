@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { site, nav } from '../data/site';
+import { site, nav, path } from '../data/site';
 const year = new Date().getFullYear();
 ---
 
@@ -21,7 +21,7 @@ const year = new Date().getFullYear();
       <nav class="foot__col" aria-label="Footer">
         <h2 class="foot__h">Pages</h2>
         <ul>
-          {nav.map((i) => <li><a href={i.href}>{i.label}</a></li>)}
+          {nav.map((i) => <li><a href={path(i.href)}>{i.label}</a></li>)}
         </ul>
       </nav>
 

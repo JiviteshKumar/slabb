@@ -1,10 +1,13 @@
 ---
-import '../styles/fonts.css';
+// The @font-face urls point at /fonts in public/, which moves when the site is
+// served under a base path. CSS can't read import.meta.env, so the sheet is
+// imported as text and its urls rewritten once, at build time.
+import fontFaces from '../styles/fonts.css?raw';
 import '../styles/tokens.css';
 import '../styles/motion.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import { site } from '../data/site';
+import { site, path } from '../data/site';
 
 interface Props {
   title: string;
@@ -29,20 +32,26 @@ const {
 } = Astro.props;
 
 const pageTitle = bareTitle ? title : `${title} — Slabb`;
-const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', site.url).href;
-const ogImage = new URL(image, site.url).href;
+
+// Astro.url.pathname already carries the deployment base, and Astro.site is the
+// origin for this build. Using site.url here instead would emit slabb.in URLs
+// from a GitHub Pages build.
+const origin = Astro.site ?? new URL(site.url);
+const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', origin).href;
+const ogImage = new URL(path(image), origin).href;
+const homeUrl = new URL(import.meta.env.BASE_URL, origin).href;
 
 const organisation = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
-  '@id': `${site.url}/#organization`,
+  '@id': `${homeUrl}#organization`,
   name: 'Slabb',
-  url: site.url,
+  url: homeUrl,
   email: site.email,
   telephone: site.phoneHref,
   description: site.blurb,
   slogan: site.descriptor,
-  logo: new URL('/images/slabb-wordmark.png', site.url).href,
+  logo: new URL(path('/images/slabb-wordmark.png'), origin).href,
   image: ogImage,
   address: { '@type': 'PostalAddress', addressLocality: 'Mumbai', addressCountry: 'IN' },
   areaServed: 'IN',
@@ -62,13 +71,16 @@ const crumbs =
           '@type': 'ListItem',
           position: i + 1,
           name: b.name,
-          item: new URL(b.href, site.url).href,
+          item: new URL(path(b.href), origin).href,
         })),
       }
     : null;
 
 // Analytics stays off until a domain is set. See README.
 const plausible = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN;
+
+const basePrefix = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const fontCss = fontFaces.replace(/url\('\/fonts\//g, `url('${basePrefix}/fonts/`);
 ---
 
 <!DOCTYPE html>
@@ -79,20 +91,21 @@ const plausible = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN;
     {/* Set before paint: every motion rule is gated on .js, so a page without
         JavaScript renders complete and static instead of blank. */}
     <script is:inline>document.documentElement.classList.add('js');</script>
+    <style is:inline set:html={fontCss}></style>
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, follow" />}
 
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="icon" href={path('/favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={path('/favicon-32.png')} sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href={path('/apple-touch-icon.png')} />
+    <link rel="manifest" href={path('/site.webmanifest')} />
     <meta name="theme-color" content="#F8F7F2" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0B1E3F" media="(prefers-color-scheme: dark)" />
 
-    <link rel="preload" href="/fonts/outfit-400to700-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/inter-400to600-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={path('/fonts/outfit-400to700-normal-latin.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={path('/fonts/inter-400to600-normal-latin.woff2')} as="font" type="font/woff2" crossorigin />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Slabb" />

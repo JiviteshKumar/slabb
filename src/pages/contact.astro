@@ -1,7 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import SplitText from '../components/SplitText.astro';
-import { site, services } from '../data/site';
+import { site, services, path } from '../data/site';
+
+// Netlify processes the form; GitHub Pages has no backend. The build says
+// which, so the page can tell the truth instead of swallowing a submission.
+const formsLive = import.meta.env.PUBLIC_FORMS === 'netlify';
 ---
 
 <Base
@@ -27,9 +31,11 @@ import { site, services } from '../data/site';
       <form
         class="fields"
         id="brief-form"
+        data-live={formsLive ? 'true' : 'false'}
+        data-email={site.email}
         name="brief"
         method="POST"
-        action="/thanks"
+        action={path('/thanks')}
         data-netlify="true"
         netlify-honeypot="company-website"
       >
@@ -121,8 +127,9 @@ import { site, services } from '../data/site';
           <button class="btn btn--quiet" type="button" id="copyBrief">Copy it instead</button>
         </div>
         <p class="hint" id="formNote">
-          We read everything that comes in and reply from {site.email}. Prefer not to
-          use a form? Copy the brief and email it — that works just as well.
+          {formsLive
+            ? `We read everything that comes in and reply from ${site.email}. Prefer not to use a form? Copy the brief and email it — that works just as well.`
+            : `This build has no form backend, so Send opens your email app with the brief already written. Copy it instead works everywhere, and ${site.email} always reaches us.`}
         </p>
       </form>
 
@@ -235,6 +242,24 @@ import { site, services } from '../data/site';
       copyBtn.textContent = 'Selected — press Ctrl/Cmd + C';
     }
     setTimeout(() => (copyBtn.textContent = original), 2200);
+  });
+
+  // Without a form backend, Send must not pretend to send. Hand the brief to
+  // the visitor's email client instead and say so.
+  const form = document.getElementById('brief-form') as HTMLFormElement;
+  form.addEventListener('submit', (e) => {
+    if (form.dataset.live === 'true') return;
+    e.preventDefault();
+    const to = form.dataset.email || '';
+    const brand = val('fBrand');
+    const subject = 'Brief' + (brand ? ' — ' + brand : '');
+    const body = preview.textContent || '';
+    const note = document.getElementById('formNote')!;
+    note.textContent =
+      'Opening your email app with the brief. If nothing happened, use ' +
+      '"Copy it instead" and send it to ' + to + '.';
+    window.location.href =
+      `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
 
   render();

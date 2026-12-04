@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import SplitText from '../components/SplitText.astro';
 import Base from '../layouts/Base.astro';
-import { network, industries } from '../data/site';
+import { network, industries, path } from '../data/site';
 import studio from '../assets/studio-crew.png';
 
 /* Every belief below is lifted from a line in the brand deck rather than
@@ -99,7 +99,7 @@ const beliefs = [
         Sometimes it’s a room, a gift box or a morning that gives people a reason to
         turn up.
       </p>
-      <a class="btn btn--quiet" href="/what-we-do">What we do</a>
+      <a class="btn btn--quiet" href={path('/what-we-do')}>What we do</a>
     </div>
   </section>
 
@@ -159,7 +159,7 @@ const beliefs = [
   <section class="band band--ink">
     <div class="wrap">
       <p class="pull cta__line">Have a project in mind? Let’s talk.</p>
-      <a class="btn btn--quiet" href="/contact">Start a brief</a>
+      <a class="btn btn--quiet" href={path('/contact')}>Start a brief</a>
     </div>
   </section>
 </Base>

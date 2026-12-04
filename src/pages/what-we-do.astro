@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import SplitText from '../components/SplitText.astro';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import { services } from '../data/site';
+import { services, path } from '../data/site';
 
 const all = (await getCollection('projects', (p) => !p.data.draft)).sort(
   (a, b) => a.data.order - b.data.order
@@ -92,7 +92,7 @@ const sections = services.map((s) => {
 
           {s.relevant.length > 0 && (
             <p class="svc__rel">
-              <a href={`/work?c=${encodeURIComponent(s.category)}`}>Relevant work →</a>
+              <a href={path(`/work?c=${encodeURIComponent(s.category)}`)}>Relevant work →</a>
             </p>
           )}
         </div>
@@ -104,7 +104,7 @@ const sections = services.map((s) => {
     <div class="wrap">
       <p class="pull closing">Not quite sure what you need?</p>
       <p class="lede">Tell us about your idea. We'll figure out the rest.</p>
-      <a class="btn btn--quiet closing__cta" href="/contact">Start a brief</a>
+      <a class="btn btn--quiet closing__cta" href={path('/contact')}>Start a brief</a>
     </div>
   </section>
 </Base>

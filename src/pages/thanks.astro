@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site } from '../data/site';
+import { site, path } from '../data/site';
 ---
 
 <Base
@@ -40,8 +40,8 @@ import { site } from '../data/site';
     </dl>
 
     <div class="actions">
-      <a class="btn" href="/work">See the work</a>
-      <a class="btn btn--quiet" href="/">Back to the start</a>
+      <a class="btn" href={path('/work')}>See the work</a>
+      <a class="btn btn--quiet" href={path('/')}>Back to the start</a>
     </div>
   </section>
 </Base>

@@ -4,7 +4,7 @@ import SplitText from '../components/SplitText.astro';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { site, services, process, industries } from '../data/site';
+import { site, services, process, industries, path } from '../data/site';
 
 const all = (await getCollection('projects', (p) => !p.data.draft)).sort(
   (a, b) => a.data.order - b.data.order
@@ -42,8 +42,8 @@ const serviceCards = services.map((s) => {
       wellness, gifting and production.
     </p>
     <div class="hero__cta">
-      <a class="btn" href="/contact">Start a brief</a>
-      <a class="btn btn--quiet" href="/work">See the work</a>
+      <a class="btn" href={path('/contact')}>Start a brief</a>
+      <a class="btn btn--quiet" href={path('/work')}>See the work</a>
     </div>
   </section>
 
@@ -60,7 +60,7 @@ const serviceCards = services.map((s) => {
         is that if it needs a creative brain, we're probably interested — and we care
         more about whether a brief is interesting than how big it is.
       </p>
-      <a class="btn btn--quiet" href="/about">So, what exactly is Slabb?</a>
+      <a class="btn btn--quiet" href={path('/about')}>So, what exactly is Slabb?</a>
     </div>
   </section>
 
@@ -79,7 +79,7 @@ const serviceCards = services.map((s) => {
       <ul class="svc" data-reveal-group>
         {serviceCards.map((s) => (
           <li class="svc__item" data-reveal>
-            <a class="svc__link" href={`/what-we-do#${s.slug}`}>
+            <a class="svc__link" href={path(`/what-we-do#${s.slug}`)}>
               <div class="svc__plate">
                 {s.image && (
                   <Image
@@ -117,7 +117,7 @@ const serviceCards = services.map((s) => {
           <div data-reveal><ProjectCard project={p} eager={i < 3} /></div>
         ))}
       </div>
-      <a class="btn btn--quiet home__more" href="/work">All work</a>
+      <a class="btn btn--quiet home__more" href={path('/work')}>All work</a>
     </div>
   </section>
 
@@ -168,7 +168,7 @@ const serviceCards = services.map((s) => {
       </div>
       <p class="pull">Have a thought? Let's see where it goes.</p>
       <div class="hero__cta">
-        <a class="btn" href="/contact">Start a brief</a>
+        <a class="btn" href={path('/contact')}>Start a brief</a>
         <a class="btn btn--quiet" href={`mailto:${site.email}`}>{site.email}</a>
       </div>
     </div>

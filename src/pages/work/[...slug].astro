@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import SplitText from '../../components/SplitText.astro';
+import { path } from '../../data/site';
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
@@ -167,7 +168,7 @@ const servicesIn: Block['key'] = has('did') ? 'did' : 'intro';
           <div class="more" data-reveal-group>
             {more.map((p) => <div data-reveal><ProjectCard project={p} /></div>)}
           </div>
-          <a class="btn btn--quiet more__all" href="/work">All work</a>
+          <a class="btn btn--quiet more__all" href={path('/work')}>All work</a>
         </div>
       </section>
     )}
@@ -175,7 +176,7 @@ const servicesIn: Block['key'] = has('did') ? 'did' : 'intro';
     <section class="band band--ink">
       <div class="wrap">
         <p class="pull cta__line">Have something similar in mind?</p>
-        <a class="btn btn--quiet" href="/contact">Get in touch</a>
+        <a class="btn btn--quiet" href={path('/contact')}>Get in touch</a>
       </div>
     </section>
   </article>

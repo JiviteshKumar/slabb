@@ -2,6 +2,8 @@
 
 The Slabb website. Astro, static output, no runtime JavaScript framework.
 
+**Live:** https://jiviteshkumar.github.io/slabb/ — pushing to `main` deploys it.
+
 ```bash
 npm install
 npm run dev      # http://localhost:4321
@@ -58,7 +60,15 @@ build rather than silently dropping the project out of a filter.
 
 ## Deploying
 
-Built for Netlify; `netlify.toml` is committed.
+Live on GitHub Pages; pushing to `main` builds and publishes. Netlify is set up
+too, for when slabb.in is ready. Both are env-driven:
+
+| | `SITE_URL` | `BASE_PATH` | `PUBLIC_FORMS` |
+|---|---|---|---|
+| GitHub Pages | `https://jiviteshkumar.github.io` | `/slabb` | unset — form falls back to email |
+| slabb.in | `https://slabb.in` | `/` | `netlify` |
+
+Full steps in [DEPLOY.md](DEPLOY.md). `netlify.toml` is committed.
 
 1. Push this folder to a Git repository.
 2. Netlify → Add new site → Import an existing project → pick the repo.

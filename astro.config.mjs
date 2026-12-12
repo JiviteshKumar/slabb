@@ -12,7 +12,8 @@ export default defineConfig({
   site: SITE,
   base: BASE,
   trailingSlash: 'ignore',
-  integrations: [sitemap()],
+  // /thanks is noindex, so it stays out of the sitemap too.
+  integrations: [sitemap({ filter: (page) => !/\/thanks\/?$/.test(page) })],
   // 'file' emits about.html, which Netlify serves at /about with no redirect,
   // matching the canonical tags (no trailing slash). 'directory' made Netlify
   // bounce every link /about -> /about/.

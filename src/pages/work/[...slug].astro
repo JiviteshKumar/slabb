@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import SplitText from '../../components/SplitText.astro';
-import { path } from '../../data/site';
+import { site, path } from '../../data/site';
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
@@ -43,13 +43,44 @@ const n = (key: Block['key']) =>
   String(blocks.findIndex((b) => b.key === key) + 1).padStart(2, '0');
 const has = (key: Block['key']) => blocks.some((b) => b.key === key);
 
+// Search titles use the plain summary ("Experience platform for Peak Wellness"),
+// which is what people type; the poetic line stays the on-page headline.
+// The description adds the intro's first sentence, cut at a word near 155 chars.
+const firstSentence = d.intro.trim().split(/(?<=[.!?])\s/)[0];
+const longDescription = `${d.summary}, by Slabb in Mumbai. ${firstSentence}`;
+const description =
+  longDescription.length <= 158
+    ? longDescription
+    : `${longDescription.slice(0, 155).replace(/\s+\S*$/, '')}…`;
+
+const pageUrl = new URL(path(`/work/${project.id}`), Astro.site ?? site.url).href;
+const homeUrl = new URL(import.meta.env.BASE_URL, Astro.site ?? site.url).href;
+const creativeWork = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  '@id': `${pageUrl}#work`,
+  name: `${d.title} — ${d.client}`,
+  headline: d.title,
+  description: d.summary,
+  url: pageUrl,
+  image: new URL(path(`/images/og/${project.id}.jpg`), Astro.site ?? site.url).href,
+  creator: { '@id': `${homeUrl}#organization` },
+  sourceOrganization: { '@id': `${homeUrl}#organization` },
+  about: { '@type': 'Organization', name: d.client },
+  genre: d.categories,
+  keywords: [...d.services, ...d.categories].join(', '),
+  inLanguage: 'en-IN',
+};
+
 // The services list belongs to What We Did; a short page carries it in the intro.
 const servicesIn: Block['key'] = has('did') ? 'did' : 'intro';
 ---
 
 <Base
-  title={`${d.title} — ${d.client}`}
-  description={d.summary}
+  title={`${d.summary} | Slabb`}
+  bareTitle
+  description={description}
+  schema={creativeWork}
   image={`/images/og/${project.id}.jpg`}
   breadcrumbs={[
     { name: 'Our work', href: '/work' },

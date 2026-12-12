@@ -16,6 +16,16 @@
 [build.processing]
   skip_processing = false
 
+# -------------------------------------------------------------- redirects
+
+# One public address. The netlify.app name would otherwise serve a full
+# duplicate of the site for search engines to find.
+[[redirects]]
+  from = "https://slabb-y4zp.netlify.app/*"
+  to = "https://slabb.in/:splat"
+  status = 301
+  force = true
+
 # ---------------------------------------------------------------- headers
 
 [[headers]]

@@ -24,6 +24,8 @@ interface Props {
   noindex?: boolean;
   /** Breadcrumb trail, excluding Home. */
   breadcrumbs?: { name: string; href: string }[];
+  /** Extra JSON-LD for this page (a case study's CreativeWork, say). */
+  schema?: Record<string, unknown>;
 }
 
 const {
@@ -33,6 +35,7 @@ const {
   bareTitle = false,
   noindex = false,
   breadcrumbs = [],
+  schema,
 } = Astro.props;
 
 const pageTitle = bareTitle ? title : `${title} — Slabb`;
@@ -41,15 +44,26 @@ const pageTitle = bareTitle ? title : `${title} — Slabb`;
 // origin for this build. Using site.url here instead would emit slabb.in URLs
 // from a GitHub Pages build.
 const origin = Astro.site ?? new URL(site.url);
-const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', origin).href;
+// Pages are built as about.html, so the request path can carry index.html or a
+// .html suffix. Canonicals use the extensionless URL Netlify serves.
+const cleanPath =
+  Astro.url.pathname.replace(/index\.html$/, '').replace(/\.html$/, '').replace(/\/$/, '') || '/';
+const canonical = new URL(cleanPath, origin).href;
 const ogImage = new URL(path(image), origin).href;
 const homeUrl = new URL(import.meta.env.BASE_URL, origin).href;
+
+const isHome = canonical.replace(/\/$/, '') === homeUrl.replace(/\/$/, '');
+
+// Other brands share the name, so every structured-data block says which Slabb
+// this is: the creative house in Mumbai at slabb.in.
+const alternateName = ['Slabb Mumbai', 'Slabb Creative House', 'slabb.in'];
 
 const organisation = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   '@id': `${homeUrl}#organization`,
   name: 'Slabb',
+  alternateName,
   url: homeUrl,
   email: site.email,
   telephone: site.phoneHref,
@@ -63,8 +77,30 @@ const organisation = {
     'Brand strategy', 'Brand identity', 'Social media content', 'Experiential marketing',
     'Event production', 'Décor and styling', 'Corporate gifting', 'Food photography',
   ],
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'customer service',
+    email: site.email,
+    telephone: site.phoneHref,
+    areaServed: 'IN',
+  },
   sameAs: [site.instagramUrl],
 };
+
+// WebSite on the home page is what Google reads for the site name it shows
+// above the result.
+const website = isHome
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      '@id': `${homeUrl}#website`,
+      name: 'Slabb',
+      alternateName,
+      url: homeUrl,
+      inLanguage: 'en-IN',
+      publisher: { '@id': `${homeUrl}#organization` },
+    }
+  : null;
 
 const crumbs =
   breadcrumbs.length > 0
@@ -88,7 +124,7 @@ const fontCss = fontFaces.replace(/url\('\/fonts\//g, `url('${basePrefix}/fonts/
 ---
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -127,7 +163,9 @@ const fontCss = fontFaces.replace(/url\('\/fonts\//g, `url('${basePrefix}/fonts/
     <meta name="twitter:image" content={ogImage} />
 
     <script type="application/ld+json" set:html={jsonLd(organisation)} />
+    {website && <script type="application/ld+json" set:html={jsonLd(website)} />}
     {crumbs && <script type="application/ld+json" set:html={jsonLd(crumbs)} />}
+    {schema && <script type="application/ld+json" set:html={jsonLd(schema)} />}
 
     {plausible && (
       <script defer data-domain={plausible} src="https://plausible.io/js/script.js"></script>

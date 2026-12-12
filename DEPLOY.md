@@ -37,8 +37,10 @@ land on `/thanks`.
 
 ### GitHub Pages
 
-The old copy at https://jiviteshkumar.github.io/slabb/ no longer rebuilds on
-push; `.github/workflows/deploy.yml` runs only by hand.
+Unpublished on 2026-12-12, so the old copy at jiviteshkumar.github.io/slabb no
+longer competes with slabb.in in search. `.github/workflows/deploy.yml` is
+kept but runs only by hand; to bring Pages back, set Settings → Pages →
+Source to "GitHub Actions" first, then run it.
 
 ### Analytics
 

@@ -13,11 +13,13 @@ export default defineConfig({
   base: BASE,
   trailingSlash: 'ignore',
   integrations: [sitemap()],
-  // 'directory' emits work/index.html, which every static host resolves.
+  // 'file' emits about.html, which Netlify serves at /about with no redirect,
+  // matching the canonical tags (no trailing slash). 'directory' made Netlify
+  // bounce every link /about -> /about/.
   // assets: 'assets' avoids the default _astro — some hosts reserve a leading underscore.
   // The whole stylesheet is ~12 KB, so inlining it removes a render-blocking
   // request and is a clear win on a site this size.
-  build: { format: 'directory', assets: 'assets', inlineStylesheets: 'always' },
+  build: { format: 'file', assets: 'assets', inlineStylesheets: 'always' },
   image: { responsiveStyles: true },
   devToolbar: { enabled: false },
 });

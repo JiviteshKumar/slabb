@@ -9,6 +9,10 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import { site, path } from '../data/site';
 
+// JSON-LD goes out through set:html, so escape `<` to keep any `</script>` in
+// content from closing the tag early.
+const jsonLd = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003c');
+
 interface Props {
   title: string;
   description: string;
@@ -122,8 +126,8 @@ const fontCss = fontFaces.replace(/url\('\/fonts\//g, `url('${basePrefix}/fonts/
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <script type="application/ld+json" set:html={JSON.stringify(organisation)} />
-    {crumbs && <script type="application/ld+json" set:html={JSON.stringify(crumbs)} />}
+    <script type="application/ld+json" set:html={jsonLd(organisation)} />
+    {crumbs && <script type="application/ld+json" set:html={jsonLd(crumbs)} />}
 
     {plausible && (
       <script defer data-domain={plausible} src="https://plausible.io/js/script.js"></script>

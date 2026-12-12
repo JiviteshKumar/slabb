@@ -21,10 +21,13 @@ other format every internal link took a 301 to `/about/`.
 |-------|------|---------------------------|
 | A     | @    | 75.2.60.5                 |
 | CNAME | www  | slabb-y4zp.netlify.app    |
+| TXT   | @    | google-site-verification=3kpWNT92… |
 
 GoDaddy can't do ALIAS at the apex, hence the A record. `www` redirects to the
 apex. The MX, `email` and `_domainkey` records belong to the domain's GoDaddy
-Professional Email (connect@slabb.in): leave them alone.
+Professional Email (connect@slabb.in): leave them alone. The
+`google-site-verification` TXT record keeps Google Search Console verified;
+deleting it drops access to the property.
 
 HTTPS is a free Let's Encrypt certificate that Netlify renews itself.
 
@@ -34,6 +37,13 @@ Netlify Forms, with form detection turned on under **Forms**. Submissions are
 spam-filtered (honeypot field `company-website`) and emailed to
 connect@slabb.in, set under **Forms → Form notifications**. Successful sends
 land on `/thanks`.
+
+### Search
+
+Google Search Console has `slabb.in` as a Domain property (verified
+2026-12-12), with `https://slabb.in/sitemap-index.xml` submitted and indexing
+requested for `/`, `/work`, `/what-we-do`, `/about` and `/contact`. The
+IndexNow key file at the site root tells Bing and Yandex about new pages.
 
 ### GitHub Pages
 
@@ -60,7 +70,7 @@ is emitted, which is why the site needs no cookie banner.
 - [ ] Submit the form once from a phone.
 - [ ] Share a project page link into WhatsApp and Instagram DM and check the
       preview card renders.
-- [ ] Google Search Console → add `slabb.in` → submit `https://slabb.in/sitemap-index.xml`.
+- [x] Google Search Console → add `slabb.in` → submit `https://slabb.in/sitemap-index.xml`.
 - [ ] Read the five full case studies once more. I drafted them from the brand deck;
       they're accurate but they're my words, not yours.
 - [ ] Confirm the four beliefs on the About page. They're assembled from lines in

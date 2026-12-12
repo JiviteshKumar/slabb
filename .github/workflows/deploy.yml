@@ -1,8 +1,8 @@
 name: Deploy to GitHub Pages
 
+# slabb.in on Netlify is the live site now. Pages only rebuilds when run by
+# hand, so the two copies don't drift apart on every push.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 # Allow the workflow to publish to Pages.

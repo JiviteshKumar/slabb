@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, path } from '../data/site';
+---
+
+<Base
+  title="Privacy"
+  description="What Slabb collects through this website, why, and how to have it removed."
+  breadcrumbs={[{ name: 'Privacy', href: '/privacy' }]}
+>
+  <section class="wrap legal">
+    <div class="rule">
+      <span class="label">Privacy // plainly</span>
+      <span class="label">{site.city}</span>
+    </div>
+
+    <h1>Privacy</h1>
+    <p class="lede">
+      This site collects as little as it can. Here is all of it.
+    </p>
+
+    <h2>What we collect</h2>
+    <p>
+      Only what you type into the brief form on the <a href={path('/contact')}>contact page</a>:
+      your name, email, and anything else you choose to add — phone, brand, budget, timing
+      and notes. Nothing is collected if you just browse.
+    </p>
+
+    <h2>Why</h2>
+    <p>
+      To read your brief and reply to it. We don't sell it, share it for marketing, or add
+      you to a mailing list.
+    </p>
+
+    <h2>Where it goes</h2>
+    <p>
+      The form is processed by our web host, Netlify, and the brief is emailed to
+      {site.email}. It stays there for as long as we need it to talk to you about your
+      project.
+    </p>
+
+    <h2>Cookies and tracking</h2>
+    <p>
+      None. This site sets no cookies and runs no analytics or advertising trackers.
+    </p>
+
+    <h2>Your choices</h2>
+    <p>
+      Write to <a href={`mailto:${site.email}`}>{site.email}</a> to see what we hold about
+      you, correct it, or have it deleted. We'll act on it promptly.
+    </p>
+
+    <p class="updated">Last updated December 2026.</p>
+  </section>
+</Base>
+
+<style>
+  .legal { padding-block: clamp(3rem, 8vw, 5rem) clamp(4rem, 10vw, 7rem); max-width: 46rem; }
+  .legal h1 { margin-bottom: var(--s-4); }
+  .legal h2 {
+    font-size: var(--fs-md);
+    margin: var(--s-6) 0 var(--s-2);
+  }
+  .legal p { max-width: 60ch; }
+  .updated { color: var(--fg-muted); font-size: var(--fs-xs); margin-top: var(--s-7); }
+</style>

@@ -128,8 +128,9 @@ const formsLive = import.meta.env.PUBLIC_FORMS === 'netlify';
         </div>
         <p class="hint" id="formNote">
           {formsLive
-            ? `We read everything that comes in and reply from ${site.email}. Prefer not to use a form? Copy the brief and email it — that works just as well.`
-            : `This build has no form backend, so Send opens your email app with the brief already written. Copy it instead works everywhere, and ${site.email} always reaches us.`}
+            ? `We read everything that comes in and reply from ${site.email}. Prefer not to use a form? Copy the brief and email it — that works just as well. How we handle what you send: `
+            : `This build has no form backend, so Send opens your email app with the brief already written. Copy it instead works everywhere, and ${site.email} always reaches us. How we handle what you send: `}
+          <a href={path('/privacy')}>privacy</a>.
         </p>
       </form>
 

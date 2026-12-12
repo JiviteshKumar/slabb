@@ -4,6 +4,12 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  # Netlify serves slabb.in at the root; these override the GitHub Pages
+  # defaults in astro.config.mjs. PUBLIC_FORMS switches the brief form from the
+  # mailto fallback to a real Netlify Forms submission.
+  SITE_URL = "https://slabb.in"
+  BASE_PATH = "/"
+  PUBLIC_FORMS = "netlify"
 
 # Pretty URLs: /work serves work/index.html and /work/ redirects to it,
 # which matches the canonical tags the pages emit (no trailing slash).

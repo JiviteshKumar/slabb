@@ -127,7 +127,9 @@ const basePrefix = import.meta.env.BASE_URL.replace(/\/+$/, '');
 // the intro. This is the only script written into the page itself, and it is the
 // same on every page: its hash is in the Content-Security-Policy (netlify.toml),
 // and the build stops if the two stop matching (astro.config.mjs).
-const boot = `(function(){var r=document.documentElement,s;r.classList.add('js');try{s=sessionStorage.getItem('slabb-intro')}catch(e){}if(r.hasAttribute('data-home')&&!s)r.classList.add('intro')})()`;
+// The last line lets Netlify's badge fill its own small frame. Text turned into
+// HTML anywhere else is still refused (see netlify.toml).
+const boot = `(function(){var r=document.documentElement,s;r.classList.add('js');try{s=sessionStorage.getItem('slabb-intro')}catch(e){}if(r.hasAttribute('data-home')&&!s)r.classList.add('intro');try{trustedTypes.createPolicy('default',{createHTML:function(h,t,k){return k==='HTMLIFrameElement srcdoc'?h:null}})}catch(e){}})()`;
 const fontCss = fontFaces.replace(/url\('\/fonts\//g, `url('${basePrefix}/fonts/`);
 ---
 

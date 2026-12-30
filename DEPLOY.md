@@ -57,7 +57,12 @@ Source to "GitHub Actions" first, then run it.
 - The policy in `netlify.toml` refuses everything it does not name. Scripts are the site's own files plus
   one inline script, allowed by its hash. `astro.config.mjs` stops the build if they stop matching and
   prints the hash to use. Never add `'unsafe-inline'` to `script-src`.
-- No other website may frame the site, and forms can only be sent to the site itself.
+- No other website may frame the site, and forms can only be sent to the site itself (and Netlify, for
+  the badge).
+- **"Powered by Netlify" badge.** Part of the free plan, so the policy lets it through: the second hash in
+  `script-src`, `https://app.netlify.com` in `form-action`, and the `default` trusted-types policy in
+  `Base.astro`, which allows frame contents only. If Netlify changes the badge its hash changes too: the
+  badge still shows, but clicking it does nothing until the hash is updated (the browser console prints it).
 - The Pages workflow uses actions fixed to exact versions. Run `npm audit` before a release.
 - To switch Plausible on, also add `https://plausible.io` to `script-src` and `connect-src`.
 

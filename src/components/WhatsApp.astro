@@ -28,4 +28,9 @@ const href = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hi SLABB
   @media (max-width: 639px), (max-height: 500px) { .wa { width: 52px; height: 52px; } }
   @media (hover: hover) { .wa:hover { scale: 1.12; rotate: -10deg; } }
   .wa:active { scale: 0.94; }
+
+  /* Netlify's free plan puts its badge in this corner, so the button sits above it. */
+  :global(body:has(#nl-badge-frame)) .wa { bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px)); }
+  /* If Netlify changes the badge's script, the badge still shows; only its pop-up stops. */
+  :global(#nl-badge-frame:not([data-nl-ready])) { clip-path: inset(31px 13px 13px 22px round 99px) !important; }
 </style>

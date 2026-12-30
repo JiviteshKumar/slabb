@@ -5,10 +5,6 @@ import { nav, path } from '../data/site';
 
 <Base title="Page not found" description="That page doesn't exist. Here's everything that does." noindex>
   <section class="wrap lost">
-    <div class="rule">
-      <span class="label">404 // not found</span>
-      <span class="label">slabb.in</span>
-    </div>
     <h1>That one got away.</h1>
     <p class="lede">
       The page you were after doesn’t exist, or it moved. Everything that does exist
@@ -22,7 +18,7 @@ import { nav, path } from '../data/site';
 
 <style>
   .lost { padding-block: clamp(3rem, 9vw, 6rem) clamp(4rem, 12vw, 8rem); }
-  .lost h1 { max-width: 12ch; margin-bottom: var(--s-4); }
+  .lost h1 { max-width: 12ch; margin-bottom: var(--s-6); }
   .links {
     list-style: none; margin: var(--s-6) 0 0; padding: 0;
     display: flex; flex-wrap: wrap; gap: var(--s-2);
@@ -30,7 +26,7 @@ import { nav, path } from '../data/site';
   .links a {
     display: inline-block; text-decoration: none; font-size: var(--fs-sm);
     color: var(--fg-muted); border: 1px solid var(--rule);
-    border-radius: var(--r-pill); padding: 0.45rem 0.9rem;
+    border-radius: var(--r-pill); padding: 0.6rem 1.1rem;
     transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
   }
   .links a:hover { color: var(--fg); border-color: var(--fg-muted); background: var(--surface-2); }

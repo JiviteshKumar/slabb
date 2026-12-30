@@ -1,20 +1,30 @@
 /* ------------------------------------------------------------------
-   Slabb design tokens
-   Palette sampled from the brand deck and confirmed against the logo
-   supplied in Sitemap Slabb Website.pdf (#102A56).
+   Slabb design tokens (Phase 1)
 
-   Three corrections applied from the unslop review (see DESIGN.md):
-   1. Wide-tracked uppercase is reserved for two roles, not six.
-   2. Radius by size. Pills mean "interactive", rectangles mean "label".
-   3. The accent appears once or twice per screen, never as decoration.
+   One theme only. The brief asks for a soft ivory beige ground and a navy
+   logo everywhere, so there is no dark variant.
+
+   The pop colours come from Slabb's own work: the Friendship Day fringe,
+   the Kumari bag, Onam marigold and banana leaf. All of them carry navy
+   text at AA. Light blue is the secondary colour, as --page, on every page;
+   the others only appear in the intro and the tiles on Home.
    ------------------------------------------------------------------ */
 
 :root {
   /* brand */
   --ink:            #102A56;
-  --paper:          #F8F7F2;
+  --paper:          #F5EEE1;
   --marigold:       #E2762F;
-  --marigold-deep:  #B4531B;
+
+  /* pop */
+  --orange:         #F08A45;
+  --pink:           #FF9DBE;
+  --sun:            #FFC94D;
+  --leaf:           #9BCB88;
+  --sky:            #AECAF5;
+  --blush:          #FBDCE3;
+  --haze:           #DDE7F6;
+  --page:           var(--sky);   /* the secondary colour */
 
   /* roles — light */
   --bg:             var(--paper);
@@ -22,21 +32,19 @@
   /* Contrast-checked against every ground each is used on (see DESIGN.md).
      --fg-faint clears AA on paper and surface; on surface-2 keep it to large
      text only, which is the one place it is used there. */
-  --fg-muted:       #536587;
-  --fg-faint:       #60718E;
-  --rule:           #DED8CA;
-  --rule-strong:    #C7BFAC;
-  --surface:        #F2EEE4;
-  --surface-2:      #EAE4D6;
+  --fg-muted:       #4A5C7E;
+  --fg-faint:       #56678A;
+  --rule:           #DDD2BD;
+  --rule-strong:    #C2B59B;
+  --surface:        #EFE6D5;
+  --surface-2:      #E7DCC7;
   --inverse-bg:     var(--ink);
-  --inverse-fg:     #F3F0E8;
+  --inverse-fg:     #F7F1E6;
   --inverse-muted:  #9FB0CC;
   --inverse-rule:   rgba(243, 240, 232, .18);
   --accent:         var(--marigold);
-  --accent-text:    #AD501A;
-  /* On an ink band the ground flips with the theme, so the accent must too. */
-  --accent-on-inverse: var(--marigold);
-  --focus:          #AD501A;
+  --accent-text:    #A24A16;
+  --focus:          #A24A16;
 
   /* type */
   --font-display: "Outfit", "Segoe UI", system-ui, sans-serif;
@@ -50,9 +58,11 @@
   --fs-md:   1.0625rem;
   --fs-lg:   clamp(1.125rem, 1.6vw, 1.3125rem);
   --fs-xl:   clamp(1.375rem, 2.4vw, 1.75rem);
-  --fs-2xl:  clamp(1.625rem, 3.4vw, 2.375rem);
-  --fs-3xl:  clamp(2rem, 5vw, 3.25rem);
-  --fs-4xl:  clamp(2.25rem, 6.4vw, 4.25rem);
+  --fs-2xl:  clamp(1.625rem, 3vw, 2.5rem);
+  --fs-3xl:  clamp(2.125rem, 5vw, 4.25rem);
+  --fs-4xl:  clamp(min(2.5rem, 12.5vw), 6.4vw, 6.25rem);
+  /* Page openings. Set in vw so a whole sentence still fills the window. */
+  --fs-giant: clamp(min(2.9rem, 14.5vw), 8.6vw, 9.5rem);
 
   --lh-tight: 1.08;
   --lh-head:  1.18;
@@ -63,16 +73,11 @@
   --s-5: 1.5rem;   --s-6: 2rem;     --s-7: 2.5rem;   --s-8: 3rem;
   --s-9: 4rem;     --s-10: 5rem;
 
-  --band:   clamp(3rem, 7vw, 5.5rem);
-  --gutter: max(20px, env(safe-area-inset-left, 0px));
-  --gutter-r: max(20px, env(safe-area-inset-right, 0px));
-  --max:    1180px;
+  --band:   clamp(4rem, 10vw, 9rem);
+  --gutter: max(clamp(20px, 3.2vw, 56px), env(safe-area-inset-left, 0px));
+  --gutter-r: max(clamp(20px, 3.2vw, 56px), env(safe-area-inset-right, 0px));
+  --max:    1760px;
   --measure: 68ch;
-
-  /* Which wordmark shows. The ground flips with the theme and flips again
-     inside an inverted band, so this is a token rather than a selector pile. */
-  --logo-ink: block;
-  --logo-paper: none;
 
   /* radius by size: label < control < surface < pill */
   --r-sm:   3px;
@@ -81,57 +86,13 @@
   --r-pill: 999px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg:            #0B1E3F;
-    --fg:            #F1EEE6;
-    --fg-muted:      #9BACC9;
-    --fg-faint:      #7C8EAD;
-    --rule:          #1E3461;
-    --rule-strong:   #2A4475;
-    --surface:       #0F2447;
-    --surface-2:     #152E54;
-    --inverse-bg:    #F3F0E8;
-    --inverse-fg:    #0B1E3F;
-    --inverse-muted: #4A5E80;
-    --inverse-rule:  rgba(16, 42, 86, .16);
-    --accent:        #F0914A;
-    --accent-text:   #F2A368;
-    --accent-on-inverse: #AD520E;
-    --focus:         #F0914A;
-    --logo-ink:      none;
-    --logo-paper:    block;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg:            #0B1E3F;
-  --fg:            #F1EEE6;
-  --fg-muted:      #9BACC9;
-  --fg-faint:      #7C8EAD;
-  --rule:          #1E3461;
-  --rule-strong:   #2A4475;
-  --surface:       #0F2447;
-  --surface-2:     #152E54;
-  --inverse-bg:    #F3F0E8;
-  --inverse-fg:    #0B1E3F;
-  --inverse-muted: #4A5E80;
-  --inverse-rule:  rgba(16, 42, 86, .16);
-  --accent:        #F0914A;
-  --accent-text:   #F2A368;
-  --accent-on-inverse: #AD520E;
-  --focus:         #F0914A;
-  --logo-ink:      none;
-  --logo-paper:    block;
-  color-scheme: dark;
-}
-
 /* ---------------- base ---------------- */
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 
-html { -webkit-text-size-adjust: 100%; }
+/* Keeps focused fields and #links clear of the sticky menu. */
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 8rem; }
 
 body {
   margin: 0;
@@ -163,8 +124,8 @@ h1, h2, h3, h4 {
   margin: 0;
   text-wrap: balance;
 }
-h1 { font-size: var(--fs-4xl); line-height: var(--lh-tight); letter-spacing: -0.038em; }
-h2 { font-size: var(--fs-2xl); }
+h1 { font-size: var(--fs-giant); line-height: 0.94; letter-spacing: -0.05em; }
+h2 { font-size: var(--fs-4xl); line-height: 0.98; letter-spacing: -0.045em; }
 h3 { font-size: var(--fs-lg); letter-spacing: -0.02em; }
 h4 { font-size: var(--fs-md); letter-spacing: -0.015em; }
 
@@ -182,43 +143,11 @@ p { margin: 0; max-width: var(--measure); }
   padding-right: var(--gutter-r);
 }
 
-/* Role 1 of 2 for wide-tracked uppercase: the deck's running header.
-   Role 2 is the project category eyebrow. Nowhere else. */
-.label {
-  font-family: var(--font-body);
-  font-size: var(--fs-xs);
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--fg-muted);
-}
-
-.rule {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: var(--s-4);
-  border-top: 1px solid var(--rule);
-  padding-top: var(--s-3);
-  margin-bottom: var(--s-7);
-}
-.rule > :last-child { text-align: right; }
-
 .band { padding-block: var(--band); }
 .band--ink {
   background: var(--inverse-bg);
   color: var(--inverse-fg);
-  /* Light theme: the band is navy, so the cream wordmark. */
-  --logo-ink: none;
-  --logo-paper: block;
 }
-/* Dark theme: the band is cream, so the navy wordmark goes back. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .band--ink { --logo-ink: block; --logo-paper: none; }
-}
-:root[data-theme='dark'] .band--ink { --logo-ink: block; --logo-paper: none; }
-.band--ink .label { color: var(--inverse-muted); }
-.band--ink .rule { border-top-color: var(--inverse-rule); }
 .band--surface { background: var(--surface); }
 
 .lede {
@@ -241,24 +170,55 @@ p { margin: 0; max-width: var(--measure); }
   padding: 0.8rem 1.25rem;
   border-radius: var(--r-pill);
   border: 1px solid var(--inverse-bg);
-  background: var(--inverse-bg);
+  /* Colour rises through the button like liquid on hover. */
+  background: linear-gradient(var(--fill, var(--page)) 0 0) 0 100% / 100% 0% no-repeat var(--inverse-bg);
   color: var(--inverse-fg);
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 140ms ease, border-color 140ms ease, transform 90ms ease;
+  transition: background-size 420ms var(--ease-out), color 160ms ease, border-color 160ms ease, scale 160ms ease;
 }
-.btn:hover { background: color-mix(in srgb, var(--inverse-bg) 86%, var(--bg)); }
-.btn:active { transform: scale(0.985); }
+.btn:hover { background-size: 100% 100%; color: var(--ink); border-color: var(--fill, var(--page)); }
+.btn:active { scale: 0.96; }
 
 .btn--quiet {
-  background: transparent;
+  background-color: transparent;
   color: var(--fg);
   border-color: var(--rule-strong);
 }
-.btn--quiet:hover { background: var(--surface-2); border-color: var(--fg-muted); }
 
 .band--ink .btn--quiet { color: var(--inverse-fg); border-color: var(--inverse-rule); }
-.band--ink .btn--quiet:hover { background: rgba(243,240,232,.08); border-color: var(--inverse-muted); }
+
+.btn--big { font-size: var(--fs-md); padding: 1.15rem 1.9rem; }
+
+/* The one highlighted phrase in each page title. A block of the page colour,
+   set slightly off square. */
+.hl {
+  display: inline-block;
+  background: var(--page);
+  padding: 0 0.13em 0.08em;
+  margin: 0 -0.04em;
+  border-radius: 0.09em;
+  transform: rotate(-2.2deg);
+  /* Behind the words, so it never covers the line above. */
+  position: relative; z-index: -1;
+}
+h1:has(.hl) { isolation: isolate; }
+
+/* Page openings: one giant title, nothing above it. */
+.open { padding-block: clamp(3.5rem, 11vw, 10rem) clamp(2.5rem, 6vw, 5.5rem); }
+.open__intro {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-2xl);
+  line-height: 1.16;
+  letter-spacing: -0.03em;
+  max-width: 27ch;
+  text-wrap: pretty;
+}
+
+/* Services as a plain run of text: they support the project, not lead it. */
+.does { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.1rem 0; font-size: var(--fs-sm); font-weight: 500; }
+.does li:not(:last-child)::after { content: '·'; margin-inline: 0.5em; opacity: 0.55; }
 
 /* Static labels are rectangles, so they never read as something to click. */
 .tag {
@@ -271,16 +231,6 @@ p { margin: 0; max-width: var(--measure); }
   white-space: nowrap;
 }
 .tags { display: flex; flex-wrap: wrap; gap: var(--s-2); }
-
-.pull {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  font-size: var(--fs-2xl);
-  line-height: 1.2;
-  letter-spacing: -0.005em;
-  text-wrap: balance;
-}
 
 .skip {
   position: absolute;
@@ -300,12 +250,4 @@ p { margin: 0; max-width: var(--measure); }
 .sr-only {
   position: absolute; width: 1px; height: 1px;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
 }

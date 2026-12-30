@@ -5,15 +5,10 @@ import { site, path } from '../data/site';
 
 <Base
   title="Privacy"
-  description="What Slabb collects through this website, why, and how to have it removed."
+  description="What SLABB collects through this website, why, and how to have it removed."
   breadcrumbs={[{ name: 'Privacy', href: '/privacy' }]}
 >
   <section class="wrap legal">
-    <div class="rule">
-      <span class="label">Privacy // plainly</span>
-      <span class="label">{site.city}</span>
-    </div>
-
     <h1>Privacy</h1>
     <p class="lede">
       This site collects as little as it can. Here is all of it.
@@ -21,20 +16,22 @@ import { site, path } from '../data/site';
 
     <h2>What we collect</h2>
     <p>
-      Only what you type into the brief form on the <a href={path('/contact')}>contact page</a>:
-      your name, email, and anything else you choose to add — phone, brand, budget, timing
-      and notes. Nothing is collected if you just browse.
+      Only what you type into the form on the <a href={path('/contact')}>Get in Touch page</a>:
+      your name, email, contact number, brand or company, what you're looking for, your project
+      description, your budget range, where you found us, and anything else you choose to add.
+      Nothing is collected if you just browse. If you message us on WhatsApp, that chat is
+      handled by WhatsApp under its own privacy policy.
     </p>
 
     <h2>Why</h2>
     <p>
-      To read your brief and reply to it. We don't sell it, share it for marketing, or add
+      To read your enquiry and reply to it. We don't sell it, share it for marketing, or add
       you to a mailing list.
     </p>
 
     <h2>Where it goes</h2>
     <p>
-      The form is processed by our web host, Netlify, and the brief is emailed to
+      The form is processed by our web host, Netlify, and the enquiry is emailed to
       {site.email}. It stays there for as long as we need it to talk to you about your
       project.
     </p>
@@ -56,9 +53,9 @@ import { site, path } from '../data/site';
 
 <style>
   .legal { padding-block: clamp(3rem, 8vw, 5rem) clamp(4rem, 10vw, 7rem); max-width: 46rem; }
-  .legal h1 { margin-bottom: var(--s-4); }
+  .legal h1 { font-size: var(--fs-4xl); margin-bottom: var(--s-4); }
   .legal h2 {
-    font-size: var(--fs-md);
+    font-size: var(--fs-xl); letter-spacing: -0.03em; line-height: 1.15;
     margin: var(--s-6) 0 var(--s-2);
   }
   .legal p { max-width: 60ch; }

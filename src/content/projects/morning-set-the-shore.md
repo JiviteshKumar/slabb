@@ -7,6 +7,13 @@ entries: ["experiences-and-events"]
 services: ["Concept", "Experience Curation", "Fitness Programming", "Music Curation", "Production", "Content"]
 cover: "./morning-set.jpg"
 coverAlt: "Two DJs mixing on CDJs at a morning session, graffiti wall behind them"
+reel:
+  name: "morning-set"
+  poster: "./morning-set-2.jpg"
+  label: "The Morning Set: lifting, coffee and a DJ set in a gym"
+gallery:
+  - src: "./morning-set-2.jpg"
+    alt: "Coffee poured into a paper cup at the morning session"
 intro: |
   A high-energy morning at The Shore combining strength training and music. Concepted, programmed and produced by Slabb, including the music curation and the content that came out of it.
 concept: |

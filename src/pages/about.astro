@@ -1,141 +1,100 @@
 ---
-import { Image } from 'astro:assets';
-import SplitText from '../components/SplitText.astro';
 import Base from '../layouts/Base.astro';
-import { network, industries, path } from '../data/site';
-import studio from '../assets/studio-crew.png';
+import Closing from '../components/Closing.astro';
+import Wall from '../components/Wall.astro';
+import food from '../assets/industries/food.jpg';
+import fashion from '../assets/industries/fashion.jpg';
+import beauty from '../assets/industries/beauty.jpg';
+import retail from '../assets/industries/retail.jpg';
+import art from '../assets/industries/art.jpg';
+import spaces from '../assets/industries/spaces.jpg';
+import events from '../assets/industries/events.jpg';
+import people from '../assets/industries/people.jpg';
+import ShapeS from '../components/ShapeS.astro';
+import lotus from '../content/projects/onam-decor-3.jpg';
+import feast from '../content/projects/shoot-direction-7.jpg';
+import bag from '../content/projects/kumari.jpg';
+import boxes from '../content/projects/commune-home.jpg';
+import brass from '../content/projects/onam-decor-5.jpg';
+import fringe from '../content/projects/friendship-day.jpg';
 
-/* Every belief below is lifted from a line in the brand deck rather than
-   invented. Confirm or replace before launch — see the build plan, section 05. */
-const beliefs = [
-  {
-    t: 'The brief matters more than the budget',
-    b: 'We don’t really care how big the brief is. We care if it’s interesting. A tablescape and a brand identity get the same attention.',
-  },
-  {
-    t: 'Good ideas don’t respect categories',
-    b: 'Why limit a good idea? We work across hospitality, wellness, fashion, luxury, real estate and whatever comes next, because the thinking travels.',
-  },
-  {
-    t: 'The crew should fit the work',
-    b: 'Not the other way around. We bring the right people into the room for what we’re making, instead of staffing a department and finding it work.',
-  },
-  {
-    t: 'Details are the whole thing',
-    b: 'Big ideas, tiny details, and everything that sits somewhere in between. The garland, the menu and the feed are one piece of work.',
-  },
+const industries = [
+  { t: 'Food, Beverage & Hospitality', src: food, focus: '50% 78%', b: 'Restaurants, bars, cafés, hotels, cloud kitchens and everything that brings people together over an experience.' },
+  { t: 'Fashion & Lifestyle', src: fashion, focus: '50% 40%', b: 'Fashion labels, lifestyle brands, accessories, homegrown businesses and brands with a point of view.' },
+  { t: 'Beauty & Wellness', src: beauty, focus: '50% 45%', b: 'Beauty, skincare, personal care, fitness, wellness and businesses built around feeling good.' },
+  { t: 'Retail & Consumer Brands', src: retail, focus: '50% 30%', b: 'Products, retail spaces, D2C businesses and brands looking to connect with their customers.' },
+  { t: 'Art, Culture & Entertainment', src: art, focus: '50% 62%', b: 'Creative platforms, artists, cultural spaces, entertainment and communities built around shared interests.' },
+  { t: 'Real Estate & Spaces', src: spaces, focus: '50% 40%', b: 'Developments, commercial spaces, residential projects and places that need an identity of their own.' },
+  { t: 'Events & Experiences', src: events, focus: '50% 40%', b: 'Brands, platforms and people looking to create something worth showing up for.' },
+  { t: 'People & Personal Brands', src: people, focus: '50% 60%', b: 'Founders, creators, professionals and individuals looking to build a recognisable presence.' },
+];
+
+const capabilities = [
+  { t: 'Branding & Identity', b: 'Building brands from the ground up or giving existing ones a new direction. From brand strategy, positioning and naming to visual identity and brand development.' },
+  { t: 'Creative Strategy & Direction', b: "Finding the thought behind the idea. We work on concepts, creative direction, campaign thinking and the bigger picture that brings a brand's communication together." },
+  { t: 'Social Media & Marketing', b: 'Helping brands show up with purpose and consistency. From social media strategy and management to marketing plans, content calendars and campaign execution.' },
+  { t: 'Photography, Videography & Content Production', b: 'Creating visual content that gives brands something to say and something to show. From concepts and shoots to filming, editing and production.' },
+  { t: 'Events, Activations & Experiences', b: 'Taking ideas beyond the screen. We conceptualise and execute events, brand activations, collaborations, community gatherings and experiences.' },
+  { t: 'Spaces, Décor & Gifting', b: 'Adding a creative touch to physical experiences through styling, décor, space concepts, installations and curated gifting.' },
 ];
 ---
 
 <Base
-  title="About Slabb — a creative house in Mumbai"
+  title="About Slabb, a creative house in Mumbai"
   bareTitle
-  description="Slabb is a creative house in Mumbai. How we think about briefs, how we build a crew around each one, and what we hold to."
+  description="SLABB is a creative house in Mumbai for brands, people and experiences. The industries we work with, what we can take on, and how we build a crew around each brief."
   image="/images/og/page-about.jpg"
-  breadcrumbs={[{ name: 'About us', href: '/about' }]}
+  breadcrumbs={[{ name: 'About Us', href: '/about' }]}
 >
-  <section class="wrap intro" data-seq>
-    <div class="rule">
-      <span class="label">About // who we are</span>
-      <span class="label">Mumbai</span>
-    </div>
-    <h1 data-seq-skip><SplitText text="So, what exactly is Slabb?" /></h1>
-    <p class="lede">
-      A creative house. Not quite one thing — and we’ve stopped apologising for it.
-    </p>
-  </section>
-
-  <section class="band">
-    <div class="wrap two">
-      <div>
-        <h2>Who we are</h2>
+  <!-- 01. Introduction -->
+  <section class="wrap open">
+    <h1>Hard to put in <span class="hl nowrap">a box.</span> And that's just how we like it.</h1>
+    <div class="intro">
+      <p class="open__intro">
+        SLABB is a creative house for brands, people and experiences. We bring together ideas,
+        strategy and creative thinking to help brands find their direction, tell their stories and
+        make things happen.
+      </p>
+      <div class="intro__more">
         <p>
-          Slabb is a creative studio in Mumbai. We work across brand, content, social,
-          events, experiences, décor, wellness, gifting and production, which is a long
-          list and exactly the point.
+          From building a brand from the ground up to giving an existing one a fresh perspective, we
+          work across different disciplines to make good ideas go further.
         </p>
-        <p>
-          We tried making a neat list of what we do. It got very long. So here’s the
-          short version: we have ideas, we know how to build them, and we know what it
-          takes to bring them to life. If it needs a creative brain, we’re probably
-          interested.
-        </p>
-        <p>
-          In practice that means one client might come to us for a menu and leave with a
-          campaign, a room and a feed that all say the same thing — because the same
-          people thought about all four.
-        </p>
-      </div>
-      <div class="media" data-reveal="plate">
-        <Image
-          src={studio}
-          alt="A camera monitor framing the set on a Slabb shoot"
-          widths={[420, 640, 900]}
-          sizes="(min-width: 900px) 460px, 92vw"
-          loading="eager"
-        />
+        <p>We don't really pick a lane. And we don't think you should have to either.</p>
       </div>
     </div>
   </section>
 
+  <!-- 02. Industries -->
+  <section class="wrap ind">
+    <div class="ind__head">
+      <h2><span>Different industries.</span> <span>Different perspectives.</span> <span>Plenty of possibilities.</span></h2>
+      <p>
+        We work with brands across industries, understanding that every business has its own
+        audience, challenges and way of doing things. Our approach changes with the brief, not the
+        other way around.
+      </p>
+    </div>
+  </section>
+  <Wall items={industries} />
+  <section class="wrap ind__end">
+    <p class="open__intro">And if your industry isn't on this list, that doesn't mean we aren't interested.</p>
+  </section>
+
+  <!-- 03. Our capabilities -->
   <section class="band band--ink">
     <div class="wrap">
-      <div class="rule">
-        <span class="label">Approach // 01</span>
-        <span class="label">hmm… to oh.</span>
+      <div class="cap__head">
+        <h2>A lot can happen under one roof. Here's a little of it.</h2>
+        <p>
+          We work across creative disciplines, bringing strategy, ideas and execution together.
+          Depending on what your project needs, we can take on the complete picture or focus on a
+          particular part of it.
+        </p>
       </div>
-      <h2>Our approach</h2>
-      <p class="lede">
-        We don’t start from a service list. We start from what you already have, and
-        work out what it needs.
-      </p>
-      <p class="approach">
-        You bring the brief — a full document or a single sentence, both work. We figure
-        out what it actually needs: the idea, the people, the details. Then we bring it
-        all together and make it happen. Brief, think, build, bring it to life.
-      </p>
-      <p class="approach">
-        Because we aren’t built around one discipline, we aren’t trying to make your
-        problem fit the thing we happen to sell. Sometimes the answer is a campaign.
-        Sometimes it’s a room, a gift box or a morning that gives people a reason to
-        turn up.
-      </p>
-      <a class="btn btn--quiet" href={path('/what-we-do')}>What we do</a>
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="wrap">
-      <div class="rule">
-        <span class="label">Network // 02</span>
-        <span class="label">you bring the brief</span>
-      </div>
-      <h2>Our creative network</h2>
-      <p class="lede">
-        We build the crew. Depending on what we’re making, we bring the right people
-        into the room.
-      </p>
-      <ul class="roles">
-        {network.map((r) => <li>{r}</li>)}
-      </ul>
-      <p class="note">
-        It means you aren’t paying for a department you don’t need, and you aren’t stuck
-        with one specialist who only has one answer.
-      </p>
-    </div>
-  </section>
-
-  <section class="band band--surface">
-    <div class="wrap">
-      <div class="rule">
-        <span class="label">Beliefs // 03</span>
-        <span class="label">four of them</span>
-      </div>
-      <h2>What we believe</h2>
-      <ul class="beliefs" data-reveal-group>
-        {beliefs.map((x, i) => (
-          <li class="belief" data-reveal>
-            <span class="belief__n">{String(i + 1).padStart(2, '0')}</span>
+      <ul class="caps">
+        {capabilities.map((x) => (
+          <li class="cap" data-reveal>
             <h3>{x.t}</h3>
             <p>{x.b}</p>
           </li>
@@ -144,69 +103,114 @@ const beliefs = [
     </div>
   </section>
 
-  <section class="band">
-    <div class="wrap">
-      <div class="rule">
-        <span class="label">Lanes // 04</span>
-        <span class="label">why limit a good idea</span>
+  <!-- 04. How we work -->
+  <section class="crew">
+    <div class="wrap"><h2>You bring the brief. We build the crew.</h2></div>
+    <div class="loop crew__loop" style="--loop: 44s" aria-hidden="true">
+      <div class="loop__track">
+        {[0, 1].map((half) => (
+          <ul class="loop__half" aria-hidden={half ? 'true' : undefined}>
+            {[0, 1].map(() => capabilities.map((x) => <li>{x.t}</li>))}
+          </ul>
+        ))}
       </div>
-      <h2>Different worlds. Same creative curiosity.</h2>
-      <ul class="lanes">
-        {industries.map((i) => <li>{i}</li>)}
-      </ul>
+    </div>
+    <div class="wrap crew__copy">
+      <p class="open__intro">We don't believe every project needs the same people, process or approach.</p>
+      <div>
+        <p>
+          SLABB brings together a network of creative thinkers, designers, photographers, filmmakers,
+          producers and specialists, depending on what the brief calls for.
+        </p>
+        <p>
+          We put the right people in the room, build a direction around the idea and bring everything
+          together through to execution.
+        </p>
+        <p>
+          A small brief or a big one, a one-off project or an ongoing partnership. We like having the
+          flexibility to make it work.
+        </p>
+      </div>
     </div>
   </section>
 
-  <section class="band band--ink">
-    <div class="wrap">
-      <p class="pull cta__line">Have a project in mind? Let’s talk.</p>
-      <a class="btn btn--quiet" href={path('/contact')}>Start a brief</a>
+  <!-- 05. Working with SLABB -->
+  <section class="with">
+    <div class="wrap with__in">
+      <div class="with__copy">
+        <h2>Come to us with the big picture. Or just one piece of it.</h2>
+        <p>
+          Not every project starts at the same place. Sometimes you have a complete plan and need the
+          right team to make it happen. Sometimes you just have a thought that needs a little
+          direction.
+        </p>
+        <p>
+          You can work with us on a specific requirement, bring us in for an ongoing engagement or
+          have us take the lead on a larger project.
+        </p>
+        <p>We'll understand what you need, figure out the right approach and take it from there.</p>
+      </div>
+      <div class="with__s" data-reveal>
+        <ShapeS
+          alt="Photographs of SLABB's work, changing inside the S of the logo"
+          sizes="(min-width: 1540px) 400px, (min-width: 770px) 26vw, 200px"
+          shots={[{ src: lotus, focus: '50% 66%' }, { src: boxes, focus: '50% 45%' }, { src: fringe, focus: '50% 34%' }, { src: feast, focus: '50% 45%' }, { src: brass, focus: '50% 30%' }, { src: bag, focus: '50% 28%' }]}
+        />
+      </div>
     </div>
   </section>
+
+  <!-- 06. Closing CTA -->
+  <Closing
+    heading="Have something in mind?"
+    copy="A brand to build, a project to figure out or an idea you've been sitting on? Tell us a little about it. Let's see where it goes."
+  />
 </Base>
 
 <style>
-  .intro { padding-block: clamp(2.5rem, 6vw, 4rem) clamp(1rem, 2vw, 1.5rem); }
-  .intro h1 { max-width: 16ch; margin-bottom: var(--s-4); }
+  .nowrap { white-space: nowrap; }
+  p { text-wrap: pretty; }
 
-  .two { display: grid; gap: var(--s-6); grid-template-columns: 1fr; align-items: start; }
-  @media (min-width: 900px) { .two { grid-template-columns: 1.15fr 1fr; gap: var(--s-8); } }
-  .two h2 { margin-bottom: var(--s-4); }
-  .two p { margin-bottom: var(--s-4); color: var(--fg-muted); }
-  .two p:first-of-type { color: var(--fg); font-size: var(--fs-md); }
+  .intro { display: grid; gap: var(--s-6); margin-top: clamp(2.5rem, 6vw, 6rem); }
+  .intro__more { display: grid; gap: var(--s-4); align-content: end; font-size: var(--fs-lg); max-width: 44ch; }
 
-  .media {
-    aspect-ratio: 4 / 5; border-radius: var(--r-md); overflow: hidden;
-    background: var(--surface-2); position: relative; min-width: 0;
+  .ind__head { display: grid; gap: var(--s-5); padding-bottom: clamp(2.5rem, 5vw, 5rem); }
+  .ind__head p { font-size: var(--fs-lg); max-width: 46ch; }
+  .ind__end { padding-block: clamp(3rem, 6vw, 6rem) var(--band); }
+
+  .cap__head { display: grid; gap: var(--s-5); margin-bottom: clamp(2.5rem, 6vw, 6rem); }
+  .cap__head p { font-size: var(--fs-lg); max-width: 46ch; color: var(--inverse-muted); }
+  .caps { list-style: none; margin: 0; padding: 0; }
+  .cap { display: grid; gap: var(--s-3); padding-block: clamp(1.5rem, 2.6vw, 2.75rem); border-top: 1px solid var(--inverse-rule); }
+  .cap h3 { font-size: clamp(1.75rem, 3.7vw, 4rem); line-height: 1.02; letter-spacing: -0.04em; max-width: 17ch; transition: color 200ms ease, translate 600ms var(--ease-out); }
+  .cap:hover h3 { color: var(--page); translate: 0.35em 0; }
+  .cap p { color: var(--inverse-muted); max-width: 52ch; }
+
+  .crew { padding-block: var(--band); overflow: hidden; }
+  .crew h2 { font-size: var(--fs-giant); line-height: 0.94; max-width: 13ch; }
+  .crew__loop { background: var(--sky); margin-block: clamp(2.5rem, 4.5vw, 4.5rem); padding-block: 0.7rem 0.75rem; }
+  .crew__loop li {
+    display: flex; align-items: center; white-space: nowrap;
+    font-family: var(--font-display); font-weight: 600; letter-spacing: -0.025em;
+    font-size: clamp(1.05rem, 1.55vw, 1.6rem); line-height: 1.2;
   }
-  .media :global(img) {
-    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  .crew__loop li::after { content: '/'; margin-inline: 1.1em; opacity: 0.5; font-weight: 400; }
+  .crew__copy { display: grid; gap: var(--s-6); }
+  .crew__copy > div { display: grid; gap: var(--s-4); font-size: var(--fs-lg); max-width: 50ch; }
+
+  .with { background: var(--haze); padding-block: var(--band); }
+  .with :global(.s img) { filter: brightness(1.1) saturate(1.12); }
+  .with__in { display: grid; gap: var(--s-8); align-items: center; }
+  .with__copy { display: grid; gap: var(--s-4); }
+  .with__s { width: clamp(200px, 26vw, 400px); justify-self: center; }
+  .with h2 { margin-bottom: var(--s-4); }
+  .with p { max-width: 54ch; }
+
+  @media (min-width: 900px) {
+    .intro, .crew__copy { grid-template-columns: 1.25fr 1fr; gap: clamp(3rem, 8vw, 9rem); }
+    .ind__head h2 span { display: block; }
+    .cap__head { grid-template-columns: 1.7fr 1fr; align-items: end; gap: var(--s-9); }
+    .cap { grid-template-columns: 1.7fr 1fr; gap: var(--s-9); align-items: center; }
+    .with__in { grid-template-columns: 1.1fr 1fr; gap: clamp(3rem, 7vw, 8rem); }
   }
-
-  .approach { color: var(--inverse-muted); margin: var(--s-4) 0; max-width: 60ch; }
-
-  .roles { list-style: none; margin: var(--s-6) 0 var(--s-5); padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2); }
-  .roles li {
-    font-size: var(--fs-sm); color: var(--fg-muted);
-    border: 1px solid var(--rule); border-radius: var(--r-sm); padding: 0.3rem 0.7rem;
-  }
-  .note { color: var(--fg-muted); font-size: var(--fs-sm); }
-
-  .beliefs {
-    list-style: none; margin: var(--s-7) 0 0; padding: 0;
-    display: grid; gap: var(--s-6) var(--s-5);
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  }
-  .belief { min-width: 0; }
-  .belief__n { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--accent-text); }
-  .belief h3 { margin: var(--s-2) 0 var(--s-2); }
-  .belief p { font-size: var(--fs-sm); color: var(--fg-muted); }
-
-  .lanes { list-style: none; margin: var(--s-6) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2); }
-  .lanes li {
-    font-family: var(--font-display); font-weight: 500; font-size: var(--fs-sm);
-    background: var(--surface-2); border-radius: var(--r-sm); padding: 0.4rem 0.75rem;
-  }
-
-  .cta__line { max-width: 20ch; margin-bottom: var(--s-5); }
 </style>

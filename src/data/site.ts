@@ -17,11 +17,8 @@ export const site = {
   name: 'Slabb',
   domain: 'slabb.in',
   url: 'https://slabb.in',
-  // Deck tagline, kept as the descriptor now that "Ideas take shape here."
-  // has the hero (decision 2 in the build plan).
-  descriptor: 'Designing experiences. Building communities. Growing brands.',
   blurb:
-    'A creative house in Mumbai working across brand, content, experiences, décor, gifting and production.',
+    'SLABB is a creative house in Mumbai working across branding, marketing, content, production and experiences.',
   email: 'connect@slabb.in',
   phone: '+91 93213 08905',
   phoneHref: '+919321308905',
@@ -33,95 +30,31 @@ export const site = {
 
 export const nav = [
   { href: '/',            label: 'Home' },
-  { href: '/about',       label: 'About us' },
-  { href: '/what-we-do',  label: 'What we do' },
-  { href: '/work',        label: 'Our work' },
-  { href: '/contact',     label: 'Contact' },
+  { href: '/about',       label: 'About Us' },
+  { href: '/what-we-do',  label: 'What We Do' },
+  { href: '/work',        label: 'Our Work' },
+  { href: '/contact',     label: 'Get in Touch' },
 ] as const;
 
-/** The six services. Single source of truth for What We Do and the work filters. */
-export const services = [
-  {
-    slug: 'brand-and-creative',
-    n: '01',
-    category: 'Brand & Creative',
-    title: 'Brand & Creative',
-    line: 'Every brand starts somewhere. Let’s give it direction.',
-    entry: 'You have a brand?',
-    includes: ['Brand Strategy', 'Brand Identity', 'Positioning', 'Creative Direction', 'Campaigns', 'Graphic Design'],
-  },
-  {
-    slug: 'social-and-content',
-    category: 'Social & Content',
-    n: '02',
-    title: 'Social & Content',
-    line: 'An account is not a plan. Let’s give it a reason to exist.',
-    entry: 'You have an Instagram account?',
-    includes: ['Social Strategy', 'Content Planning', 'Shoots', 'Reels', 'Community', 'Creators', 'Campaigns'],
-  },
-  {
-    slug: 'experiences-and-events',
-    category: 'Experiences',
-    n: '03',
-    title: 'Experiences & Events',
-    line: 'More than a date on the calendar. A reason to show up.',
-    entry: 'You have an event?',
-    includes: ['Conceptualisation', 'Event Curation', 'Activations', 'Wellness', 'Entertainment', 'Production', 'Execution'],
-  },
-  {
-    slug: 'decor-and-spaces',
-    category: 'Décor & Spaces',
-    n: '04',
-    title: 'Décor & Spaces',
-    line: 'A room people walk into, and remember walking into.',
-    entry: 'You have a space?',
-    includes: ['Spatial Concepts', 'Styling', 'Tablescapes', 'Installations', 'Floral Décor', 'Festive Décor'],
-  },
-  {
-    slug: 'gifting-and-curation',
-    category: 'Gifting & Curation',
-    n: '05',
-    title: 'Gifting & Curation',
-    line: 'Something worth keeping, not something worth opening.',
-    entry: 'You want to give people something?',
-    includes: ['Corporate Gifting', 'Hampers', 'Product Sourcing', 'Customisation', 'Packaging', 'Merchandise'],
-  },
-  {
-    slug: 'photography-and-film',
-    category: 'Photography & Film',
-    n: '06',
-    title: 'Photography & Film',
-    line: 'We’ll figure out what to shoot, and why it’s worth shooting.',
-    entry: 'You have a camera?',
-    includes: ['Photography', 'Videography', 'Art Direction', 'Shoot Production', 'Styling', 'Post-production'],
-  },
-] as const;
-
-/** Portfolio filters. "All work" is prepended in the UI. */
-export const categories = [
-  'Experiences',
-  'Brand & Creative',
-  'Social & Content',
-  'Décor & Spaces',
-  'Gifting & Curation',
-  'Photography & Film',
-] as const;
-
-export const process = [
-  { n: '01', title: 'Brief',             body: 'You bring it. A full document or a single sentence — both work.' },
-  { n: '02', title: 'Think',             body: 'We figure out what it actually needs. The idea, the people, the details.' },
-  { n: '03', title: 'Build',             body: 'We bring the right crew into the room and make the thing.' },
-  { n: '04', title: 'Bring it to life',  body: 'Produced, styled, shot, shipped. On the day, in the room.' },
-] as const;
-
-export const industries = [
-  'Hospitality', 'Food & beverage', 'Lifestyle', 'Wellness & fitness', 'Travel',
-  'Fashion', 'Beauty', 'Luxury', 'Real estate & spaces', 'Corporates & workspaces',
-  'Startups & new-age brands', 'Weddings & celebrations', 'Community-led brands',
-  'Gifting & curation', 'Décor & experiences',
-] as const;
-
-export const network = [
-  'Designers', 'Photographers', 'Videographers', 'Stylists',
-  'Event Experts', 'Creators', 'Artists', 'Production Teams',
-] as const;
+/**
+ * Brand Associations, above the footer: the client's logos, nothing set in type.
+ * Each one is src/assets/clients/<slug>.svg (or .png); a client without a file
+ * is left out. `size` evens out logos of different shapes: 1 is 48px high on
+ * desktop, and stacked logos need more than wide ones.
+ */
+export const clients: { slug: string; name: string; size: number }[] = [
+  { slug: 'one8-commune',          name: 'One8 Commune', size: 1.25 },
+  { slug: 'mercedes-benz',         name: 'Mercedes-Benz', size: 1.45 },
+  { slug: 'kumari',                name: 'Kumari Fine Jewellery', size: 1.12 },
+  { slug: 'peninsula-hospitality', name: 'Peninsula Hospitality Group', size: 1.6 },
+  { slug: 'motogp-bharat',         name: 'MotoGP Bharat', size: 0.92 },
+  { slug: 'neuma',                 name: 'Neuma', size: 1.7 },
+  { slug: 'prime-video',           name: 'Prime Video', size: 1 },
+  { slug: 'audi',                  name: 'Audi', size: 1 },
+  { slug: 'mizuki',                name: 'Mizuki', size: 1.85 },
+  { slug: 'commune',               name: 'Commune', size: 0.58 },
+  { slug: 'the-nines',             name: 'The Nines, Juhu', size: 2.05 },
+  { slug: 'linking-house',         name: 'Linking House', size: 1.12 },
+  { slug: 'peninsula-grand',       name: 'Peninsula Grand', size: 1.85 },
+  { slug: 'unreal-engine',         name: 'Unreal Engine', size: 1.4 },
+];

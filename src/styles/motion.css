@@ -1,211 +1,99 @@
 /* ------------------------------------------------------------------
    Motion.
 
-   Everything here is gated on .js, so a page without JavaScript is
-   complete and static rather than blank. Everything is also gated on
-   prefers-reduced-motion at the bottom of the file.
+   Everything is gated on .js, so a page without JavaScript is complete
+   and static rather than blank. With JavaScript the site always moves, on
+   every device: there is no switch, and the system's reduced-motion setting
+   is not followed. That was the client's decision (30 December 2026).
+
+   Scripts move things with `transform`. Styles here use `translate`,
+   `rotate` and `scale`, so the two add up instead of fighting.
    ------------------------------------------------------------------ */
 
 :root {
   --ease: cubic-bezier(.2, 0, .2, 1);
   --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --spring: cubic-bezier(.22, 1.18, .36, 1);
 }
+
+/* -------------------------------- intro -------------------------------- */
+
+/* Holds the ivory until the intro's canvas is up. If the script never comes,
+   the cover lifts by itself. */
+html.intro:not(.intro-on)::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 90;
+  background: var(--paper);
+  animation: lift 1ms 3s forwards;
+}
+@keyframes lift { to { visibility: hidden; } }
+.intro__stage { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 91; }
+.intro-on { overflow: hidden; scrollbar-gutter: stable; }
+/* The page waits, then makes its entrance as the S opens onto it. */
+html.intro .rise .c, html.intro .hero * { animation-play-state: paused; }
+.intro-on .wa { visibility: hidden; }
+
+/* ------------------------------ headlines ------------------------------ */
+
+.w, .c { display: inline-block; }
+.w { white-space: nowrap; }
+
+/* Giant titles: every letter pops up in turn. Held back until the letters are
+   measured, and shown anyway if that never happens. */
+.js main h1:not(.rise) { visibility: hidden; animation: show 1ms 2s forwards; }
+@keyframes show { to { visibility: visible; } }
+.rise .c { animation: letter 1100ms var(--ease-out) calc(var(--c, 0) * 20ms) backwards; }
+.rise:not(.is-in) .c { animation-play-state: paused; }
+.rise--words .c { animation: none; }
+@keyframes letter {
+  from { translate: 0 0.6em; rotate: 7deg; scale: 0.8; opacity: 0; }
+  40% { opacity: 1; }
+}
+.rise .hl { animation: slab 620ms var(--ease-out) 260ms backwards; transform-origin: 0 100%; }
+@keyframes slab { from { clip-path: inset(0 100% 0 0); rotate: -7deg; } to { clip-path: inset(0 0 0 0); } }
+
+/* Section headings: words drop into place, one behind the other. */
+.rise--words .w { transition: translate 1200ms var(--ease-out), rotate 1200ms var(--ease-out), opacity 450ms linear; transition-delay: calc(var(--n) * 45ms); }
+.rise--words:not(.is-in) .w { translate: 0 0.6em; rotate: 3deg; opacity: 0; }
+
+/* The colour words turn as the cursor comes near (scripts/react.ts). */
+:root { --near: #1F5FD0; }
+.band--ink, .panel--ink, .svc--ink, .pane { --near: var(--sky); }
+.panel--ink .panel__verb { --near: var(--paper); }
 
 /* ---------------------------- scroll reveal ---------------------------- */
 
-/* No `will-change` here on purpose: it would promote every revealable element
-   to its own compositor layer for the life of the page, which on an image-heavy
-   grid costs far more than the transition it is meant to help. */
-.js [data-reveal] {
-  opacity: 0;
-  transform: translateY(16px);
-}
+.js [data-reveal]:not(.is-in) { opacity: 0; translate: 0 60px; rotate: 1deg; }
 .js [data-reveal].is-in {
-  opacity: 1;
-  transform: none;
-  transition:
-    opacity 620ms var(--ease-out) var(--d, 0ms),
-    transform 620ms var(--ease-out) var(--d, 0ms);
+  transition: opacity 600ms linear var(--d, 0ms), translate 1300ms var(--ease-out) var(--d, 0ms), rotate 1300ms var(--ease-out) var(--d, 0ms);
 }
-/* Already on screen when the page loaded: no fade, no flash. */
-.js [data-reveal].is-instant {
-  transition: none;
-}
+/* Photographs are uncovered from the bottom edge up. The clip sits on the child:
+   on the observed element itself it would count as off screen, and open late. */
+.js [data-reveal='plate']:not(.is-in) { opacity: 1; translate: none; rotate: none; }
+.js [data-reveal='plate'] > * { clip-path: inset(0); transition: clip-path 1100ms var(--ease-out) var(--d, 0ms); }
+.js [data-reveal='plate']:not(.is-in) > * { clip-path: inset(100% 0 0 0); }
 
-/* Image plates wipe up rather than fade, which suits photography. */
-.js [data-reveal='plate'] {
-  clip-path: inset(14% 0 0 0);
-  opacity: 0;
-}
-.js [data-reveal='plate'].is-in {
-  clip-path: inset(0 0 0 0);
-  opacity: 1;
-  transition:
-    clip-path 760ms var(--ease-out) var(--d, 0ms),
-    opacity 420ms linear var(--d, 0ms);
-}
+/* These stay put; only what is inside them moves (Wall.astro, FooterLogo.astro). */
+.js :is([data-reveal='pane'], [data-reveal='logo']):not(.is-in) { opacity: 1; translate: none; rotate: none; }
 
-/* ---------------------------- hero sequence ---------------------------- */
-
-/* The hero sequence is deliberately short. Every millisecond the headline
-   spends at opacity 0 is a millisecond added to Largest Contentful Paint, so
-   this reads as a stagger and is finished inside half a second. The longer,
-   more expressive reveals are kept for content below the fold, where they
-   cost nothing. */
-.js [data-seq] > * {
-  opacity: 0;
-  transform: translateY(10px);
-  animation: seq-in 380ms var(--ease-out) forwards;
-}
-.js [data-seq] > *:nth-child(1) { animation-delay: 0ms; }
-.js [data-seq] > *:nth-child(2) { animation-delay: 60ms; }
-.js [data-seq] > *:nth-child(3) { animation-delay: 110ms; }
-.js [data-seq] > *:nth-child(4) { animation-delay: 150ms; }
-.js [data-seq] > *:nth-child(5) { animation-delay: 190ms; }
-.js [data-seq] > *:nth-child(6) { animation-delay: 220ms; }
-
-@keyframes seq-in {
-  to { opacity: 1; transform: none; }
-}
-
-/* --------------------------- kinetic headline -------------------------- */
-
-/* Words rise out of a clip. Finishes fast for the same LCP reason as the
-   hero sequence: the last word is settled inside ~600ms. */
-.js [data-split] .split__word {
-  transform: translateY(105%);
-  animation: word-up 420ms var(--ease-out) var(--wd, 0ms) forwards;
-}
-@keyframes word-up {
-  to { transform: none; }
-}
-/* A headline that splits opts out of the parent stagger, or the two fight. */
-.js [data-seq] > [data-seq-skip] {
-  opacity: 1;
-  transform: none;
-  animation: none;
-}
-
-/* ------------------------------ hairlines ------------------------------ */
-
-/* The deck's running rule draws itself in. */
-.js .rule {
-  border-top-color: transparent;
-  background-image: linear-gradient(var(--rule), var(--rule));
-  background-repeat: no-repeat;
-  background-position: 0 0;
-  background-size: 0% 1px;
-}
-.js .band--ink .rule {
-  background-image: linear-gradient(var(--inverse-rule), var(--inverse-rule));
-}
-.js .rule.is-drawn {
-  background-size: 100% 1px;
-  transition: background-size 900ms var(--ease-out);
-}
-
-/* ------------------------------- parallax ------------------------------ */
-
-/* Scroll-driven, so it runs on the compositor with no scroll listener.
-   Browsers without view timelines simply get a still image. */
+/* Things tied to the scroll itself. Browsers without scroll timelines simply
+   show them at rest. */
 @supports (animation-timeline: view()) {
-  .js .hero :global(img),
-  .js .svc__media :global(img) {
-    animation: drift linear both;
-    animation-timeline: view();
-    animation-range: cover 0% cover 100%;
-  }
-  @keyframes drift {
-    from { transform: translateY(-2.5%) scale(1.06); }
-    to   { transform: translateY(2.5%) scale(1.06); }
-  }
+  .js [data-lean] > img { animation: drift linear both; animation-timeline: view(); }
+  @keyframes drift { from { translate: 0 -5%; scale: 1.13; } to { translate: 0 5%; scale: 1.13; } }
 }
 
-/* --------------------------- sticky block number ----------------------- */
+/* -------------------------------- loops -------------------------------- */
 
-@media (min-width: 760px) {
-  .block__n {
-    position: sticky;
-    top: calc(env(safe-area-inset-top, 0px) + 6.5rem);
-  }
-}
-
-/* ---------------------------- nav underline ---------------------------- */
-
-.nav__links { position: relative; }
-.js .nav__ink {
-  position: absolute;
-  bottom: 0;
-  height: 1px;
-  background: var(--accent);
-  transition: transform 380ms var(--ease-out), width 380ms var(--ease-out), opacity 200ms linear;
-  transform-origin: 0 50%;
-  pointer-events: none;
-  opacity: 0;
-}
-.js .nav__ink.is-on { opacity: 1; }
-/* The sliding rule replaces the per-item border once it is running. */
-.js .nav__links a[aria-current='page'] { border-bottom-color: transparent; }
-
-/* ----------------------------- cursor badge ---------------------------- */
-
-@media (hover: hover) and (pointer: fine) {
-  .js .cursor-badge {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 65;
-    display: grid;
-    place-items: center;
-    width: 5.5rem;
-    height: 5.5rem;
-    border-radius: var(--r-pill);
-    background: var(--accent);
-    color: #1A0E04;
-    font-family: var(--font-body);
-    font-size: var(--fs-xs);
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    pointer-events: none;
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.6);
-    transition: opacity 180ms linear, transform 260ms var(--ease-out);
-  }
-  .js .cursor-badge.is-on {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
-}
-@media not all and (hover: hover) {
-  .cursor-badge { display: none; }
-}
-
-/* ------------------------------- marquee ------------------------------- */
-
-.marquee {
-  display: flex;
-  gap: var(--s-2);
-  overflow: hidden;
-  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-}
-.marquee__track {
-  display: flex;
-  gap: var(--s-2);
-  flex: 0 0 auto;
-  padding-right: var(--s-2);
-}
-.js .marquee__track {
-  animation: marquee 46s linear infinite;
-}
-.js .marquee:hover .marquee__track,
-.js .marquee:focus-within .marquee__track {
-  animation-play-state: paused;
-}
-@keyframes marquee {
-  to { transform: translateX(-100%); }
-}
+/* A row that slides forever. The markup holds two identical halves, so moving
+   by exactly half lands on the same picture. */
+.loop { overflow: hidden; }
+.loop__track { display: flex; width: max-content; animation: loop var(--loop, 48s) linear infinite; }
+.loop--back .loop__track { animation-direction: reverse; }
+.loop__half { display: flex; flex: 0 0 auto; align-items: center; list-style: none; margin: 0; padding: 0; }
+/* A cursor holds them. A tap must not: phones keep :hover after the finger lifts. */
+@media (hover: hover) { .loop:hover .loop__track, .loops:hover .loop__track { animation-play-state: paused; } }
+@keyframes loop { to { transform: translateX(-50%); } }
 
 /* --------------------------- scroll progress --------------------------- */
 
@@ -215,18 +103,12 @@
   left: 0;
   right: 0;
   height: 2px;
-  background: var(--accent);
+  background: var(--ink);
   transform: scaleX(0);
   transform-origin: 0 50%;
   z-index: 70;
   pointer-events: none;
 }
-
-/* ------------------------- interactive feedback ------------------------ */
-
-/* The work filters get a soft press. */
-.js .filter { transition: color 140ms var(--ease), border-color 140ms var(--ease), background-color 140ms var(--ease), transform 90ms var(--ease); }
-.js .filter:active { transform: scale(.96); }
 
 /* Cards lift their title rule on hover rather than the whole card. */
 .card__link .card__title { background-image: linear-gradient(currentColor, currentColor); background-size: 0% 1px; background-repeat: no-repeat; background-position: 0 100%; transition: background-size 320ms var(--ease-out); }
@@ -235,54 +117,21 @@
 
 /* ------------------------- cross-page transitions ---------------------- */
 
+/* The next page slides over the last one, like one slab onto another. */
 @view-transition { navigation: auto; }
 
-::view-transition-old(root) { animation: vt-out 180ms var(--ease) both; }
-::view-transition-new(root) { animation: vt-in 320ms var(--ease-out) both; }
+::view-transition-group(root) { animation-duration: 640ms; }
+::view-transition-old(root) { animation: vt-out 640ms var(--ease-out) both; }
+::view-transition-new(root) { animation: vt-in 640ms var(--ease-out) both; }
+@keyframes vt-out { to { transform: translateY(-14vh) scale(0.96); } }
+@keyframes vt-in { from { clip-path: inset(100% 0 0 0 round 40px 40px 0 0); transform: translateY(8vh); } to { clip-path: inset(0); } }
 
-@keyframes vt-out { to { opacity: 0; } }
-@keyframes vt-in { from { opacity: 0; transform: translateY(8px); } }
-
-/* The cover morphs from the card into the project hero. */
-::view-transition-group(cover) { animation-duration: 520ms; animation-timing-function: var(--ease-out); }
+/* The cover morphs from the photograph into the project's hero. */
+::view-transition-group(cover) { animation-duration: 640ms; animation-timing-function: var(--ease-out); }
 ::view-transition-old(cover),
 ::view-transition-new(cover) { mix-blend-mode: normal; height: 100%; object-fit: cover; }
 
-/* ------------------------------ reduced -------------------------------- */
-
-@media (prefers-reduced-motion: reduce) {
-  .js [data-reveal],
-  .js [data-reveal='plate'] {
-    opacity: 1 !important;
-    transform: none !important;
-    clip-path: none !important;
-    transition: none !important;
-  }
-  .js [data-seq] > * {
-    opacity: 1;
-    transform: none;
-    animation: none;
-  }
-  .js [data-split] .split__word {
-    transform: none;
-    animation: none;
-  }
-  .js .rule {
-    border-top-color: var(--rule);
-    background-image: none;
-    transition: none;
-  }
-  .js .band--ink .rule { border-top-color: var(--inverse-rule); }
-  .js .hero :global(img),
-  .js .svc__media :global(img) { animation: none; transform: none; }
-  .js .nav__ink { display: none; }
-  .js .nav__links a[aria-current='page'] { border-bottom-color: var(--accent); }
-  .cursor-badge { display: none !important; }
-  .js .marquee__track { animation: none; }
-  .progress { display: none; }
-  ::view-transition-old(root),
-  ::view-transition-new(root),
-  ::view-transition-old(cover),
-  ::view-transition-new(cover) { animation: none !important; }
-  .card__link .card__title { transition: none; }
-}
+/* Sections arrive at a slight tilt; their corners must not widen the page. */
+main { overflow-x: clip; }
+/* Safari before 16 does not know clip. */
+@supports not (overflow-x: clip) { html, body { overflow-x: hidden; } }

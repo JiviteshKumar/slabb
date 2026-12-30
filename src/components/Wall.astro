@@ -1,0 +1,68 @@
+---
+/**
+ * A wall of boxes, edge to edge: a photograph fading into navy, with a heading
+ * and a line set on the navy. Across a row the photographs, headings and lines
+ * all start at the same height, however long the words are.
+ *
+ * Under the cursor the photograph comes forward (scripts/react.ts) and the navy draws back to show
+ * more of it, while the others step back. The words never move, so the row
+ * stays even. Nothing is hidden, so it reads the same on a phone.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props { items: readonly { t: string; b: string; src: ImageMetadata; focus?: string }[] }
+const { items } = Astro.props;
+---
+
+<ul class="wall" data-reveal-group>
+  {items.map((x) => (
+    <li class="pane" data-reveal="pane" style={`--focus: ${x.focus ?? '50% 50%'}`}>
+      <Image src={x.src} alt="" widths={[420, 640, 900].filter((w) => w < x.src.width).concat(Math.min(1200, x.src.width))} sizes="(min-width: 1000px) 27vw, (min-width: 640px) 50vw, 100vw" loading="lazy" />
+      <div class="pane__say">
+        <h3>{x.t}</h3>
+        <p>{x.b}</p>
+      </div>
+    </li>
+  ))}
+</ul>
+
+<style>
+  /* Three rows to a box: photograph, heading, line. Boxes side by side share them. */
+  .wall { --pic: 19rem; --lines: 3; list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; grid-auto-rows: minmax(var(--pic), auto) auto auto; }
+  .pane {
+    position: relative; overflow: hidden; background: var(--ink); color: var(--inverse-fg);
+    display: grid; grid-row: span 3; row-gap: 0; grid-template-rows: minmax(var(--pic), 1fr) auto;
+  }
+  /* The photograph runs on a little behind the heading, under the navy. */
+  .pane :global(img) {
+    position: absolute; grid-row: 1 / 2; inset: 0; width: 100%; height: calc(100% + 4rem);
+    object-fit: cover; object-position: var(--focus);
+  }
+  /* Solid behind the words, clear 11rem above them. */
+  .pane::after {
+    content: ''; position: absolute; grid-row: 2 / -1; inset: -11rem 0 -3rem; pointer-events: none;
+    background: linear-gradient(to bottom, rgb(16 42 86 / 0) 0, rgb(16 42 86 / .1) 3rem, rgb(16 42 86 / .42) 6rem, rgb(16 42 86 / .8) 9rem, rgb(16 42 86 / .96) 11rem, var(--ink) 12.5rem);
+  }
+  .pane__say { grid-row: 2 / -1; position: relative; z-index: 1; padding: clamp(1.25rem, 1.8vw, 2.25rem); display: grid; align-content: start; row-gap: var(--s-3); }
+  @supports (grid-template-rows: subgrid) {
+    .pane, .pane__say { grid-template-rows: subgrid; }
+  }
+  h3 { font-size: clamp(1.5rem, 1.75vw, 2.25rem); font-weight: 500; line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance; }
+  p { font-size: 0.9375rem; line-height: 1.55; color: #D3DCEC; max-width: 38ch; min-height: calc(var(--lines) * 1.55em); text-wrap: pretty; }
+
+  :global(.js) .pane :global(img) { transition: scale 1200ms var(--ease-out) var(--d, 0ms), opacity 700ms var(--ease) var(--d, 0ms); }
+  :global(.js) .pane:not(:global(.is-in)) :global(img) { scale: 1.18; opacity: 0; }
+
+  @media (hover: hover) {
+    .pane::after { transition: translate 900ms var(--ease-out); }
+    .pane:hover::after { translate: 0 2.5rem; }
+    :global(.js) .pane:global(.is-in) :global(img) { transition-delay: 0ms; }
+    .wall:hover .pane:not(:hover) :global(img) { opacity: 0.6; }
+  }
+
+  @media (min-width: 640px) { .wall { --pic: 17rem; --lines: 4; grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 740px) { .wall { --lines: 3; } }
+  @media (min-width: 1000px) { .wall { --lines: 4; --pic: clamp(16rem, 23vw, 30rem); grid-template-columns: repeat(4, 1fr); } }
+  @media (min-width: 1400px) { .wall { --lines: 3; } }
+</style>

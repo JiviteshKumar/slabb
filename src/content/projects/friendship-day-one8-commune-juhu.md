@@ -1,5 +1,5 @@
 ---
-title: "We set the scene"
+title: "We set the scene."
 summary: "Décor curation and styling for One8 Commune Juhu"
 client: "One8 Commune Juhu"
 categories: ["Décor & Spaces"]

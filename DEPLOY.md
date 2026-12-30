@@ -52,6 +52,15 @@ longer competes with slabb.in in search. `.github/workflows/deploy.yml` is
 kept but runs only by hand; to bring Pages back, set Settings → Pages →
 Source to "GitHub Actions" first, then run it.
 
+### Security
+
+- The policy in `netlify.toml` refuses everything it does not name. Scripts are the site's own files plus
+  one inline script, allowed by its hash. `astro.config.mjs` stops the build if they stop matching and
+  prints the hash to use. Never add `'unsafe-inline'` to `script-src`.
+- No other website may frame the site, and forms can only be sent to the site itself.
+- The Pages workflow uses actions fixed to exact versions. Run `npm audit` before a release.
+- To switch Plausible on, also add `https://plausible.io` to `script-src` and `connect-src`.
+
 ### Analytics
 
 Off. To turn on Plausible, add `PUBLIC_PLAUSIBLE_DOMAIN = "slabb.in"` to the

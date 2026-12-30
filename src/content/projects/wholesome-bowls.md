@@ -10,8 +10,12 @@ coverAlt: "A ramen bowl with broccoli, pak choi and fried chicken, beside stacke
 gallery:
   - src: "./wholesome-bowls.png"
     alt: "The Wholesome Bowls menu, set in warm tan with a dotted rule system"
-  - src: "./wholesome-social.png"
+  - src: "./wholesome-social.jpg"
     alt: "Noodles lifted on chopsticks from a bowl of ramen with broccoli, tofu and mushroom"
+  - src: "./wholesome-social-3.jpg"
+    alt: "Ramen, greens and an egg among bamboo steamers"
+  - src: "./wholesome-social-4.jpg"
+    alt: "Dressing poured over a stacked salad beside a bowl of limes"
   - src: "./wholesome-social-2.png"
     alt: "A social post for the Gochujang Chicken Ramen, stamped Serving Now"
 intro: |

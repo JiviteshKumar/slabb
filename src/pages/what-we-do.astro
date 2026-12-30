@@ -1,173 +1,168 @@
 ---
-import { getCollection } from 'astro:content';
-import SplitText from '../components/SplitText.astro';
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import { services, path } from '../data/site';
+import Closing from '../components/Closing.astro';
+import Wall from '../components/Wall.astro';
+import table from '../content/projects/shoot-direction-9.jpg';
+import lemon from '../content/projects/shoot-direction-8.jpg';
+import flowers from '../content/projects/floral-column.jpg';
+import pour from '../content/projects/wholesome-social-4.jpg';
 
-const all = (await getCollection('projects', (p) => !p.data.draft)).sort(
-  (a, b) => a.data.order - b.data.order
-);
+const groups = [
+  {
+    id: 'build', verb: 'Brand', rest: 'identity',
+    line: 'For ideas that need an identity, a direction or a place to begin.',
+    items: ['Brand creation & development', 'Brand strategy & positioning', 'Naming & conceptualisation', 'Logo & visual identity', 'Brand guidelines', 'Packaging & brand collaterals'],
+  },
+  {
+    id: 'grow', verb: 'Digital', rest: 'presence',
+    line: 'For brands looking to find their voice, build their presence and reach the right people.',
+    items: ['Marketing strategy & planning', 'Social media strategy & management', 'Content strategy & calendars', 'Digital marketing', 'Campaign planning & execution', 'Influencer & creator collaborations', 'PR coordination'],
+  },
+  {
+    id: 'make', verb: 'Creative', rest: 'production',
+    line: 'For ideas that need to be designed, captured, created or produced.',
+    items: ['Creative direction & art direction', 'Campaign conceptualisation', 'Photography & photoshoots', 'Videography & filming', 'Reels & short-form content', 'Editing & post-production', 'Product & lifestyle shoots', 'Content production'],
+  },
+  {
+    id: 'bring', verb: 'Experiences', rest: '& Activations',
+    line: 'For projects that need to move beyond an idea or a screen and become an experience.',
+    items: ['Event conceptualisation & execution', 'Brand activations', 'Collaborations & launches', 'Pop-ups & community events', 'Experience planning', 'Space styling & décor', 'Set design & installations', 'Curated & custom gifting'],
+  },
+] as const;
 
-const descriptions: Record<string, string> = {
-  'brand-and-creative':
-    'Positioning, naming, identity and the creative direction that holds them together. Whether the brand is new or has drifted, the work is the same: decide what it stands for, then make everything look and sound like that decision.',
-  'social-and-content':
-    'An account with a reason to exist. Strategy and a content plan, then the shoots, reels and campaigns that fill it — and the community management that makes any of it worth doing.',
-  'experiences-and-events':
-    'Not a date on the calendar, a reason to show up. We build the idea first, then curate the programme, the partners, the entertainment and the production that delivers it on the day.',
-  'decor-and-spaces':
-    'Spatial concepts, styling and installations for rooms people should remember walking into. Festive décor, florals and tablescapes, worked out on the board before anything is ordered.',
-  'gifting-and-curation':
-    'Gifting built out of a brand world rather than a catalogue. Sourcing, customisation and packaging for hampers, kits and merchandise people keep.',
-  'photography-and-film':
-    'Photography, film and the art direction that gives them a point of view. Moodboard to final frame, including production, styling and post.',
-};
-
-// Claim one project cover per service so no two sections show the same photo.
-const claimed = new Set<string>();
-const sections = services.map((s) => {
-  const projects = all.filter((p) => p.data.categories.includes(s.category as never));
-  const withCover = projects.filter((p) => p.data.cover);
-  const hero = withCover.find((p) => !claimed.has(p.id)) ?? withCover[0];
-  if (hero) claimed.add(hero.id);
-  return {
-    ...s,
-    desc: descriptions[s.slug],
-    image: hero?.data.cover,
-    imageAlt: hero?.data.coverAlt ?? '',
-    relevant: projects.slice(0, 3),
-  };
-});
+const ways = [
+  { t: 'From the ground up', src: table, focus: '50% 40%', b: 'Have an idea but need help shaping the whole thing? We can take a project from the initial thinking and planning through to its creative development and execution.' },
+  { t: 'An ongoing partnership', src: pour, focus: '50% 45%', b: "Looking for continued creative, marketing or social media support? We can work with you on an ongoing basis, becoming an extension of your brand's creative requirements." },
+  { t: 'A one-off project', src: flowers, focus: '78% 0%', b: 'A campaign, a shoot, a launch, an event or a specific creative requirement. Not everything needs to turn into a long-term engagement.' },
+  { t: 'Creative execution', src: lemon, focus: '50% 30%', b: 'Already have a plan or a direction? We can bring together the right people and resources to get it made.' },
+];
 ---
 
 <Base
-  title="What we do: brand, content, events, décor & gifting | Slabb"
+  title="What We Do: Branding, Marketing, Content & Events | Slabb Mumbai"
   bareTitle
-  description="Six things Slabb does in Mumbai: brand & creative, social & content, experiences & events, décor & spaces, gifting, and photography & film."
+  description="Brand identity, digital presence, creative production, experiences and activations. Branding, social media, photography, film, events and gifting by SLABB, Mumbai."
   image="/images/og/page-what-we-do.jpg"
-  breadcrumbs={[{ name: 'What we do', href: '/what-we-do' }]}
+  breadcrumbs={[{ name: 'What We Do', href: '/what-we-do' }]}
 >
-  <section class="wrap intro" data-seq>
-    <div class="rule">
-      <span class="label">What we do // services</span>
-      <span class="label">six, on one page</span>
-    </div>
-    <h1 data-seq-skip><SplitText text="Different briefs. Different possibilities." /></h1>
-    <p class="lede">
-      Six things we do. Most projects use two or three of them at once, which is
-      usually the point.
-    </p>
-    <ul class="jump">
-      {sections.map((s) => (
-        <li><a href={`#${s.slug}`}>{s.title}</a></li>
-      ))}
-    </ul>
-  </section>
-
-  {sections.map((s, i) => (
-    <section class={`band svc ${i % 2 === 1 ? 'band--surface' : ''}`} id={s.slug}>
-      <div class="wrap svc__grid">
-        <div class="svc__media" data-reveal="plate">
-          {s.image && (
-            <Image
-              src={s.image}
-              alt={s.imageAlt}
-              widths={[420, 640, 900]}
-              sizes="(min-width: 900px) 460px, 92vw"
-              loading={i === 0 ? 'eager' : 'lazy'}
-            />
-          )}
-        </div>
-
-        <div class="svc__body" data-reveal>
-          <p class="svc__n">{s.n}</p>
-          <h2>{s.title}</h2>
-          <p class="svc__line">{s.line}</p>
-          <p class="svc__desc">{s.desc}</p>
-
-          <h3 class="svc__ih">What this includes</h3>
-          <ul class="svc__inc">
-            {s.includes.map((c) => <li>{c}</li>)}
-          </ul>
-
-          {s.relevant.length > 0 && (
-            <p class="svc__rel">
-              <a href={path(`/work?c=${encodeURIComponent(s.category)}`)}>Relevant work →</a>
-            </p>
-          )}
-        </div>
+  <!-- 01. Opening -->
+  <section class="wrap open">
+    <h1>Ideas are one thing. Making them <span class="hl">happen</span> is another.</h1>
+    <div class="intro">
+      <p class="open__intro">
+        Some projects start with a name. Some with a blank page, a business idea or a brief that's
+        still taking shape.
+      </p>
+      <div class="intro__more">
+        <p>
+          Whatever the starting point, we bring together the thinking, creativity and people needed
+          to take it forward.
+        </p>
+        <p>Here's where we can come in.</p>
       </div>
-    </section>
-  ))}
-
-  <section class="band band--ink">
-    <div class="wrap">
-      <p class="pull closing">Not quite sure what you need?</p>
-      <p class="lede">Tell us about your idea. We'll figure out the rest.</p>
-      <a class="btn btn--quiet closing__cta" href={path('/contact')}>Start a brief</a>
     </div>
   </section>
+
+  <!-- 02. The work -->
+  <section class="work">
+    <div class="wrap work__head"><h2>Pick a starting point. We'll take it from there.</h2></div>
+    <div class="stack">
+      {groups.map((g, i) => (
+        <article class:list={['panel', i % 2 === 0 && 'panel--ink']} id={g.id}>
+          <div class="wrap panel__in">
+            <h3><span class="panel__verb">{g.verb}</span> <span class="panel__rest">{g.rest}</span></h3>
+            <p>{g.line}</p>
+            <ul>{g.items.map((x) => <li>{x}</li>)}</ul>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- 03. Ways to work together -->
+  <section class="wrap ways">
+    <h2>Not every brief needs the same kind of support.</h2>
+    <p class="ways__lede">
+      Some projects need us from the very beginning. Others need us for one particular piece of the
+      puzzle. We're open to both.
+    </p>
+  </section>
+  <Wall items={ways} />
+
+  <!-- 04. The open brief -->
+  <section class="else">
+    <div class="wrap else__in">
+      <h2>Something else entirely? We're listening.</h2>
+      <div class="else__copy">
+        <p>
+          Not everything fits neatly into a category. If you have an idea, a requirement or a project
+          that you think we could be right for, tell us about it.
+        </p>
+        <p>We'll figure out the possibilities together.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. Closing CTA -->
+  <Closing
+    heading="So, what are we making?"
+    copy="Have a project in mind? Tell us a little about it and let's get the conversation started."
+  />
 </Base>
 
 <style>
-  .intro { padding-block: clamp(2.5rem, 6vw, 4rem) clamp(1.5rem, 3vw, 2.5rem); }
-  .intro h1 { max-width: 16ch; margin-bottom: var(--s-4); }
+  p { text-wrap: pretty; }
+  .intro { display: grid; gap: var(--s-6); margin-top: clamp(2.5rem, 6vw, 6rem); }
+  .intro__more { display: grid; gap: var(--s-4); align-content: end; font-size: var(--fs-lg); max-width: 44ch; }
 
-  .jump {
-    list-style: none; margin: var(--s-6) 0 0; padding: 0;
-    display: flex; flex-wrap: wrap; gap: var(--s-2);
-  }
-  .jump a {
-    display: inline-block; font-size: var(--fs-sm); text-decoration: none;
-    color: var(--fg-muted); border: 1px solid var(--rule);
-    border-radius: var(--r-pill); padding: 0.35rem 0.8rem;
-    transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
-  }
-  .jump a:hover { color: var(--fg); border-color: var(--fg-muted); background: var(--surface-2); }
+  .work__head { padding-bottom: clamp(2.5rem, 5vw, 5rem); }
+  .work__head h2 { max-width: 16ch; }
 
-  .svc__grid { display: grid; gap: var(--s-6); grid-template-columns: 1fr; align-items: start; }
-  @media (min-width: 900px) { .svc__grid { grid-template-columns: 1fr 1fr; gap: var(--s-8); } }
+  /* Navy and ivory in turn. One size for all four, set so the longest word,
+     "Experiences", just fills the width. */
+  .panel { position: relative; scroll-margin-top: 5rem; overflow: clip; background: var(--paper); border-top: 2px solid var(--ink); }
+  .panel--ink { background: var(--ink); color: var(--inverse-fg); }
+  .panel__in { will-change: transform; display: grid; gap: var(--s-5); padding-block: clamp(2rem, 3vw, 3rem) clamp(2.5rem, 4vw, 4rem); }
+  .panel h3 { letter-spacing: -0.06em; font-weight: 700; }
+  .panel__verb { display: block; font-size: 13.4vw; line-height: 0.84; text-transform: uppercase; margin-left: -0.05em; padding-top: 0.04em; }
+  .panel--ink .panel__verb { color: var(--page); }
+  .panel__rest { display: block; font-size: 9.4vw; line-height: 1; letter-spacing: -0.05em; }
+  .panel p { font-size: var(--fs-xl); line-height: 1.3; max-width: 26ch; }
+  .panel ul { list-style: none; margin: 0; padding: 0; align-content: end; }
+  .panel li {
+    font-family: var(--font-display); font-weight: 600; font-size: clamp(1.2rem, 1.6vw, 1.75rem);
+    line-height: 1.15; letter-spacing: -0.03em; padding-block: 0.6em;
+    border-top: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+    /* Colour runs in from the left as the cursor goes down the list. */
+    background: linear-gradient(var(--page) 0 0) 0 0 / 0% 100% no-repeat;
+    transition: background-size 460ms var(--ease-out), padding-left 460ms var(--ease-out), color 160ms ease;
+  }
+  @media (hover: hover) { .panel li:hover { background-size: 100% 100%; padding-left: 0.6em; color: var(--ink); } }
 
-  .svc__media {
-    aspect-ratio: 4 / 3; border-radius: var(--r-md); overflow: hidden;
-    background: var(--surface-2); position: relative; min-width: 0;
-  }
-  .svc__media :global(img) {
-    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-  }
+  .ways { padding-block: var(--band) clamp(2.5rem, 5vw, 5rem); }
+  .ways h2 { font-size: var(--fs-4xl); max-width: 15ch; }
+  .ways__lede { font-size: var(--fs-lg); max-width: 46ch; margin-top: var(--s-5); }
 
-  .svc__body { min-width: 0; }
-  .svc__n { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--accent-text); margin: 0 0 var(--s-2); }
-  .svc__line {
-    font-family: var(--font-display); font-weight: 500; font-size: var(--fs-lg);
-    letter-spacing: -0.02em; margin: var(--s-3) 0 var(--s-4); max-width: 30ch;
-  }
-  .svc__desc { color: var(--fg-muted); margin-bottom: var(--s-5); }
+  .else { padding-block: var(--band); overflow: hidden; }
+  .else__in { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6); align-items: end; }
+  .else__copy { display: grid; gap: var(--s-4); }
+  .else h2 { font-size: var(--fs-giant); line-height: 0.94; max-width: 11ch; }
+  .else p { font-size: var(--fs-lg); max-width: 48ch; }
 
-  .svc__ih {
-    font-family: var(--font-body); font-size: var(--fs-sm); font-weight: 600;
-    letter-spacing: 0; margin: 0 0 var(--s-3);
+  @media (min-width: 640px) { .panel ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(1.5rem, 3vw, 3.5rem); } }
+  @media (min-width: 900px) {
+    .intro { grid-template-columns: 1.25fr 1fr; gap: clamp(3rem, 8vw, 9rem); }
+    .panel__in { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1fr; gap: clamp(1rem, 2.5vh, 2.5rem) var(--s-6); }
+    .panel h3 { grid-area: 1 / 1 / 2 / 13; }
+    .panel__verb { font-size: min(13.9vw, 15.4rem); }
+    .panel__rest { font-size: min(7.6vw, 9rem, 15vh); }
+    .panel p { grid-area: 2 / 1 / 3 / 5; align-self: end; }
+    .panel ul { grid-area: 2 / 6 / 3 / 13; }
+    .else__in { grid-template-columns: 1.7fr 1fr; gap: clamp(3rem, 6vw, 7rem); }
   }
-  .svc__inc {
-    list-style: none; margin: 0 0 var(--s-5); padding: 0;
-    display: grid; gap: var(--s-2) var(--s-4);
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  /* With room for a whole panel on screen, each one slides over the last. */
+  @media (min-width: 900px) and (min-height: 680px) {
+    .panel { position: sticky; top: 4.75rem; }
+    .panel__in { min-height: calc(100vh - 4.75rem); min-height: calc(100svh - 4.75rem); }
   }
-  .svc__inc li {
-    font-size: var(--fs-sm); color: var(--fg-muted);
-    padding-left: var(--s-4); position: relative;
-  }
-  .svc__inc li::before {
-    content: ''; position: absolute; left: 0; top: 0.62em;
-    width: 6px; height: 1px; background: var(--rule-strong);
-  }
-
-  .svc__rel a {
-    font-size: var(--fs-sm); font-weight: 500; color: var(--accent-text);
-    text-decoration: none; border-bottom: 1px solid currentColor;
-  }
-
-  .closing { max-width: 18ch; margin-bottom: var(--s-3); }
-  .closing__cta { margin-top: var(--s-5); }
 </style>

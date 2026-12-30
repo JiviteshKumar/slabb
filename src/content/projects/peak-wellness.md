@@ -7,6 +7,17 @@ entries: ["experiences-and-events"]
 services: ["Concept", "Curation", "Partnerships", "Event Production", "Experience Design"]
 cover: "./peak-wellness.jpg"
 coverAlt: "A spin bike flywheel in motion, shot close and in black and white"
+reel:
+  name: "peak-wellness"
+  poster: "./peak-wellness-3.jpg"
+  label: "Peak Wellness: a morning of spinning, dance, an ice bath and a community run"
+gallery:
+  - src: "./peak-wellness-3.jpg"
+    alt: "A crowd dancing together in a sunlit courtyard"
+  - src: "./peak-wellness-4.jpg"
+    alt: "Two rows of riders on spin bikes, seen from behind"
+  - src: "./peak-wellness-2.jpg"
+    alt: "A spin bike wheel turning in low light"
 intro: |
   An experience platform built around movement, community and wellbeing, concepted and produced across two editions. Not a class with a sponsor attached — a morning people cleared their calendar for.
 concept: |

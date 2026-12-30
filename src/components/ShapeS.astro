@@ -1,0 +1,49 @@
+---
+/** Photographs seen through the S of the logo. With more than one, it changes
+    from one to the next while it is on screen. */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import mark from '../assets/mark.svg?url';
+
+interface Shot { src: ImageMetadata; focus?: string }
+interface Props { shots: Shot[]; alt: string; sizes?: string; class?: string }
+const { shots, alt, sizes = '(min-width: 900px) 45vw, 90vw', class: className } = Astro.props;
+---
+
+<div class:list={['s', className]} style={`--s: url("${mark}")`} data-lean data-shapes role="img" aria-label={alt}>
+  {shots.map(({ src, focus = '50% 50%' }, i) => (
+    <Image src={src} alt="" class:list={[i === 0 && 'is-on']} style={`object-position: ${focus}`} widths={[420, 720, 1080].filter((w) => w < src.width).concat(Math.min(1440, src.width))} sizes={sizes} loading="lazy" />
+  ))}
+</div>
+
+<style>
+  .s {
+    aspect-ratio: 742 / 638; position: relative; overflow: hidden;
+    -webkit-mask: var(--s) center / contain no-repeat;
+    mask: var(--s) center / contain no-repeat;
+  }
+  .s :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1100ms var(--ease); }
+  .s :global(img.is-on) { opacity: 1; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-shapes]').forEach((el) => {
+    const pics = Array.from(el.querySelectorAll('img'));
+    if (pics.length < 2) return;
+    let n = 0, timer = 0;
+    const turn = () => {
+      if (document.hidden) return;
+      const next = (n + 1) % pics.length;
+      if (!pics[next].complete) return;
+      pics[n].classList.remove('is-on');
+      pics[next].classList.add('is-on');
+      n = next;
+    };
+    new IntersectionObserver(([e]) => {
+      clearInterval(timer);
+      if (!e.isIntersecting) return;
+      pics.forEach((p) => (p.loading = 'eager'));
+      timer = window.setInterval(turn, 2600);
+    }).observe(el);
+  });
+</script>

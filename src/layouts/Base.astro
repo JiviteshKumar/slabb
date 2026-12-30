@@ -3,10 +3,13 @@
 // served under a base path. CSS can't read import.meta.env, so the sheet is
 // imported as text and its urls rewritten once, at build time.
 import fontFaces from '../styles/fonts.css?raw';
+import { icon } from '../data/icons';
 import '../styles/tokens.css';
 import '../styles/motion.css';
 import Nav from '../components/Nav.astro';
+import Clients from '../components/Clients.astro';
 import Footer from '../components/Footer.astro';
+import WhatsApp from '../components/WhatsApp.astro';
 import { site, path } from '../data/site';
 
 // JSON-LD goes out through set:html, so escape `<` to keep any `</script>` in
@@ -68,14 +71,14 @@ const organisation = {
   email: site.email,
   telephone: site.phoneHref,
   description: site.blurb,
-  slogan: site.descriptor,
   logo: new URL(path('/images/slabb-wordmark.png'), origin).href,
   image: ogImage,
   address: { '@type': 'PostalAddress', addressLocality: 'Mumbai', addressCountry: 'IN' },
   areaServed: 'IN',
   knowsAbout: [
-    'Brand strategy', 'Brand identity', 'Social media content', 'Experiential marketing',
-    'Event production', 'Décor and styling', 'Corporate gifting', 'Food photography',
+    'Brand strategy', 'Brand identity', 'Creative direction', 'Social media marketing',
+    'Photography and videography', 'Content production', 'Event production',
+    'Brand activations', 'Décor and styling', 'Curated gifting',
   ],
   contactPoint: {
     '@type': 'ContactPoint',
@@ -120,29 +123,34 @@ const crumbs =
 const plausible = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN;
 
 const basePrefix = import.meta.env.BASE_URL.replace(/\/+$/, '');
+// Before first paint: the page moves, and the first visit to Home opens with
+// the intro. This is the only script written into the page itself, and it is the
+// same on every page: its hash is in the Content-Security-Policy (netlify.toml),
+// and the build stops if the two stop matching (astro.config.mjs).
+const boot = `(function(){var r=document.documentElement,s;r.classList.add('js');try{s=sessionStorage.getItem('slabb-intro')}catch(e){}if(r.hasAttribute('data-home')&&!s)r.classList.add('intro')})()`;
 const fontCss = fontFaces.replace(/url\('\/fonts\//g, `url('${basePrefix}/fonts/`);
 ---
 
 <!DOCTYPE html>
-<html lang="en-IN">
+<html lang="en-IN" data-home={isHome ? '' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     {/* Set before paint: every motion rule is gated on .js, so a page without
         JavaScript renders complete and static instead of blank. */}
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script is:inline set:html={boot}></script>
     <style is:inline set:html={fontCss}></style>
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, follow" />}
 
-    <link rel="icon" href={path('/favicon.svg')} type="image/svg+xml" />
-    <link rel="icon" href={path('/favicon-32.png')} sizes="32x32" type="image/png" />
-    <link rel="apple-touch-icon" href={path('/apple-touch-icon.png')} />
+    <link rel="icon" href={icon('/favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={icon('/favicon-32.png')} sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href={icon('/apple-touch-icon.png')} />
     <link rel="manifest" href={path('/site.webmanifest')} />
-    <meta name="theme-color" content="#F8F7F2" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0B1E3F" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#F5EEE1" />
+    <meta name="color-scheme" content="light only" />
 
     <link rel="preload" href={path('/fonts/outfit-400to700-normal-latin.woff2')} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={path('/fonts/inter-400to600-normal-latin.woff2')} as="font" type="font/woff2" crossorigin />
@@ -179,7 +187,9 @@ const fontCss = fontFaces.replace(/url\('\/fonts\//g, `url('${basePrefix}/fonts/
     <main id="main">
       <slot />
     </main>
+    <Clients />
     <Footer />
+    <WhatsApp />
 
     <script>
       import '../scripts/motion.ts';

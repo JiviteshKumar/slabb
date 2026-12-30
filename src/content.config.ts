@@ -37,6 +37,8 @@ const projects = defineCollection({
       cover: image().optional(),
       coverAlt: z.string().default(''),
       gallery: z.array(z.object({ src: image(), alt: z.string() })).default([]),
+      /** A silent reel in public/videos, by name, shown above the gallery. */
+      reel: z.object({ name: z.string(), poster: image(), label: z.string() }).optional(),
       /** 'full' gets the five-block case study, 'short' an image-led page. */
       depth: z.enum(['full', 'short']).default('short'),
       featured: z.boolean().default(false),

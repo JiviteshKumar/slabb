@@ -1,49 +1,16 @@
 ---
-import { Image } from 'astro:assets';
-import navy from '../assets/wordmark-navy.png';
-import cream from '../assets/wordmark-cream.png';
+import wordmark from '../assets/wordmark.svg?url';
+import mark from '../assets/mark.svg?url';
 
 interface Props {
-  /** Rendered width in px. The source is 1904×583. */
-  width?: number;
+  /** 'word' is the full logo, 'mark' is the S on its own. */
+  kind?: 'word' | 'mark';
+  /** Empty when a link or heading around it already says the name. */
+  alt?: string;
   class?: string;
 }
-const { width = 118, class: className = '' } = Astro.props;
-const height = Math.round((width * 583) / 1904);
+const { kind = 'word', alt = 'SLABB', class: className } = Astro.props;
+const [src, width, height] = kind === 'word' ? [wordmark, 1378, 424] : [mark, 742, 638];
 ---
 
-<span class={`logo ${className}`} style={`--logo-w:${width}px`}>
-  <Image
-    class="logo__ink"
-    src={navy}
-    alt="Slabb"
-    width={width}
-    height={height}
-    densities={[1, 2]}
-    loading="eager"
-    decoding="async"
-  />
-  <Image
-    class="logo__paper"
-    src={cream}
-    alt=""
-    aria-hidden="true"
-    width={width}
-    height={height}
-    densities={[1, 2]}
-    loading="eager"
-    decoding="async"
-  />
-</span>
-
-<style>
-  .logo { display: inline-block; line-height: 0; width: var(--logo-w); }
-  .logo :global(img) { width: 100%; height: auto; }
-
-  /* --logo-ink and --logo-paper are set in tokens.css: once for the page
-     ground, and again inside .band--ink, where the ground flips back. One
-     token instead of a stack of selectors, so an inverted band in dark mode
-     can't end up showing the cream wordmark on cream. */
-  .logo :global(.logo__ink) { display: var(--logo-ink, block); }
-  .logo :global(.logo__paper) { display: var(--logo-paper, none); }
-</style>
+<img src={src} alt={alt} width={width} height={height} class={className} decoding="async" />

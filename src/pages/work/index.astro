@@ -1,144 +1,328 @@
 ---
-import { getCollection } from 'astro:content';
-import SplitText from '../../components/SplitText.astro';
 import Base from '../../layouts/Base.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
-import { categories, path } from '../../data/site';
+import Closing from '../../components/Closing.astro';
+import Piece from '../../components/Piece.astro';
+import Shot from '../../components/Shot.astro';
+import Reel from '../../components/Reel.astro';
 
-const all = (await getCollection('projects', (p) => !p.data.draft)).sort(
-  (a, b) => a.data.order - b.data.order
-);
+import delivery from '../../content/projects/commune-home.jpg';
+import salad from '../../content/projects/commune-home-2.jpg';
+import noodles from '../../content/projects/commune-home-3.jpg';
+import lab from '../../content/projects/pets.jpg';
+import frenchie from '../../content/projects/pets-2.jpg';
+import puppy from '../../content/projects/pets-3.jpg';
+import onamPink from '../../content/projects/onam-decor-3.jpg';
+import onamBrass from '../../content/projects/onam-commune.jpg';
+import onamGreen from '../../content/projects/onam-decor-2.jpg';
+import onamRope from '../../content/projects/onam-decor-4.jpg';
+import toast from '../../content/projects/shoot-direction-3.jpg';
+import pastry from '../../content/projects/shoot-direction-4.jpg';
+import tart from '../../content/projects/shoot-direction-2.jpg';
+import spread from '../../content/projects/shoot-direction-9.jpg';
+import cake from '../../content/projects/shoot-direction-10.jpg';
+import dumplings from '../../content/projects/shoot-direction-11.jpg';
+import skewers from '../../content/projects/shoot-direction-8.jpg';
+import dance from '../../content/projects/peak-wellness-3.jpg';
+import bikes from '../../content/projects/peak-wellness-4.jpg';
+import wheel from '../../content/projects/peak-wellness-2.jpg';
+import fringe from '../../content/projects/friendship-day.jpg';
+import dinner from '../../content/projects/intimate-dinner.png';
+import couple from '../../content/projects/intimate-dinner-2.jpg';
+import kumari from '../../content/projects/kumari.jpg';
+import unreal from '../../content/projects/unreal-engine.jpg';
 
-// Only offer a filter that actually has work behind it.
-const live = categories.filter((c) => all.some((p) => p.data.categories.includes(c as never)));
+const half = '(min-width: 900px) 46vw, 92vw';
+const quarter = '(min-width: 900px) 23vw, 46vw';
+const third = '(min-width: 900px) 32vw, 92vw';
 ---
 
 <Base
-  title="Our work: event, décor, brand & content projects | Slabb Mumbai"
+  title="Our Work: Social, Photography, Events & Décor | Slabb Mumbai"
   bareTitle
-  description="Selected projects by Slabb, a creative house in Mumbai: experiences and events, brand and creative, social content, décor, gifting and photography."
+  description="Selected work by SLABB, a creative house in Mumbai: social media campaigns, photography and art direction, events, décor and styling, and curated gifting."
   image="/images/og/page-work.jpg"
-  breadcrumbs={[{ name: 'Our work', href: '/work' }]}
+  breadcrumbs={[{ name: 'Our Work', href: '/work' }]}
 >
-  <section class="wrap intro" data-seq>
-    <div class="rule">
-      <span class="label">Work // portfolio</span>
-      <span class="label">{all.length} projects</span>
-    </div>
-    <h1 data-seq-skip><SplitText text="Things we've brought to life." /></h1>
-    <p class="lede">
-      A brand identity. A campaign. A dinner. A wellness morning. A gift box. A
-      tablescape. We don't really care how big the brief is — we care if it's interesting.
+  <!-- Introduction: centred, words only -->
+  <section class="wrap open intro">
+    <h1>A little of what we've been <span class="hl">up to.</span></h1>
+    <p>
+      Different briefs, different ideas, different things brought to life. Here's a look at some of
+      the work we've done along the way.
     </p>
   </section>
 
-  <section class="wrap">
-    <div class="filters" role="group" aria-label="Filter work by category">
-      <button type="button" class="filter" data-cat="" aria-pressed="true">All work</button>
-      {live.map((c) => (
-        <button type="button" class="filter" data-cat={c} aria-pressed="false">{c}</button>
-      ))}
-    </div>
-    <p class="count" role="status" id="count"></p>
-
-    <div class="grid" id="grid" data-reveal-group>
-      {all.map((p, i) => (
-        <div class="cell" data-reveal data-cats={p.data.categories.join('|')}>
-          <ProjectCard project={p} eager={i < 3} as="h2" />
-        </div>
-      ))}
-    </div>
-
-    <p class="empty" id="empty" hidden>
-      Nothing filed under that one yet — but it's the kind of brief we'd take.
-      <a href={path('/contact')}>Tell us about it</a>.
-    </p>
-  </section>
-
-  <section class="band band--ink cta">
+  <!-- 01 Social Media & Campaigns -->
+  <section class="svc" id="social">
     <div class="wrap">
-      <p class="pull">Have something similar in mind?</p>
-      <a class="btn btn--quiet" href={path('/contact')}>Get in touch</a>
+      <header class="head head--right">
+        <h2>You have an Instagram account? <span>We can give it a reason to exist.</span></h2>
+        <p>Good content needs more than a posting schedule.</p>
+      </header>
+
+      <div class="pair pair--flip">
+        <div class="pair__pic" data-reveal="plate">
+          <Shot src={delivery} sizes={half} ratio="5 / 4" page="one8-commune-home-delivery" alt="Delivery boxes of salad, noodles and rice shot from above on a white surface" />
+        </div>
+        <Piece
+          class="pair__say" title="A little Commune, delivered." client="One8 Commune, Home Delivery" page="one8-commune-home-delivery"
+          copy="A home-delivery campaign created to bring the Commune experience beyond the restaurant, from the initial idea and shoot to the social content and rollout."
+          does={['Ideation', 'Creative Direction', 'Shoot', 'Content', 'Social Media']}
+        />
+      </div>
+
+      <div class="strip" data-pop>
+        <Shot src={salad} sizes={half} ratio="1" page="one8-commune-home-delivery" alt="Hands lifting a leaf of salad from a white delivery bowl on a picnic cloth" />
+        <Shot src={noodles} sizes={half} ratio="1" page="one8-commune-home-delivery" focus="50% 70%" alt="A forkful of noodles pulled from a delivery box, One8 bags stacked behind" />
+      </div>
+
+      <div class="film">
+        <div data-reveal="plate"><Reel name="pets" poster={frenchie} label="Dogs and their people at One8 Commune Juhu" /></div>
+        <div class="film__side">
+          <div class="film__two" data-pop>
+            <Shot src={lab} sizes={third} ratio="4 / 5" page="pets-one8-commune-juhu" focus="50% 70%" alt="A Labrador lying in the courtyard on a red lead, smiling" />
+            <Shot src={puppy} sizes={third} ratio="4 / 5" page="pets-one8-commune-juhu" focus="50% 60%" alt="A Saint Bernard puppy looking over a red food bowl" />
+          </div>
+          <Piece
+            title="Some guests have four legs." client="Pets × One8 Commune Juhu" page="pets-one8-commune-juhu"
+            copy="A social content series celebrating the four-legged guests who make their way to Commune with their favourite humans."
+            does={['Content Direction', 'Shoot', 'Photography', 'Video', 'Social Media']}
+          />
+        </div>
+      </div>
+
+      <div class="duo" data-pop>
+        <Shot src={onamPink} sizes={half} ratio="4 / 5" page="onam-one8-commune" alt="Lotus blooms and petals set around brass bowls for Onam" />
+        <Shot src={onamBrass} sizes={half} ratio="4 / 5" page="onam-one8-commune" alt="A brass pot of tuberose on a carved stand, ringed with garlands and bananas" />
+        <Piece
+          title="We took it further." client="Onam" page="onam-one8-commune"
+          copy="An occasion turned into a campaign."
+          does={['Menu Design', 'Visual Direction', 'Food Photography', 'Social Content']}
+        />
+      </div>
     </div>
   </section>
+
+  <!-- 02 Photography & Videography -->
+  <section class="svc svc--ink" id="photography">
+    <div class="wrap">
+      <header class="head">
+        <h2>You have a story to tell? <span>We'll know how to frame it.</span></h2>
+        <p>From the first reference to the final frame.</p>
+      </header>
+
+      <div class="frames" data-reveal-group>
+        <div data-reveal="plate"><Shot src={pastry} sizes={half} ratio="4 / 5" page="shoot-direction" alt="Caramel shards, cashew and piped cream over a chocolate-glazed base" /></div>
+        <div data-reveal="plate"><Shot src={tart} sizes={third} ratio="1" page="shoot-direction" alt="A tart dusted with crumble beside a scoop of ice cream" /></div>
+        <div data-reveal="plate"><Shot src={toast} sizes={third} ratio="3 / 4" page="shoot-direction" alt="Toast topped with roe, herbs and pickled radish on a speckled plate" /></div>
+      </div>
+      <div class="strip strip--4" data-pop>
+        <Shot src={skewers} sizes={quarter} ratio="4 / 5" page="shoot-direction" alt="Lemon squeezed over glazed skewers on a pleated plate" />
+        <Shot src={dumplings} sizes={quarter} ratio="4 / 5" page="shoot-direction" focus="50% 60%" alt="Pink dumplings topped with diced apple and dill, one lifted on chopsticks" />
+        <Shot src={spread} sizes={quarter} ratio="4 / 5" page="shoot-direction" alt="A table of plates shot from directly above on white" />
+        <Shot src={cake} sizes={quarter} ratio="4 / 5" page="shoot-direction" alt="Golden cake with whipped cream and berry compote in a pool of custard" />
+      </div>
+      <Piece
+        title="Shoot Direction" page="shoot-direction"
+        copy="A visual story built from moodboarding to final frame, bringing together concept, art direction, styling and composition to create imagery with a distinct point of view."
+        does={['Moodboarding', 'Concept', 'Creative Direction', 'Art Direction', 'Styling']}
+      />
+    </div>
+  </section>
+
+  <!-- 03 Events & Experiences -->
+  <section class="svc svc--sky" id="events">
+    <div class="wrap">
+      <header class="head">
+        <h2>We don't just plan events. <span>We build the reason to show up.</span></h2>
+        <p>Experiences that bring people together, give them something to do and leave them with something to remember.</p>
+      </header>
+
+      <div class="film film--flip">
+        <div data-reveal="plate"><Reel name="peak-wellness" poster={dance} label="Peak Wellness: a morning of spinning, dance, an ice bath and a community run" /></div>
+        <div class="film__side">
+          <div class="film__two" data-pop>
+            <Shot src={bikes} sizes={third} ratio="4 / 5" page="peak-wellness" focus="50% 40%" alt="Two rows of riders on spin bikes, seen from behind" />
+            <Shot src={wheel} sizes={third} ratio="4 / 5" page="peak-wellness" alt="A spin bike wheel turning in low light" />
+          </div>
+          <Piece
+            title="Peak Wellness" page="peak-wellness"
+            copy="An experience built around movement, community and wellbeing."
+            highlights={['Community Run', 'Pickle Activities', 'Ice Bath', 'Yoga', 'Dance Fitness', 'Curated Flea']}
+            does={['Concept', 'Curation', 'Partnerships', 'Event Production', 'Experience Design']}
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 Décor & Spaces -->
+  <section class="svc" id="decor">
+    <div class="wrap">
+      <header class="head head--right">
+        <h2>You have a space? <span>Let's give people a reason to remember it.</span></h2>
+        <p>From a little festive dressing to a setting that changes the whole mood.</p>
+      </header>
+
+      <div class="decor">
+        <div class="decor__a">
+          <Shot src={fringe} sizes={third} ratio="3 / 4" page="friendship-day-one8-commune-juhu" alt="Magenta and orange fabric fringe hung in waves above café tables" />
+          <Piece
+            title="We set the scene." client="Friendship Day × One8 Commune Juhu" page="friendship-day-one8-commune-juhu"
+            copy="A Friendship Day décor setup designed to bring a little more colour, energy and celebration into the space."
+            does={['Concept', 'Décor Curation', 'Styling', 'Execution']}
+          />
+        </div>
+        <div class="decor__b">
+          <div class="decor__two" data-pop>
+            <Shot src={onamGreen} sizes={third} ratio="3 / 4" page="onam-one8-commune" alt="Tuberose in a brass urn beneath frangipani, with marigold garlands and bells behind" />
+            <Shot src={onamRope} sizes={third} ratio="3 / 4" page="onam-one8-commune" alt="Strings of leaves and buds hanging from a rope canopy" />
+          </div>
+          <Piece
+            title="Onam Décor"
+            copy="A thoughtfully composed corner of brass heirlooms, fresh florals and tropical greens, layered with traditional Onam elements to create a warm, festive setting rooted in Kerala's visual language."
+            does={['Décor']}
+          />
+        </div>
+        <div class="decor__c">
+          <div class="decor__wide" data-pop>
+            <Shot src={dinner} sizes="(min-width: 600px) 62vw, 92vw" page="intimate-dinner" alt="Décor concept for the dinner: a brass lattice screen with marigold and lotus" />
+            <Shot src={couple} sizes={half} ratio="4 / 5" page="intimate-dinner" alt="A keepsake page for Shanoo & Ray: the couple in four photographs, under the words 'Love in all frames'" />
+          </div>
+          <Piece
+            title="The table set the mood." client="Shanoo & Ray's Intimate Dinner" page="intimate-dinner"
+            copy="An intimate dinner setting shaped through considered décor, styling and detail."
+            does={['Concept', 'Décor', 'Styling', 'Execution']}
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 Gifting & Curation -->
+  <section class="svc svc--haze" id="gifting">
+    <div class="wrap">
+      <header class="head">
+        <h2>You want to give people something? <span>We'll make sure they want to keep it.</span></h2>
+        <p>Gifts, hampers, kits and little details made with the person on the receiving end in mind.</p>
+      </header>
+
+      <div class="gifts">
+        <div class="gift" data-reveal>
+          <Shot src={kumari} sizes={half} ratio="4 / 5" page="kumari-valentines" alt="A hot pink Kumari bag filled with white and lilac blooms, branded ribbon beside it" />
+          <Piece
+            title="Valentine's Day" client="Kumari" page="kumari-valentines"
+            copy="A thoughtfully curated Valentine's Day gift box, bringing together indulgent treats, scents, self-care and a little something to keep."
+            does={['Concept', 'Gift Curation', 'Product Sourcing', 'Customisation', 'Packaging']}
+          />
+        </div>
+        <div class="gift" data-reveal>
+          <Shot src={unreal} sizes={third} ratio="1" page="unreal-engine-gifting" alt="A stack of matte black gift boxes carrying the Unreal Engine mark in white" />
+          <Piece
+            title="Unreal Engine" page="unreal-engine-gifting"
+            copy="A curated gifting experience created around the brand's world, bringing together customised elements, thoughtful details and a cohesive visual identity."
+            does={['Brand-led Curation', 'Product Sourcing', 'Customisation', 'Packaging']}
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 Closing -->
+  <Closing look="plain" heading="Have something in mind?" copy="Tell us what you're thinking. We'll figure out the rest." cta="Let's Talk" />
 </Base>
 
-<script>
-  import { animateGrid } from '../../scripts/motion';
-
-  const grid = document.getElementById('grid');
-  const countEl = document.getElementById('count');
-  const emptyEl = document.getElementById('empty');
-  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.filter'));
-  const cells = Array.from(document.querySelectorAll<HTMLElement>('.cell'));
-
-  function apply(cat: string, push: boolean) {
-    let shown = 0;
-    for (const cell of cells) {
-      const cats = (cell.dataset.cats || '').split('|');
-      const match = !cat || cats.includes(cat);
-      cell.hidden = !match;
-      if (match) shown++;
-    }
-    for (const b of buttons) {
-      b.setAttribute('aria-pressed', String((b.dataset.cat || '') === cat));
-    }
-    countEl!.textContent = `${shown} ${shown === 1 ? 'project' : 'projects'}`;
-    emptyEl!.hidden = shown !== 0;
-
-    if (push) {
-      const url = new URL(window.location.href);
-      if (cat) url.searchParams.set('c', cat);
-      else url.searchParams.delete('c');
-      history.replaceState(null, '', url);
-    }
-  }
-
-  for (const b of buttons) {
-    b.addEventListener('click', () => {
-      // FLIP the grid so cards slide to their new places instead of jumping.
-      animateGrid(grid as HTMLElement, () => apply(b.dataset.cat || '', true));
-    });
-  }
-
-  apply(new URL(window.location.href).searchParams.get('c') || '', false);
-  grid?.removeAttribute('data-unfiltered');
-</script>
-
 <style>
-  .intro { padding-block: clamp(2.5rem, 6vw, 4rem) clamp(1.5rem, 3vw, 2rem); }
-  .intro h1 { max-width: 16ch; margin-bottom: var(--s-4); }
+  .intro { text-align: center; padding-block: clamp(4.5rem, 13vw, 12rem) clamp(5rem, 13vw, 12rem); }
+  .intro h1 { max-width: 13ch; margin-inline: auto; }
+  .intro p { font-size: var(--fs-xl); line-height: 1.4; max-width: 44ch; margin: clamp(2rem, 4vw, 3.5rem) auto 0; text-wrap: balance; }
 
-  .filters { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-bottom: var(--s-4); }
-  .filter {
-    font-family: var(--font-body); font-size: var(--fs-sm); line-height: 1;
-    color: var(--fg-muted); background: transparent;
-    border: 1px solid var(--rule); border-radius: var(--r-pill);
-    padding: 0.5rem 0.9rem; cursor: pointer;
-    transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
-  }
-  .filter:hover { color: var(--fg); border-color: var(--fg-muted); background: var(--surface-2); }
-  .filter[aria-pressed='true'] {
-    color: var(--inverse-fg); background: var(--inverse-bg); border-color: var(--inverse-bg);
-  }
+  .svc { padding-block: var(--band); scroll-margin-top: 4rem; }
+  .svc--sky { background: var(--page); }
+  .svc--haze { background: var(--haze); }
+  .svc--ink { background: var(--ink); color: var(--inverse-fg); }
 
-  .count {
-    font-size: var(--fs-xs); letter-spacing: 0.12em; text-transform: uppercase;
-    color: var(--fg-muted); margin: 0 0 var(--s-6); min-height: 1.2em;
-  }
+  /* The service leads: nothing below it in a section comes close in size. */
+  .head { display: grid; gap: var(--s-5); margin-bottom: clamp(3rem, 7vw, 7rem); }
+  .head h2 { font-size: clamp(2.5rem, 7.3vw, 8.5rem); line-height: 0.9; letter-spacing: -0.05em; font-weight: 700; text-transform: uppercase; max-width: 17ch; margin-left: -0.03em; }
+  .head h2 span { display: block; }
+  .head p { font-size: var(--fs-xl); line-height: 1.35; max-width: 42ch; text-wrap: pretty; }
 
-  .grid {
-    display: grid; gap: var(--s-7) var(--s-5);
-    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-    padding-bottom: var(--s-8);
-  }
-  .cell { min-width: 0; }
-
-  .empty {
-    border: 1px dashed var(--rule); border-radius: var(--r-md);
-    padding: var(--s-6); text-align: center; color: var(--fg-muted);
-    margin-bottom: var(--s-8);
+  /* The dinner: one wide picture, and the couple's page beside it, never cropped. */
+  .decor__wide { display: grid; gap: clamp(0.5rem, 1vw, 1rem); }
+  .decor__wide > :global(:first-child) { aspect-ratio: 3 / 2; }
+  @media (min-width: 600px) {
+    .decor__wide { grid-template-columns: 2fr 1fr; }
+    .decor__wide > :global(:first-child) { aspect-ratio: auto; }
   }
 
-  .cta .pull { max-width: 18ch; margin-bottom: var(--s-5); }
+  .pair { display: grid; gap: var(--s-5) clamp(2rem, 5vw, 6rem); }
+
+  .duo { display: grid; gap: clamp(0.5rem, 1vw, 1rem); grid-template-columns: 1fr 1fr; margin-top: clamp(4.5rem, 9vw, 9rem); }
+  .duo > :global(.piece) { grid-column: 1 / -1; margin-top: var(--s-4); }
+
+  .strip { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(0.5rem, 1vw, 1rem); margin-top: clamp(1.5rem, 3vw, 3rem); }
+  .strip--4 { margin: 0 0 var(--s-6); }
+  @media (min-width: 600px) { .strip--4 { grid-template-columns: repeat(4, 1fr); } }
+
+  .film { display: grid; gap: var(--s-5) clamp(1.5rem, 5vw, 6rem); margin-top: clamp(4.5rem, 9vw, 9rem); }
+  .head + .film { margin-top: 0; }
+  .film__side { display: grid; gap: var(--s-5); align-content: end; }
+  .film__two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(0.5rem, 1vw, 1rem); }
+
+  .frames { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(0.5rem, 1.4vw, 1.5rem); margin-bottom: var(--s-6); }
+  .frames > :first-child { grid-column: 1 / -1; }
+  @media (max-width: 599px) { .frames > :not(:first-child) :global(.shot) { aspect-ratio: 4 / 5 !important; } }
+
+  .decor { display: grid; gap: clamp(3rem, 6vw, 6rem) clamp(1.5rem, 3vw, 3.5rem); }
+  .decor > div { display: grid; gap: var(--s-5); align-content: start; }
+  .decor__two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(0.5rem, 1vw, 1rem); }
+
+  .gifts { display: grid; gap: clamp(3rem, 6vw, 6rem); }
+  .gift { display: grid; gap: var(--s-5); align-content: start; }
+
+  /* Tablets, and phones on their side: pictures and words side by side, so no
+     photograph or film is taller than the screen it is on. */
+  @media (min-width: 600px) and (max-width: 899px) {
+    .pair { grid-template-columns: 1.15fr 1fr; align-items: end; }
+    .pair--flip { grid-template-columns: 1fr 1.15fr; }
+    .pair--flip .pair__pic { order: 2; }
+    .film { --film: min(24rem, 44vw); grid-template-columns: var(--film) 1fr; }
+    .film--flip { grid-template-columns: 1fr var(--film); }
+    .film--flip > :first-child { order: 2; }
+    .frames { grid-template-columns: 1.3fr 1fr 1.05fr; align-items: start; }
+    .frames > :first-child { grid-column: auto; }
+    .decor, .gifts { grid-template-columns: 1fr 1fr; }
+    .decor__c { grid-column: 1 / -1; }
+  }
+  @media (min-width: 600px) and (max-height: 500px) {
+    .film { grid-template-columns: 13rem 1fr; }
+    .film--flip { grid-template-columns: 1fr 13rem; }
+  }
+
+  @media (min-width: 900px) {
+    .head--right { justify-items: end; }
+    .head--right h2 { text-align: right; }
+    .head--right p { text-align: right; }
+
+    .pair { grid-template-columns: 1.65fr 1fr; align-items: end; }
+    .pair--flip { grid-template-columns: 1fr 1.65fr; }
+    .pair--flip .pair__pic { order: 2; }
+
+    /* A gallery hung at three heights, not three equal cards. */
+    .film { grid-template-columns: minmax(0, 27rem) 1fr; }
+    .film--flip { grid-template-columns: 1fr minmax(0, 27rem); }
+    .film--flip > :first-child { order: 2; }
+
+    .frames { grid-template-columns: 1.5fr 1fr 1.15fr; align-items: start; }
+    .frames > :first-child { grid-column: auto; }
+    .frames > :nth-child(2) { margin-top: clamp(4rem, 11vw, 12rem); }
+
+    .decor { grid-template-columns: 5fr 7fr; }
+    .decor__c { grid-column: 1 / -1; }
+    .decor__b { margin-top: clamp(3rem, 7vw, 8rem); }
+
+    .gifts { grid-template-columns: 1.25fr 1fr; gap: clamp(2rem, 6vw, 7rem); }
+    .gift:nth-child(2) { margin-top: clamp(5rem, 14vw, 16rem); }
+  }
 </style>

@@ -1,9 +1,10 @@
 ---
 import { getCollection } from 'astro:content';
-import SplitText from '../../components/SplitText.astro';
+import Closing from '../../components/Closing.astro';
 import { site, path } from '../../data/site';
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
+import Reel from '../../components/Reel.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 
 export async function getStaticPaths() {
@@ -30,24 +31,21 @@ const more = [...sameCat, ...rest].slice(0, 3);
 
 const paras = (s?: string) => (s ?? '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
 
-/* The sitemap's five blocks. Only the ones with content appear, and they are
-   numbered from what is present — a short page reads 01–03, not 01, 04, 05. */
+/* The sitemap's five blocks. Only the ones with content appear. */
 type Block = { key: 'intro' | 'concept' | 'did' | 'work' | 'more'; label: string };
 const blocks: Block[] = [{ key: 'intro', label: 'Project Introduction' }];
 if (d.concept) blocks.push({ key: 'concept', label: 'The Concept' });
 if (d.whatWeDid) blocks.push({ key: 'did', label: 'What We Did' });
-if (d.gallery.length) blocks.push({ key: 'work', label: 'The Work' });
+if (d.gallery.length || d.reel) blocks.push({ key: 'work', label: 'The Work' });
 if (more.length) blocks.push({ key: 'more', label: 'More Projects' });
 
-const n = (key: Block['key']) =>
-  String(blocks.findIndex((b) => b.key === key) + 1).padStart(2, '0');
 const has = (key: Block['key']) => blocks.some((b) => b.key === key);
 
 // Search titles use the plain summary ("Experience platform for Peak Wellness"),
 // which is what people type; the poetic line stays the on-page headline.
 // The description adds the intro's first sentence, cut at a word near 155 chars.
 const firstSentence = d.intro.trim().split(/(?<=[.!?])\s/)[0];
-const longDescription = `${d.summary}, by Slabb in Mumbai. ${firstSentence}`;
+const longDescription = `${d.summary}, by SLABB in Mumbai. ${firstSentence}`;
 const description =
   longDescription.length <= 158
     ? longDescription
@@ -83,17 +81,13 @@ const servicesIn: Block['key'] = has('did') ? 'did' : 'intro';
   schema={creativeWork}
   image={`/images/og/${project.id}.jpg`}
   breadcrumbs={[
-    { name: 'Our work', href: '/work' },
+    { name: 'Our Work', href: '/work' },
     { name: d.title, href: `/work/${project.id}` },
   ]}
 >
   <article>
-    <header class="wrap head" data-seq>
-      <div class="rule">
-        <span class="label">{d.client}</span>
-        <span class="label">{d.categories.join(' · ')}</span>
-      </div>
-      <h1 data-seq-skip><SplitText text={d.title} /></h1>
+    <header class="wrap head">
+      <h1>{d.title}</h1>
       <p class="head__summary">{d.summary}</p>
     </header>
 
@@ -113,10 +107,8 @@ const servicesIn: Block['key'] = has('did') ? 'did' : 'intro';
       </div>
     )}
 
-    <!-- 01 -->
     <section class="wrap block" data-reveal>
       <div class="block__grid">
-        <p class="block__n">{n('intro')}</p>
         <div class="block__body">
           <h2>Project Introduction</h2>
           {paras(d.intro).map((p) => <p class="prose">{p}</p>)}
@@ -129,11 +121,9 @@ const servicesIn: Block['key'] = has('did') ? 'did' : 'intro';
       </div>
     </section>
 
-    <!-- 02 -->
     {d.concept && (
       <section class="wrap block" data-reveal>
         <div class="block__grid">
-          <p class="block__n">{n('concept')}</p>
           <div class="block__body">
             <h2>The Concept</h2>
             {paras(d.concept).map((p) => <p class="prose">{p}</p>)}
@@ -142,11 +132,9 @@ const servicesIn: Block['key'] = has('did') ? 'did' : 'intro';
       </section>
     )}
 
-    <!-- 03 -->
     {d.whatWeDid && (
       <section class="wrap block" data-reveal>
         <div class="block__grid">
-          <p class="block__n">{n('did')}</p>
           <div class="block__body">
             <h2>What We Did</h2>
             {paras(d.whatWeDid).map((p) => <p class="prose">{p}</p>)}
@@ -160,16 +148,15 @@ const servicesIn: Block['key'] = has('did') ? 'did' : 'intro';
       </section>
     )}
 
-    <!-- 04 -->
-    {d.gallery.length > 0 && (
+    {has('work') && (
       <section class="wrap block block--wide">
         <div class="block__grid">
-          <p class="block__n">{n('work')}</p>
           <div class="block__body">
             <h2>The Work</h2>
           </div>
         </div>
         <div class="gallery" data-reveal-group>
+          {d.reel && <div class="shot"><Reel {...d.reel} /></div>}
           {d.gallery.map((g) => (
             <figure class="shot" data-reveal="plate">
               <Image
@@ -186,12 +173,10 @@ const servicesIn: Block['key'] = has('did') ? 'did' : 'intro';
       </section>
     )}
 
-    <!-- 05 -->
     {more.length > 0 && (
       <section class="band band--surface">
         <div class="wrap">
           <div class="block__grid block__grid--tight">
-            <p class="block__n">{n('more')}</p>
             <div class="block__body">
               <h2>More Projects</h2>
             </div>
@@ -199,24 +184,19 @@ const servicesIn: Block['key'] = has('did') ? 'did' : 'intro';
           <div class="more" data-reveal-group>
             {more.map((p) => <div data-reveal><ProjectCard project={p} /></div>)}
           </div>
-          <a class="btn btn--quiet more__all" href={path('/work')}>All work</a>
+          <a class="btn btn--quiet more__all" href={path('/work')}>Our Work</a>
         </div>
       </section>
     )}
 
-    <section class="band band--ink">
-      <div class="wrap">
-        <p class="pull cta__line">Have something similar in mind?</p>
-        <a class="btn btn--quiet" href={path('/contact')}>Get in touch</a>
-      </div>
-    </section>
+    <Closing heading="Have something in mind?" copy="Tell us what you're thinking. We'll figure out the rest." cta="Let's Talk" />
   </article>
 </Base>
 
 <style>
-  .head { padding-block: clamp(2.5rem, 6vw, 4rem) var(--s-5); }
-  .head h1 { max-width: 18ch; margin-bottom: var(--s-4); }
-  .head__summary { font-size: var(--fs-lg); color: var(--fg-muted); max-width: 48ch; }
+  .head { padding-block: clamp(3rem, 8vw, 7rem) clamp(2rem, 4vw, 4rem); }
+  .head h1 { max-width: 14ch; margin-bottom: var(--s-5); }
+  .head__summary { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-2xl); line-height: 1.15; letter-spacing: -0.03em; max-width: 30ch; }
 
   .hero {
     border-radius: var(--r-lg); overflow: hidden; background: var(--surface-2);
@@ -229,24 +209,17 @@ const servicesIn: Block['key'] = has('did') ? 'did' : 'intro';
   .block { padding-bottom: var(--s-8); }
   .block--wide { padding-bottom: var(--s-9); }
 
-  .block__grid {
-    display: grid; gap: var(--s-3); grid-template-columns: 1fr;
-    border-top: 1px solid var(--rule); padding-top: var(--s-4);
-  }
-  @media (min-width: 760px) {
-    .block__grid { grid-template-columns: 4rem minmax(0, 1fr); gap: var(--s-5); }
+  /* Heading in the left column, words in the right. */
+  @media (min-width: 900px) {
+    .block:not(.block--wide) .block__body { display: grid; grid-template-columns: 1fr 1.35fr; column-gap: clamp(3rem, 7vw, 8rem); max-width: none; }
+    .block:not(.block--wide) .block__body > * { grid-column: 2; }
+    .block:not(.block--wide) .block__body > h2 { grid-column: 1; grid-row: 1 / span 6; }
   }
   .block__grid--tight { margin-bottom: var(--s-6); }
-
-  .block__n {
-    font-family: var(--font-mono); font-size: var(--fs-sm);
-    color: var(--accent-text); margin: 0; line-height: 1.4;
-  }
   .block__body { min-width: 0; max-width: 62ch; }
-  .block__body h2 { font-size: var(--fs-xl); margin-bottom: var(--s-4); }
+  .block__body h2 { font-size: var(--fs-3xl); margin-bottom: var(--s-5); }
 
-  .prose { margin-bottom: var(--s-4); color: var(--fg-muted); }
-  .prose:first-of-type { color: var(--fg); font-size: var(--fs-md); }
+  .prose { max-width: 60ch; margin-bottom: var(--s-4); font-size: var(--fs-lg); }
   .prose:last-child { margin-bottom: 0; }
 
   .did {
@@ -268,6 +241,9 @@ const servicesIn: Block['key'] = has('did') ? 'did' : 'intro';
   .gallery { columns: 1; column-gap: var(--s-5); margin-top: var(--s-6); }
   @media (min-width: 560px) { .gallery { columns: 2; } }
   @media (min-width: 960px) { .gallery { columns: 3; } }
+  /* A single picture stands under the words, beside its heading, not in a third of a row. */
+  .gallery:has(> :only-child) { columns: 1; }
+  @media (min-width: 900px) { .gallery:has(> :only-child) { width: 57.4%; max-width: 44rem; margin: calc(-1 * var(--fs-3xl) - var(--s-5)) 0 0 42.6%; } }
 
   .shot {
     margin: 0 0 var(--s-5);
@@ -284,10 +260,9 @@ const servicesIn: Block['key'] = has('did') ? 'did' : 'intro';
 
   .more {
     display: grid; gap: var(--s-6) var(--s-5);
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
     margin-bottom: var(--s-6);
   }
   .more__all { margin-top: var(--s-2); }
 
-  .cta__line { max-width: 18ch; margin-bottom: var(--s-5); }
 </style>

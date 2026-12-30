@@ -1,0 +1,47 @@
+---
+import { clients } from '../data/site';
+
+// Logos only. The files themselves are the brand navy (#102A56).
+const files = import.meta.glob<string>('../assets/clients/*.{svg,png}', {
+  eager: true, query: '?url', import: 'default',
+});
+const logoFor = (slug: string) =>
+  Object.entries(files).find(([f]) => f.replace(/^.*\/|\.\w+$/g, '') === slug)?.[1];
+
+const all = clients.map((c) => ({ ...c, logo: logoFor(c.slug) })).filter((c) => c.logo);
+const cut = Math.ceil(all.length / 2);
+// Each half repeats its names, so it is always wider than a big monitor.
+const rows = [all.slice(0, cut), all.slice(cut)].map((r) => [r, r]);
+---
+
+<section class="clients loops" aria-labelledby="clients-h">
+  <div class="wrap"><h2 id="clients-h">Brand Associations</h2></div>
+  {rows.map((row, r) => (
+    <div class:list={['loop', r % 2 && 'loop--back']} style={`--loop:${r % 2 ? 64 : 72}s`}>
+      <div class="loop__track">
+        {[false, true].map((copy) => (
+          <ul class="loop__half" aria-hidden={copy ? 'true' : undefined}>
+            {row.map((set, i) => set.map((c) => (
+              <li class:list={[i > 0 && 'again']} aria-hidden={i > 0 ? 'true' : undefined}>
+                <img src={c.logo} alt={c.name} title={c.name} style={`--size:${c.size}`} loading="lazy" />
+              </li>
+            )))}
+          </ul>
+        ))}
+      </div>
+    </div>
+  ))}
+</section>
+
+<style>
+  .clients { padding-block: clamp(3.5rem, 7vw, 6rem); display: grid; gap: clamp(1.25rem, 2.4vw, 2.25rem); }
+  .clients .wrap { width: 100%; }
+  .clients h2 { font-size: clamp(1.25rem, 1.7vw, 1.625rem); font-weight: 500; letter-spacing: -0.025em; margin-bottom: var(--s-3); }
+  li {
+    flex: 0 0 auto;
+    padding-inline: clamp(1.5rem, 3.2vw, 3.5rem);
+  }
+  li img {
+    height: calc(var(--size) * clamp(30px, 3vw, 46px)); width: auto; max-width: none;
+  }
+</style>

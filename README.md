@@ -15,27 +15,42 @@ npm run preview  # serve dist/
 
 | Path | What |
 |---|---|
-| `src/data/site.ts` | Contact details, nav, the six services, portfolio categories, process, industries. Single source of truth — change it here and every page follows. |
+| `src/data/site.ts` | Contact details, nav and the client list for the logo strip. |
 | `src/content/projects/*.md` | One file per project, with its images beside it. |
 | `src/content.config.ts` | The project schema. |
-| `src/styles/tokens.css` | Colour, type, spacing and radius tokens, light and dark. |
+| `src/styles/tokens.css` | Colour, type, spacing and radius tokens. One light theme only. |
 | `src/styles/fonts.css` | Self-hosted `@font-face` rules. Regenerate only if the font set changes. |
 | `src/layouts/Base.astro` | `<head>`, SEO, Open Graph, JSON-LD, skip link, nav, footer. |
-| `src/components/` | Logo, Nav, Footer, ProjectCard. |
+| `src/components/` | Logo, Nav, Footer, WhatsApp, Clients (Brand Associations), Wall (photo boxes), Reel (silent films), Closing (last call to action), Shot, Piece, ProjectCard. |
 | `public/` | Logo, favicons, OG card, fonts, robots.txt. |
+
+## Phase 1: filling the gaps
+
+**Client logos.** Save the original as `src/assets/clients/<slug>.svg` or `.png` (clear
+background). Slugs are in `src/data/site.ts`. A client without a file is
+left out. Every logo is tinted navy; `size` beside the slug evens out its height. No file yet:
+Peak Wellness, Wholesome Bowls, The Shore. Most were traced from the pictures Rachita sent.
+
+**Films.** Put a silent MP4 (720 px wide, 2 to 4 MB) in `public/videos` and add `reel:` to the
+project's `.md` file, as in `peak-wellness.md`.
+
+**Photos on Our Work.** Only projects with pictures are on the page. The words and layout
+for the ones still waiting (branding, campaign design, video edits) are in
+`../SLABB-PHASE-1-CHANGES.md`. When pictures arrive, add a section with `<Shot>` and `<Piece>`.
 
 ## Adding a project
 
-Create `src/content/projects/my-project.md`, drop its images in the same folder, and
-that is the whole job — the work grid, the category filters, the home page's featured
-row, the service pages' "relevant work" links and "more projects" all read from it.
+The Our Work page is laid out by hand, by service. A project file creates the project's
+own page at `/work/<name>`; link it from the right section with `page="<name>"`.
+
+Create `src/content/projects/my-project.md` and drop its images in the same folder.
 
 ```yaml
 ---
 title: "The poetic line"            # card and page title
 summary: "Décor and content for X"  # the plain descriptor under it
 client: "Client name"
-categories: ["Décor & Spaces"]      # must match src/data/site.ts categories
+categories: ["Décor & Spaces"]      # must match src/content.config.ts
 services: ["Styling", "Execution"]
 cover: "./my-cover.jpg"
 coverAlt: "What is actually in the photograph"
@@ -55,8 +70,8 @@ draft: false       # true keeps it out of the build entirely
 …
 ```
 
-`categories` is validated against the list in `src/data/site.ts`. A typo fails the
-build rather than silently dropping the project out of a filter.
+`categories` is validated against the list in `src/content.config.ts`, so a typo fails
+the build. It decides which projects appear under More Projects.
 
 ## Deploying
 
@@ -105,25 +120,6 @@ someone decides it should. Plausible needs no cookie banner, which keeps the con
 popup off the site. Swap in Cloudflare Web Analytics by editing the one block at the
 bottom of `src/layouts/Base.astro`.
 
-## Measured
-
-Lighthouse, mobile profile, against the local preview server (which serves
-**uncompressed** — Netlify adds brotli, so production will be faster):
-
-| Page | Perf | A11y | Best practices | SEO | CLS |
-|---|---|---|---|---|---|
-| Home | 95 | 100 | 100 | 100 | 0 |
-| Our work | 94 | 100 | 100 | 100 | 0 |
-| A project page | 96 | 100 | 100 | 100 | 0 |
-| Contact | 99 | 100 | 100 | 100 | 0 |
-
-The home page's HTML is 40.2 KB raw and 8.4 KB gzipped, so the real first paint
-beats the numbers above.
-
-Also verified, in both light and dark, on all eight routes: no console errors, no
-failed image loads, no horizontal overflow at 390px, no heading-level skips, no
-unlabelled controls, no duplicate IDs, and AA contrast throughout.
-
 ## Browser support
 
 Built and checked in Chromium. Three modern CSS features are load-bearing, all of
@@ -139,10 +135,8 @@ ten minutes on a real device before launch.
   files for `Phase 4:` comments.
 - Three projects are `draft: true` because the only assets are third-party Instagram
   screenshots. They stay out of the build until real artwork exists.
-- `src/pages/about.astro` — the four beliefs are assembled from lines in the brand
-  deck. Confirm or replace them.
-- Replace `public/images/slabb-wordmark*.png` if a vector original turns up. The
-  current files were extracted from a raster in the sitemap PDF.
+- `src/assets/wordmark.svg` and `mark.svg` are redrawn from the logo in the sitemap PDF.
+  Replace them if the designer's original vectors turn up.
 
 ## Credits
 

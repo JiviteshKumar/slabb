@@ -1,12 +1,15 @@
 ---
-title: "The table set the mood"
+title: "The table set the mood."
 summary: "Décor and styling for an intimate dinner"
-client: "Shanoo & Ray'"
+client: "Shanoo & Ray's Intimate Dinner"
 categories: ["Décor & Spaces"]
 entries: ["decor-and-spaces"]
 services: ["Concept", "Décor", "Styling", "Execution"]
 cover: "./intimate-dinner.png"
 coverAlt: "Décor concept board: marigolds, lotus, trailing greens, a brass lattice screen and pillar candles"
+gallery:
+  - src: "./intimate-dinner-2.jpg"
+    alt: "A keepsake page for Shanoo & Ray: the couple in four photographs, under the words 'Love in all frames'"
 intro: |
   An intimate dinner shaped entirely by what was on the table.
 

@@ -2,33 +2,39 @@
 import Logo from './Logo.astro';
 import { nav, path } from '../data/site';
 
-// Strip the deployment base before comparing, so "current page" is decided on
-// the app path and works the same at the root or under /slabb.
+// Strip the deployment base and the .html suffix before comparing, so "current
+// page" works the same at the root, under /slabb, and in a built file.
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const here =
   (base && Astro.url.pathname.startsWith(base)
     ? Astro.url.pathname.slice(base.length)
     : Astro.url.pathname
-  ).replace(/\/$/, '') || '/';
+  ).replace(/(index)?\.html$/, '').replace(/\/$/, '') || '/';
 const isCurrent = (href: string) =>
   href === '/' ? here === '/' : here === href || here.startsWith(href + '/');
+
+const links = nav.slice(0, -1);
+const cta = nav[nav.length - 1];
 ---
 
 <header class="nav">
   <div class="wrap nav__in">
-    <a href={path('/')} class="nav__logo" aria-label="Slabb — home">
-      <Logo width={104} />
+    <a href={path('/')} class="nav__logo" aria-label="SLABB, home">
+      <Logo kind="mark" alt="" />
     </a>
 
-    <nav class="nav__links" aria-label="Primary">
-      {nav.map((item) => (
-        <a href={path(item.href)} aria-current={isCurrent(item.href) ? 'page' : undefined}>
-          {item.label}
-        </a>
-      ))}
+    <nav class="nav__menu" aria-label="Primary">
+      <div class="nav__links">
+        {links.map((item) => (
+          <a href={path(item.href)} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+            {item.label}
+          </a>
+        ))}
+      </div>
+      <a class="btn nav__cta" href={path(cta.href)} aria-current={isCurrent(cta.href) ? 'page' : undefined}>
+        {cta.label}
+      </a>
     </nav>
-
-    <a class="btn nav__cta" href={path('/contact')}>Start a brief</a>
   </div>
 </header>
 
@@ -38,40 +44,41 @@ const isCurrent = (href: string) =>
     top: env(safe-area-inset-top, 0px);
     z-index: 50;
     background: var(--bg);
-    border-bottom: 1px solid var(--rule);
   }
-  .nav__in {
-    display: flex;
-    align-items: center;
-    gap: var(--s-5);
-    padding-block: var(--s-3);
-  }
-  .nav__logo { margin-right: auto; display: inline-flex; }
+  .nav__in { display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); padding-block: var(--s-4); }
+  .nav__logo { flex: 0 0 auto; }
+  .nav__logo :global(img) { width: clamp(48px, 4.2vw, 60px); height: auto; }
 
-  .nav__links { display: flex; gap: var(--s-5); flex-wrap: wrap; }
-  /* Sentence case, not wide-tracked caps — that treatment is reserved
-     for the section rules and the project eyebrows. */
+  .nav__menu { display: flex; align-items: center; gap: var(--s-6); }
+  .nav__links { display: flex; gap: var(--s-6); }
   .nav__links a {
-    font-size: var(--fs-sm);
     font-weight: 500;
     text-decoration: none;
     color: var(--fg-muted);
-    padding-block: var(--s-1);
-    border-bottom: 1px solid transparent;
-    transition: color 140ms ease, border-color 140ms ease;
+    padding-block: 0.7rem;
+    white-space: nowrap;
+    transition: color 140ms ease, background-size 420ms var(--ease-out);
+    /* A slab of the page colour slides in under the word. */
+    background: linear-gradient(var(--page) 0 0) 0 78% / 0% 0.42em no-repeat;
   }
+  .nav__links a:hover, .nav__links a[aria-current='page'] { background-size: 100% 0.42em; }
   .nav__links a:hover { color: var(--fg); }
-  .nav__links a[aria-current='page'] {
-    color: var(--fg);
-    border-bottom-color: var(--accent);
-  }
+  .nav__links a[aria-current='page'] { color: var(--fg); font-weight: 600; }
 
-  .nav__cta { padding: 0.6rem 1rem; }
+  .nav__cta[aria-current='page'] { background: var(--page); border-color: var(--page); color: var(--ink); }
 
-  @media (max-width: 820px) {
-    .nav__in { flex-wrap: wrap; gap: var(--s-3) var(--s-4); }
-    .nav__logo { margin-right: auto; }
-    .nav__links { order: 3; width: 100%; gap: var(--s-4); }
-    .nav__cta { order: 2; }
+  /* Phones: logo and button on the first row, the four tabs on the second.
+     Everything stays one tap away, so there is no menu to open. */
+  @media (max-width: 639px) {
+    .nav__in { flex-wrap: wrap; gap: var(--s-1) var(--s-4); padding-block: var(--s-3) var(--s-1); }
+    .nav__menu { display: contents; }
+    .nav__links { order: 3; width: 100%; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--s-2); }
+    .nav__links a { font-size: clamp(0.8125rem, 3.8vw, 1rem); padding-block: 0.7rem; }
+    .nav__cta { padding: 0.75rem 1.1rem; }
   }
+  @media (max-width: 380px) { .nav__links a { letter-spacing: -0.02em; } }
+  @media (max-width: 319px) { .nav__links { gap: 0; } .nav__links a { font-size: 0.75rem; letter-spacing: -0.03em; } }
+  /* A phone on its side, or a small tablet: one slim row. */
+  @media (min-width: 640px) and (max-width: 860px) { .nav__menu, .nav__links { gap: clamp(1rem, 3vw, 1.75rem); } }
+  @media (max-height: 500px) { .nav__in { padding-block: var(--s-2); } }
 </style>

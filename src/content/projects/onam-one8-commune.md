@@ -1,5 +1,5 @@
 ---
-title: "An occasion turned into a campaign"
+title: "We took it further."
 summary: "Décor, campaign and content for One8 Commune"
 client: "One8 Commune"
 categories: ["Décor & Spaces", "Social & Content", "Photography & Film"]
@@ -14,6 +14,10 @@ gallery:
     alt: "Lotus arrangements and palm-leaf hangings carrying the setting through the space"
   - src: "./onam-decor-4.jpg"
     alt: "Garlands and festive detail layered across the room"
+  - src: "./onam-decor-5.jpg"
+    alt: "Marigold and tuberose garlands hung above a brass peacock lamp"
+  - src: "./onam-decor-6.jpg"
+    alt: "Brass bells topped with pink flowers, hanging among leaves"
   - src: "./onam-menu.png"
     alt: "The Onam Feast vegetarian menu, set in deep maroon with gold rule work and kolam motifs"
 intro: |

@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { icon } from '../data/icons';
 
 /**
  * Generated, not static. A manifest's icon paths resolve against the origin,
@@ -7,22 +8,21 @@ import type { APIRoute } from 'astro';
  */
 export const GET: APIRoute = () => {
   const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
-  const at = (p: string) => `${base}${p}`;
 
   const manifest = {
     name: 'Slabb',
     short_name: 'Slabb',
     description:
-      'A creative house in Mumbai working across brand, content, experiences, décor, gifting and production.',
+      'A creative house for brands, people and everything in between.',
     start_url: `${base}/`,
     scope: `${base}/`,
     display: 'standalone',
-    background_color: '#F8F7F2',
+    background_color: '#F5EEE1',
     theme_color: '#102A56',
     icons: [
-      { src: at('/favicon-32.png'), sizes: '32x32', type: 'image/png' },
-      { src: at('/apple-touch-icon.png'), sizes: '180x180', type: 'image/png' },
-      { src: at('/apple-touch-icon.png'), sizes: '180x180', type: 'image/png', purpose: 'maskable' },
+      { src: icon('/favicon-32.png'), sizes: '32x32', type: 'image/png' },
+      { src: icon('/apple-touch-icon.png'), sizes: '180x180', type: 'image/png' },
+      { src: icon('/apple-touch-icon.png'), sizes: '180x180', type: 'image/png', purpose: 'maskable' },
     ],
   };
 

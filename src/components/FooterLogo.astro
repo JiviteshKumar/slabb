@@ -1,0 +1,33 @@
+---
+/**
+ * The logo as a window onto the work. The letters rise into place in solid
+ * navy, then a soft pool of photograph glides through them, and follows the
+ * cursor when it is near. See pool() in scripts/motion.ts.
+ */
+import { getImage } from 'astro:assets';
+import { S, L, A, B1, B2 } from '../data/logo';
+import fringe from '../content/projects/friendship-day.jpg';
+import lotus from '../content/projects/onam-decor-3.jpg';
+import bag from '../content/projects/kumari.jpg';
+import plate from '../content/projects/shoot-direction-3.jpg';
+
+// Where to look in each photograph (across, down) and how close, so that every
+// crop is colour from edge to edge.
+const crops = [[fringe, 0.36, 0.44, 1.6], [lotus, 0.4, 0.56, 1.25], [bag, 0.4, 0.62, 1.35], [plate, 0.62, 0.5, 1.5]] as const;
+const work = await Promise.all(crops.map(async ([src, x, y, zoom]) => ({ src: (await getImage({ src, width: Math.min(900, src.width), quality: 78 })).src, x, y, zoom })));
+const letters = [S, L, A, B1, B2];
+---
+
+<div class="flogo" data-pool={JSON.stringify(work)} data-reveal="logo" role="img" aria-label="SLABB">
+  <svg viewBox="8 9 1362 420" aria-hidden="true">
+    {letters.map((d, i) => <path style={`--i:${i}`} fill-rule="evenodd" d={d} />)}
+  </svg>
+</div>
+
+<style>
+  .flogo { position: relative; width: clamp(180px, 19vw, 310px); aspect-ratio: 1362 / 420; overflow: hidden; }
+  svg { display: block; width: 100%; height: 100%; fill: var(--ink); }
+  .flogo :global(canvas) { position: absolute; inset: 0; width: 100%; height: 100%; }
+  :global(.js .flogo path) { transition: transform 1300ms var(--ease-out) calc(var(--i) * 75ms); }
+  :global(.js .flogo:not(.is-in) path) { transform: translateY(440px); }
+</style>

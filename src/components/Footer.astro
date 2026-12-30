@@ -1,95 +1,72 @@
 ---
-import Logo from './Logo.astro';
+import FooterLogo from './FooterLogo.astro';
 import { site, nav, path } from '../data/site';
 const year = new Date().getFullYear();
 ---
 
-<footer class="foot band--ink">
+<footer class="foot">
   <div class="wrap">
-    <div class="rule">
-      <span class="label">{site.domain}</span>
-      <span class="label">{site.city}</span>
-    </div>
-
     <div class="foot__grid">
-      <div class="foot__brand">
-        <Logo width={132} />
-        <p class="foot__descriptor">{site.descriptor}</p>
-        <p class="foot__blurb">{site.blurb}</p>
-      </div>
-
-      <nav class="foot__col" aria-label="Footer">
-        <h2 class="foot__h">Pages</h2>
-        <ul>
-          {nav.map((i) => <li><a href={path(i.href)}>{i.label}</a></li>)}
-        </ul>
+      <nav aria-labelledby="foot-pages">
+        <h2 id="foot-pages">Pages</h2>
+        <ul>{nav.map((i) => <li><a href={path(i.href)}>{i.label}</a></li>)}</ul>
       </nav>
 
-      <div class="foot__col">
-        <h2 class="foot__h">Contact</h2>
+      <div>
+        <h2>Contact</h2>
         <ul>
           <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
           <li><a href={`tel:${site.phoneHref}`}>{site.phone}</a></li>
-          <li>
-            <a href={site.instagramUrl} target="_blank" rel="noopener">@{site.instagram}</a>
-          </li>
         </ul>
+      </div>
+
+      <div class="foot__brand">
+        <FooterLogo />
+        <p>Curating experiences, building communities, growing brands.</p>
       </div>
     </div>
 
-    <p class="foot__legal">© {year} Slabb. All rights reserved. · <a href={path('/privacy')}>Privacy</a></p>
+    <p class="foot__legal">
+      <span>© {year} SLABB. All rights reserved.</span>
+      <a href={path('/privacy')}>Privacy</a>
+    </p>
   </div>
 </footer>
 
 <style>
-  .foot { padding-block: var(--s-7) var(--s-6); }
-
+  .foot { overflow: clip; padding-bottom: var(--s-4); }
   .foot__grid {
-    display: grid;
-    gap: var(--s-6);
-    grid-template-columns: 1fr;
-    margin-bottom: var(--s-7);
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(7.5rem, 100%), 1fr)); gap: var(--s-8) var(--s-5);
+    border-top: 1px solid var(--rule-strong); padding-block: clamp(2.5rem, 4.5vw, 4rem) clamp(3rem, 6vw, 5rem);
   }
-  @media (min-width: 720px) {
-    .foot__grid { grid-template-columns: 1.6fr 1fr 1fr; gap: var(--s-7); }
+  h2 { font-family: var(--font-body); font-size: var(--fs-base); font-weight: 600; letter-spacing: 0; line-height: 1.4; margin-bottom: var(--s-3); }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; justify-items: start; }
+  li, li a { color: var(--fg-muted); }
+  li { padding-block: 0.3rem; }
+  li a { display: inline-block; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 320ms var(--ease-out), color 160ms ease; }
+  /* Room for a thumb. */
+  @media (pointer: coarse) {
+    li { padding-block: 0; }
+    li a { padding-block: 0.6rem; background-position: 0 calc(100% - 0.6rem); }
+    .foot__legal a { padding-block: 0.65rem; }
   }
+  li a:hover { color: var(--fg); background-size: 100% 1px; }
 
-  .foot__brand { min-width: 0; }
-  .foot__descriptor {
-    font-family: var(--font-display);
-    font-weight: 500;
-    font-size: var(--fs-md);
-    letter-spacing: -0.015em;
-    margin: var(--s-4) 0 var(--s-3);
-    max-width: 34ch;
-  }
-  .foot__blurb { color: var(--inverse-muted); font-size: var(--fs-sm); max-width: 46ch; }
-
-  .foot__h {
-    font-family: var(--font-body);
-    font-size: var(--fs-sm);
-    font-weight: 600;
-    letter-spacing: 0;
-    margin: 0 0 var(--s-3);
-  }
-  .foot__col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
-  .foot__col a,
-  .foot__col li {
-    font-size: var(--fs-sm);
-    color: var(--inverse-muted);
-    text-decoration: none;
-  }
-  .foot__col a {
-    border-bottom: 1px solid transparent;
-    transition: color 140ms ease, border-color 140ms ease;
-  }
-  .foot__col a:hover { color: var(--inverse-fg); border-bottom-color: var(--accent-on-inverse); }
+  .foot__brand { grid-column: 1 / -1; grid-row: 1; display: grid; align-content: start; gap: var(--s-4); }
+  .foot__brand p { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-lg); line-height: 1.35; letter-spacing: -0.015em; max-width: 27ch; }
 
   .foot__legal {
-    border-top: 1px solid var(--inverse-rule);
-    padding-top: var(--s-4);
-    font-size: var(--fs-xs);
-    color: var(--inverse-muted);
-    margin: 0;
+    display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5);
+    max-width: none; font-size: var(--fs-sm); color: var(--fg-muted);
+    border-top: 1px solid var(--rule-strong); padding-top: var(--s-3);
+    /* Leaves the corner free for the WhatsApp button. */
+    padding-right: 5rem; min-height: 3.5rem; align-items: center;
+  }
+
+
+  @media (min-width: 860px) {
+    /* Links on the left, the logo holding the right edge. */
+    .foot__grid { grid-template-columns: minmax(9rem, 1fr) minmax(12rem, 1fr) 2.2fr; }
+    .foot__brand { grid-column: 3; justify-items: end; text-align: right; }
   }
 </style>

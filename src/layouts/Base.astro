@@ -149,6 +149,8 @@ const fontCss = fontFaces.replace(/url\('\/fonts\//g, `url('${basePrefix}/fonts/
 
     <link rel="icon" href={icon('/favicon.svg')} type="image/svg+xml" />
     <link rel="icon" href={icon('/favicon-32.png')} sizes="32x32" type="image/png" />
+    {/* For Google, which wants more than 48 px and crops to a circle. */}
+    <link rel="icon" href={icon('/favicon-192.png')} sizes="192x192" type="image/png" />
     <link rel="apple-touch-icon" href={icon('/apple-touch-icon.png')} />
     <link rel="manifest" href={path('/site.webmanifest')} />
     <meta name="theme-color" content="#F5EEE1" />

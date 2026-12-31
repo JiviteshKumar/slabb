@@ -21,6 +21,7 @@ export const GET: APIRoute = () => {
     theme_color: '#102A56',
     icons: [
       { src: icon('/favicon-32.png'), sizes: '32x32', type: 'image/png' },
+      { src: icon('/favicon-192.png'), sizes: '192x192', type: 'image/png' },
       { src: icon('/apple-touch-icon.png'), sizes: '180x180', type: 'image/png' },
       { src: icon('/apple-touch-icon.png'), sizes: '180x180', type: 'image/png', purpose: 'maskable' },
     ],
